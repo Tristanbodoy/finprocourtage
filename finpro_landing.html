@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FinPro — La référence du financement professionnel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090F;--sf:#0E1219;--s2:#141B27;--s3:#1C2538;--bd:#1E2A3D;--bd2:#293A54;--tx:#EDF1FC;--ts:#7B8BA8;--tm:#3A4A62;--ac:#4361FF;--ach:#5A73FF;--adim:rgba(67,97,255,.13);--gr:#00D97E;--grdim:rgba(0,217,126,.12);--ye:#F5A623;--re:#FF4757;--r:10px;--fn:'Inter',-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--fn);font-size:14px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:var(--fn);border:none;transition:all .15s}
+/* SCROLL FIX */
+section,nav~*{scroll-margin-top:70px}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;padding:0 40px;gap:32px;background:rgba(7,9,15,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(30,42,61,.7)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-ic{width:32px;height:32px;background:var(--ac);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;flex-shrink:0}
+.nav-name{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.nav-links{display:flex;gap:4px;margin-left:32px}
+.nav-links a{color:var(--ts);font-size:13px;font-weight:500;padding:7px 13px;border-radius:7px;transition:all .15s}
+.nav-links a:hover{color:var(--tx);background:var(--sf)}
+.nav-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn-o{background:transparent;border:1.5px solid var(--bd);color:var(--tx);padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600}
+.btn-o:hover{border-color:var(--ac);color:var(--ac)}
+.btn-p{background:var(--ac);color:#fff;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:700}
+.btn-p:hover{background:var(--ach);transform:translateY(-1px);box-shadow:0 4px 20px rgba(67,97,255,.4)}
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;position:relative;overflow:hidden}
+#hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(67,97,255,.18) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(0,217,126,.07) 0%,transparent 50%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--adim);border:1px solid rgba(67,97,255,.3);border-radius:20px;padding:5px 16px;font-size:12px;font-weight:600;color:var(--ac);margin-bottom:28px;animation:up .6s ease both}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--ac);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(36px,6vw,72px);font-weight:900;letter-spacing:-2.5px;line-height:1.04;margin-bottom:20px;animation:up .6s .1s ease both;max-width:860px;margin-left:auto;margin-right:auto}
+h1 em{color:var(--ac);font-style:normal}
+.hero-sub{font-size:clamp(15px,2vw,19px);color:var(--ts);max-width:540px;margin:0 auto 36px;line-height:1.65;animation:up .6s .2s ease both}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:up .6s .3s ease both}
+.btn-hero{font-size:15px;padding:14px 32px;border-radius:10px;font-weight:700}
+.btn-hero-sec{background:var(--sf);color:var(--tx);border:1.5px solid var(--bd);font-size:14px;padding:13px 24px;border-radius:10px;font-weight:600}
+.btn-hero-sec:hover{border-color:var(--ac);color:var(--ac)}
+.hero-proof{margin-top:20px;font-size:12px;color:var(--tm);animation:up .6s .4s ease both}
+.hero-proof strong{color:var(--ts)}
+/* STATS */
+#stats{background:var(--sf);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:26px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:100%}
+.stat{text-align:center}
+.stat-n{font-size:30px;font-weight:900;letter-spacing:-1px}
+.stat-l{font-size:11px;color:var(--ts);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+/* SECTION */
+.sec{padding:80px 40px;max-width:1100px;margin:0 auto}
+.sec-tag{display:inline-block;border-radius:20px;padding:4px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px}
+.tag-blue{background:var(--adim);color:var(--ac)}
+.tag-green{background:var(--grdim);color:var(--gr)}
+.sec-h{font-size:clamp(26px,4vw,44px);font-weight:900;letter-spacing:-1.5px;margin-bottom:10px}
+.sec-sub{font-size:15px;color:var(--ts);max-width:480px;line-height:1.6}
+/* CALCULATOR */
+#calc-section{padding:80px 40px;max-width:780px;margin:0 auto}
+.calc-wrap{background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:32px;position:relative;overflow:hidden}
+.calc-wrap::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--ac),var(--gr))}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:18px}
+.cfl label{display:block;font-size:10px;font-weight:700;color:var(--ts);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.cfl input,.cfl select{background:var(--s2);border:1.5px solid var(--bd);border-radius:8px;padding:11px 13px;color:var(--tx);font-size:14px;font-family:var(--fn);font-weight:600;width:100%;outline:none;transition:border-color .15s}
+.cfl input:focus,.cfl select:focus{border-color:var(--ac);background:var(--s3)}
+.calc-btn{width:100%;padding:14px;background:var(--ac);color:#fff;border-radius:10px;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.calc-btn:hover{background:var(--ach);transform:translateY(-1px);box-shadow:0 6px 24px rgba(67,97,255,.4)}
+.calc-btn.done{background:var(--s2);color:var(--ts);border:1.5px solid var(--bd)}
+.calc-btn.done:hover{background:var(--s3);color:var(--tx)}
+#calc-out{display:none;margin-top:22px;padding-top:22px;border-top:1px solid var(--bd)}
+.calc-res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.cr-item{background:var(--s2);border-radius:10px;padding:14px;text-align:center}
+.cr-v{font-size:21px;font-weight:800;letter-spacing:-.5px}
+.cr-l{font-size:11px;color:var(--ts);margin-top:3px}
+.calc-gate{background:linear-gradient(135deg,rgba(67,97,255,.1),rgba(0,217,126,.07));border:1.5px solid rgba(67,97,255,.3);border-radius:12px;padding:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.gate-txt strong{font-size:14px;font-weight:700;display:block}
+.gate-txt span{font-size:12px;color:var(--ts)}
+/* HOW */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:calc(16.7% + 28px);right:calc(16.7% + 28px);height:1px;background:linear-gradient(90deg,rgba(67,97,255,.6),rgba(67,97,255,.1));z-index:0}
+.step{background:var(--sf);border:1.5px solid var(--bd);border-radius:14px;padding:26px 22px;position:relative;z-index:1;transition:all .2s}
+.step:hover{border-color:var(--ac);transform:translateY(-3px)}
+.step-n{width:52px;height:52px;border-radius:13px;background:var(--adim);border:1.5px solid rgba(67,97,255,.3);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:var(--ac);margin-bottom:16px}
+.step h3{font-size:16px;font-weight:700;margin-bottom:7px;letter-spacing:-.2px}
+.step p{font-size:12px;color:var(--ts);line-height:1.6}
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:44px}
+.feat{background:var(--sf);border:1.5px solid var(--bd);border-radius:13px;padding:22px;transition:all .2s}
+.feat:hover{border-color:var(--ac);transform:translateY(-2px)}
+.feat-ic{font-size:24px;margin-bottom:11px}
+.feat h3{font-size:14px;font-weight:700;margin-bottom:5px}
+.feat p{font-size:12px;color:var(--ts);line-height:1.6}
+/* WHO */
+#who-section{padding:60px 40px;background:var(--sf);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.who-inner{max-width:1100px;margin:0 auto}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.who-card{border:1.5px solid var(--bd);border-radius:14px;padding:26px;background:var(--bg);transition:all .2s}
+.who-card:hover{border-color:var(--ac);transform:translateY(-2px)}
+.who-ic{font-size:30px;margin-bottom:12px}
+.who-card h3{font-size:16px;font-weight:700;margin-bottom:10px}
+.who-card ul{list-style:none}
+.who-card li{font-size:12px;color:var(--ts);padding:3px 0;display:flex;gap:7px}
+.who-card li::before{content:"→";color:var(--ac);flex-shrink:0}
+/* PRICING */
+#pricing{padding:80px 40px;max-width:1100px;margin:0 auto}
+.bill-toggle{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:42px}
+.toggle-lbl{font-size:13px;color:var(--ts);font-weight:500}
+.tog{width:48px;height:26px;background:var(--ac);border-radius:13px;cursor:pointer;position:relative;border:none}
+.tog-dot{position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:3px;left:3px;transition:left .2s}
+.annual-badge{background:var(--grdim);color:var(--gr);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px}
+.plan{background:var(--sf);border:2px solid var(--bd);border-radius:16px;padding:26px 22px;position:relative;transition:all .2s}
+.plan.best{border-color:var(--ac);background:linear-gradient(180deg,rgba(67,97,255,.07) 0%,var(--sf) 60%)}
+.plan-pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:3px 16px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.plan-name{font-size:11px;font-weight:700;color:var(--ts);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
+.plan-desc{font-size:12px;color:var(--ts);margin-bottom:16px}
+.plan-price{font-size:40px;font-weight:900;letter-spacing:-2px;line-height:1}
+.plan-price sub{font-size:14px;font-weight:400;color:var(--ts);letter-spacing:0}
+.plan-annual{font-size:11px;color:var(--gr);height:15px;margin-bottom:18px}
+.plan-cta{width:100%;padding:12px;border-radius:9px;font-size:13px;font-weight:700;margin-bottom:22px}
+.plan.best .plan-cta{background:var(--ac);color:#fff}
+.plan.best .plan-cta:hover{background:var(--ach);box-shadow:0 4px 18px rgba(67,97,255,.4);transform:translateY(-1px)}
+.plan:not(.best) .plan-cta{background:var(--s2);color:var(--tx);border:1.5px solid var(--bd)}
+.plan:not(.best) .plan-cta:hover{border-color:var(--ac);color:var(--ac)}
+.plan-feats{display:flex;flex-direction:column;gap:8px}
+.pf{font-size:12px;display:flex;gap:7px;align-items:flex-start}
+.pf.ok{color:var(--tx)}
+.pf.ok::before{content:"✓";color:var(--gr);font-weight:700;flex-shrink:0}
+.pf.no{color:var(--tm)}
+.pf.no::before{content:"—";flex-shrink:0}
+/* TRIAL BAR */
+.trial{background:linear-gradient(135deg,rgba(67,97,255,.12),rgba(0,217,126,.08));border:1.5px solid rgba(67,97,255,.3);border-radius:13px;padding:22px 28px;display:flex;align-items:center;gap:18px;margin-bottom:40px;flex-wrap:wrap}
+.trial-ic{font-size:34px;flex-shrink:0}
+.trial-txt h3{font-size:17px;font-weight:800;margin-bottom:3px}
+.trial-txt p{font-size:12px;color:var(--ts)}
+/* FAQ */
+#faq-section{padding:60px 40px;max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--bd)}
+.faq-q{font-size:14px;font-weight:600;padding:17px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;user-select:none;transition:color .15s}
+.faq-q:hover{color:var(--ac)}
+.faq-ico{color:var(--tm);font-size:18px;flex-shrink:0;transition:transform .25s}
+.faq-body{font-size:13px;color:var(--ts);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s}
+.faq-item.open .faq-body{max-height:200px;padding-bottom:16px}
+.faq-item.open .faq-ico{transform:rotate(45deg);color:var(--ac)}
+/* FINAL CTA */
+#cta-fin{padding:80px 40px;text-align:center;position:relative;overflow:hidden}
+#cta-fin::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(67,97,255,.15) 0%,transparent 60%);pointer-events:none}
+#cta-fin h2{font-size:clamp(28px,5vw,52px);font-weight:900;letter-spacing:-2px;margin-bottom:12px}
+#cta-fin p{font-size:15px;color:var(--ts);margin-bottom:30px}
+/* FOOTER */
+footer{border-top:1px solid var(--bd)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding:44px 40px;max-width:1100px;margin:0 auto}
+.footer-brand p{font-size:12px;color:var(--tm);margin-top:10px;line-height:1.6;max-width:240px}
+.footer-col h4{font-size:10px;font-weight:700;color:var(--ts);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px}
+.footer-col a{display:block;font-size:13px;color:var(--tm);margin-bottom:7px;transition:color .15s;cursor:pointer}
+.footer-col a:hover{color:var(--ac)}
+.footer-bottom{border-top:1px solid var(--bd);padding:18px 40px;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto}
+.footer-bottom p{font-size:12px;color:var(--tm)}
+/* MODALS */
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(10px);padding:20px}
+.mbg.show{display:flex}
+.mbox{background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:32px;width:100%;max-width:420px;position:relative;max-height:90vh;overflow-y:auto}
+.mx{position:absolute;top:14px;right:14px;background:var(--s2);border:none;color:var(--ts);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.mx:hover{background:var(--s3);color:var(--tx)}
+.mbox h2{font-size:21px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px}
+.mbox p.ms{font-size:13px;color:var(--ts);margin-bottom:22px}
+.mfg{margin-bottom:13px}
+.mfg label{display:block;font-size:10px;font-weight:700;color:var(--ts);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.mfg input,.mfg select,.mfg textarea{background:var(--s2);border:1.5px solid var(--bd);border-radius:8px;padding:11px 13px;color:var(--tx);font-size:14px;width:100%;font-family:var(--fn);outline:none;transition:border-color .15s;resize:vertical}
+.mfg input:focus,.mfg select:focus{border-color:var(--ac);background:var(--s3)}
+.msocial{display:flex;gap:8px;margin-bottom:16px}
+.msoc-btn{flex:1;padding:10px;background:var(--s2);border:1.5px solid var(--bd);border-radius:8px;color:var(--tx);font-family:var(--fn);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .15s}
+.msoc-btn:hover{border-color:var(--ac);color:var(--ac)}
+.mdiv{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:10px;color:var(--tm);text-transform:uppercase;letter-spacing:.5px}
+.mdiv::before,.mdiv::after{content:"";flex:1;height:1px;background:var(--bd)}
+.msub{width:100%;padding:13px;background:var(--ac);color:#fff;border-radius:9px;font-family:var(--fn);font-size:14px;font-weight:700;margin-top:4px;transition:all .15s}
+.msub:hover{background:var(--ach);box-shadow:0 4px 18px rgba(67,97,255,.4)}
+.msub:disabled{opacity:.6;cursor:not-allowed;transform:none!important}
+.mswitch{text-align:center;margin-top:14px;font-size:13px;color:var(--ts)}
+.mswitch a{color:var(--ac);cursor:pointer;font-weight:600}
+.merr{display:none;background:rgba(255,71,87,.1);border:1.5px solid rgba(255,71,87,.25);border-radius:8px;padding:10px 13px;color:var(--re);font-size:13px;margin-bottom:12px}
+.mok{display:none;background:var(--grdim);border:1.5px solid rgba(0,217,126,.25);border-radius:8px;padding:10px 13px;color:var(--gr);font-size:13px;margin-bottom:12px}
+.plan-sel{background:var(--adim);border:1.5px solid rgba(67,97,255,.3);border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.plan-sel-n{font-size:14px;font-weight:700}
+.plan-sel-p{font-size:13px;color:var(--ac);font-weight:700}
+/* LEGAL MODAL */
+.legal-mbox{max-width:600px}
+.legal-mbox h3{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--ac)}
+.legal-mbox p{font-size:13px;color:var(--ts);line-height:1.7;margin-bottom:14px}
+/* CONTACT */
+.contact-mbox{max-width:500px}
+/* RESPONSIVE */
+@media(max-width:900px){.plans,.feat-grid,.steps,.who-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.nav-links{display:none}}
+@media(max-width:600px){.plans,.feat-grid,.steps,.who-grid,.calc-grid,.calc-res,.footer-grid{grid-template-columns:1fr}.trial{flex-direction:column}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" onclick="window.scrollTo(0,0)">
+    <div class="nav-ic">F</div>
+    <span class="nav-name">FinPro Courtage</span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Fonctionnalités</a>
+    <a href="#who-section">Pour qui</a>
+    <a href="#pricing">Tarifs</a>
+    <a href="#faq-section">FAQ</a>
+  </div>
+  <div class="nav-r">
+    <button class="btn-o" onclick="openLogin()">Se connecter</button>
+    <button class="btn-p" onclick="openSignup('pro')">Essai 21 jours →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div style="position:relative;z-index:1;max-width:860px">
+    <div class="hero-badge"><div class="badge-dot"></div>Nouveau — Score de bancabilité IA /20</div>
+    <h1>Le dossier bancaire<br><em>en 30 minutes</em>,<br>pas en 3 semaines.</h1>
+    <p class="hero-sub">La plateforme IA tout-en-un pour courtiers et PME. Wizard guidé, score bancabilité, mémo IA, email banque — tout en un seul outil.</p>
+    <div class="hero-btns">
+      <button class="btn-p btn-hero" onclick="openSignup('pro')">Essayer 21 jours gratuitement →</button>
+      <button class="btn-hero-sec" onclick="document.getElementById('calc-section').scrollIntoView({behavior:'smooth'})">Tester la calculatrice ↓</button>
+    </div>
+    <p class="hero-proof"><strong>150+ courtiers</strong> font confiance à FinPro · <strong>Sans carte bancaire</strong> pour l'essai</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stat"><div class="stat-n">30 min</div><div class="stat-l">Par dossier complet</div></div>
+  <div class="stat"><div class="stat-n">6 types</div><div class="stat-l">De financement</div></div>
+  <div class="stat"><div class="stat-n">/20</div><div class="stat-l">Score bancabilité IA</div></div>
+  <div class="stat"><div class="stat-n">150+</div><div class="stat-l">Garanties & documents</div></div>
+</div>
+
+<!-- CALCULATOR -->
+<section id="calc-section">
+  <div style="margin-bottom:10px"><span class="sec-tag tag-green">Essai gratuit — aucune inscription</span></div>
+  <h2 class="sec-h" style="font-size:clamp(22px,3.5vw,38px)">Calculez en 10 secondes</h2>
+  <p style="color:var(--ts);margin-bottom:28px">Simulez la viabilité de votre projet. Accédez à l'analyse complète avec un compte.</p>
+  <div class="calc-wrap">
+    <div class="calc-grid">
+      <div class="cfl"><label>Montant à financer (€)</label><input id="c-m" type="number" placeholder="250 000" oninput="calcLive()"></div>
+      <div class="cfl"><label>Durée</label><select id="c-d" onchange="calcLive()"><option value="60">5 ans</option><option value="84" selected>7 ans</option><option value="120">10 ans</option><option value="180">15 ans</option><option value="240">20 ans</option></select></div>
+      <div class="cfl"><label>Taux d'intérêt (%)</label><input id="c-t" type="number" value="4.5" step="0.1" oninput="calcLive()"></div>
+      <div class="cfl"><label>CA annuel (€)</label><input id="c-ca" type="number" placeholder="500 000" oninput="calcLive()"></div>
+      <div class="cfl"><label>EBE / Résultat (€)</label><input id="c-eb" type="number" placeholder="75 000" oninput="calcLive()"></div>
+      <div class="cfl"><label>Apport (%)</label><input id="c-ap" type="number" value="20" min="0" max="100" oninput="calcLive()"></div>
+    </div>
+    <button class="calc-btn" id="calc-go" onclick="doCalc()">⚡ Calculer ma simulation</button>
+    <div id="calc-out">
+      <div class="calc-res">
+        <div class="cr-item"><div class="cr-v" id="cr-m">—</div><div class="cr-l">Mensualité estimée</div></div>
+        <div class="cr-item"><div class="cr-v" id="cr-c">—</div><div class="cr-l">Taux de couverture</div></div>
+        <div class="cr-item"><div class="cr-v" id="cr-s">—</div><div class="cr-l">Score indicatif /20</div></div>
+      </div>
+      <div class="calc-gate">
+        <div class="gate-txt" style="flex:1">
+          <strong>🔒 Mémo bancaire IA, plan E/R, 20+ garanties, comité de crédit, email banque…</strong>
+          <span>Accédez à l'analyse complète avec FinPro — 21 jours sans CB.</span>
+        </div>
+        <button class="btn-p" style="flex-shrink:0;padding:12px 22px" onclick="openSignup('pro')">Débloquer l'analyse →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" id="how">
+  <div style="text-align:center;margin-bottom:48px">
+    <span class="sec-tag tag-blue">Comment ça marche</span>
+    <h2 class="sec-h" style="text-align:center">De zéro au dossier complet</h2>
+    <p class="sec-sub" style="margin:0 auto;text-align:center">3 étapes simples pour un dossier que votre banque ne peut pas refuser.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-n">1</div><h3>Renseignez votre projet</h3><p>Wizard guidé 5 étapes. Données financières, plan E/R, garanties. L'IA analyse en temps réel.</p></div>
+    <div class="step"><div class="step-n">2</div><h3>Obtenez votre score /20</h3><p>Scoring bancabilité sur 5 critères sectoriels. Verdict : Bancable ✅, Passable ⚠️ ou Fragile 🔶.</p></div>
+    <div class="step"><div class="step-n">3</div><h3>Générez & envoyez</h3><p>Mémo bancaire IA, comité de crédit, PDF professionnel, email banque personnalisé. En 1 clic.</p></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" id="features">
+  <div style="text-align:center;margin-bottom:0">
+    <span class="sec-tag tag-blue">Fonctionnalités</span>
+    <h2 class="sec-h" style="text-align:center">Tout pour devenir<br>la référence</h2>
+  </div>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-ic">🏆</div><h3>Score bancabilité /20</h3><p>5 critères analysés en temps réel selon votre secteur. Benchmarks restaurant, BTP, tech, commerce...</p></div>
+    <div class="feat"><div class="feat-ic">🤖</div><h3>IA Claude intégrée</h3><p>Mémo bancaire 5 parties, comité de crédit simulé, email banque personnalisé. Génération en 30 secondes.</p></div>
+    <div class="feat"><div class="feat-ic">🧩</div><h3>6 types de financement</h3><p>Acquisition, Création, Développement, Refinancement, Immobilier pro, LBO / Transmission. Wizards dédiés.</p></div>
+    <div class="feat"><div class="feat-ic">📊</div><h3>Pipeline Kanban + Excel</h3><p>Suivi multi-dossiers en 5 stades. Export Excel 22 colonnes. Stats en temps réel.</p></div>
+    <div class="feat"><div class="feat-ic">🛡️</div><h3>20+ garanties référencées</h3><p>Réelles, personnelles, organismes, assurances. Éligibilité auto, références légales, plan PDF.</p></div>
+    <div class="feat"><div class="feat-ic">📑</div><h3>Checklist 150+ documents</h3><p>Par type d'opération. REQ/optionnel. Accordéon léger. Glissez vos PDF bilans directement.</p></div>
+    <div class="feat"><div class="feat-ic">👤</div><h3>Portail client</h3><p>Code d'accès unique par client. Upload docs, suivi d'avancement. Vous gardez le contrôle.</p></div>
+    <div class="feat"><div class="feat-ic">✉️</div><h3>Email banque automatique</h3><p>3 templates (formel, synthèse, relance). Données dossier injectées. Génération IA en 1 clic.</p></div>
+    <div class="feat"><div class="feat-ic">📈</div><h3>Stress test & risques</h3><p>Matrice de sensibilité CA × marge. 3 scénarios automatiques. Anticipe les questions banque.</p></div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section id="who-section">
+  <div class="who-inner">
+    <div style="text-align:center;margin-bottom:0;padding-bottom:0">
+      <span class="sec-tag tag-blue">Pour qui</span>
+      <h2 class="sec-h" style="text-align:center">Conçu pour les professionnels<br>du financement</h2>
+    </div>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="who-ic">🎯</div><h3>Courtiers en financement</h3>
+        <ul>
+          <li>Pipeline multi-dossiers illimité</li>
+          <li>Mémos et mandats générés en 1 clic</li>
+          <li>Marque blanche avec votre logo</li>
+          <li>Portail client avec codes d'accès</li>
+          <li>Commission tracker intégré</li>
+        </ul>
+        <button class="btn-p" style="width:100%;margin-top:18px;padding:11px" onclick="openSignup('pro')">Essayer gratuitement →</button>
+      </div>
+      <div class="who-card">
+        <div class="who-ic">🏭</div><h3>TPE / PME</h3>
+        <ul>
+          <li>Montez votre dossier sans intermédiaire</li>
+          <li>Score de bancabilité instantané</li>
+          <li>Checklist documents complète</li>
+          <li>Simulation mensualités personnalisée</li>
+          <li>Email banque prêt-à-envoyer</li>
+        </ul>
+        <button class="btn-o" style="width:100%;margin-top:18px;padding:11px;font-weight:600" onclick="openSignup('starter')">Commencer →</button>
+      </div>
+      <div class="who-card">
+        <div class="who-ic">🏦</div><h3>Banquiers & Analystes</h3>
+        <ul>
+          <li>Dossiers pré-structurés et scorés</li>
+          <li>Score /20 calculé avant entretien</li>
+          <li>Mémo format comité inclus</li>
+          <li>Plan de garanties détaillé</li>
+          <li>Due diligence préparée</li>
+        </ul>
+        <button class="btn-o" style="width:100%;margin-top:18px;padding:11px;font-weight:600" onclick="openContact()">Nous contacter →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div style="text-align:center;margin-bottom:36px">
+    <span class="sec-tag tag-blue">Tarifs</span>
+    <h2 class="sec-h" style="text-align:center">Simple, transparent,<br>sans surprise</h2>
+    <p class="sec-sub" style="margin:0 auto;text-align:center">21 jours d'essai complet pour tous les plans. Sans carte bancaire.</p>
+  </div>
+  <div class="bill-toggle">
+    <span class="toggle-lbl">Mensuel</span>
+    <button class="tog" id="bill-tog" onclick="toggleBill()"><div class="tog-dot" id="tog-dot"></div></button>
+    <span class="toggle-lbl">Annuel <span class="annual-badge">−20%</span></span>
+  </div>
+  <div class="trial">
+    <div class="trial-ic">🎁</div>
+    <div class="trial-txt">
+      <h3>21 jours d'essai — accès complet, sans CB</h3>
+      <p>Le temps de travailler sur 3–5 vrais dossiers et voir le ROI réel. Annulable en 1 clic.</p>
+    </div>
+    <button class="btn-p" style="flex-shrink:0;padding:12px 22px" onclick="openSignup('pro')">Démarrer l'essai →</button>
+  </div>
+  <div class="plans" id="plans-wrap"></div>
+  <p style="text-align:center;font-size:12px;color:var(--tm)">TVA non applicable · Facturation mensuelle résiliable à tout moment · Compatible ORIAS / IOBSP</p>
+</section>
+
+<!-- FAQ -->
+<section id="faq-section">
+  <div style="text-align:center;margin-bottom:36px">
+    <span class="sec-tag tag-blue">FAQ</span>
+    <h2 class="sec-h" style="text-align:center">Questions fréquentes</h2>
+  </div>
+  <div id="faq-wrap"></div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta-fin">
+  <div style="position:relative;z-index:1">
+    <h2>Prêt à être <em style="color:var(--ac);font-style:normal">la référence</em> ?</h2>
+    <p>Rejoignez 150+ courtiers qui gagnent 10h par semaine avec FinPro.</p>
+    <button class="btn-p" style="font-size:16px;padding:16px 40px" onclick="openSignup('pro')">Démarrer l'essai gratuit — 21 jours →</button>
+    <p style="margin-top:14px;font-size:12px;color:var(--tm)">Sans carte bancaire · Accès immédiat · Annulable à tout moment</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px"><div class="nav-ic">F</div><span style="font-size:15px;font-weight:800">FinPro Courtage</span></div>
+      <p>La référence du financement professionnel assisté par IA. Pour courtiers, TPE/PME et banquiers.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Produit</h4>
+      <a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Fonctionnalités</a>
+      <a onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Tarifs</a>
+      <a onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">Comment ça marche</a>
+      <a onclick="openSignup('pro')">Essai gratuit 21 jours</a>
+      <a onclick="openLogin()">Se connecter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Ressources</h4>
+      <a onclick="openDoc('guide')">Guide du courtier</a>
+      <a onclick="openDoc('orias')">Conformité ORIAS</a>
+      <a onclick="openDoc('taux')">Taux du marché</a>
+      <a onclick="openContact()">Nous contacter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Légal</h4>
+      <a onclick="openLegal('mentions')">Mentions légales</a>
+      <a onclick="openLegal('cgu')">CGU</a>
+      <a onclick="openLegal('rgpd')">Politique RGPD</a>
+      <a onclick="openLegal('orias')">Conformité IOBSP</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 FinPro Courtage — Tous droits réservés</p>
+    <p>IOBSP compatible · Conforme RGPD · Données hébergées en Europe</p>
+  </div>
+</footer>
+
+<!-- SIGNUP MODAL -->
+<div class="mbg" id="m-signup">
+  <div class="mbox">
+    <button class="mx" onclick="closeModals()">✕</button>
+    <h2>Démarrer l'essai gratuit</h2>
+    <p class="ms">21 jours d'accès complet — sans carte bancaire.</p>
+    <div class="plan-sel" id="su-plan-info"><div class="plan-sel-n">Plan Pro</div><div class="plan-sel-p">21 jours offerts</div></div>
+    <div class="msocial">
+      <button class="msoc-btn" onclick="socialSignup('google')">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Continuer avec Google
+      </button>
+      <button class="msoc-btn" onclick="socialSignup('apple')">
+        <svg width="14" height="16" viewBox="0 0 14 16"><path d="M13.3 11.8c-.3.7-.6 1.3-1 1.9-.6.8-1.1 1.4-1.7 1.4-.4 0-.9-.3-1.5-.3-.6 0-1.1.3-1.6.3-.6 0-1.1-.5-1.7-1.4C4.7 12 3.9 9.8 3.9 7.7c0-2 1-3 2-3 .5 0 1 .3 1.4.3.4 0 1-.3 1.6-.3.5 0 1.4.3 1.9 1.2C9.7 6.4 9.1 7.7 9.1 9c0 .9.3 1.7.8 2.3.2.3.7.5 1.1.5.3-.6.6-1.3.6-2.1 0-.5-.1-1-.3-1.5.7.5 1.2 1.5 1.2 2.8 0 .6-.1 1.2-.3 1.8zm-4.1-9.4c-.4.5-.9.9-1.5 1C7.7 2.3 7.8 1 8 .5c.1-.1.2-.2.3-.3.4-.5.9-.8 1.5-1 0 .1 0 .2.1.3 0 1.2-.6 2.3-1.7 2.9z" fill="currentColor"/></svg>
+        Continuer avec Apple
+      </button>
+    </div>
+    <div class="mdiv">ou avec votre email</div>
+    <div id="su-err" class="merr">Veuillez remplir tous les champs correctement.</div>
+    <div id="su-ok" class="mok">✓ Compte créé ! Redirection vers l'application...</div>
+    <div class="mfg"><label>Prénom & Nom</label><input id="su-n" type="text" placeholder="Jean Dupont"></div>
+    <div class="mfg"><label>Email professionnel</label><input id="su-e" type="email" placeholder="jean@cabinet.fr"></div>
+    <div class="mfg"><label>Mot de passe</label><input id="su-p" type="password" placeholder="Minimum 8 caractères"></div>
+    <div class="mfg"><label>Vous êtes</label>
+      <select id="su-t">
+        <option value="courtier">Courtier en financement</option>
+        <option value="tpe">TPE / PME (dirigeant)</option>
+        <option value="banquier">Banquier / Analyste crédit</option>
+        <option value="expert">Expert-comptable / Conseil</option>
+      </select>
+    </div>
+    <button class="msub" id="su-btn" onclick="doSignup()">Créer mon compte et démarrer →</button>
+    <div class="mswitch">Déjà un compte ? <a onclick="openLogin()">Se connecter</a></div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="mbg" id="m-login">
+  <div class="mbox">
+    <button class="mx" onclick="closeModals()">✕</button>
+    <h2>Se connecter</h2>
+    <p class="ms">Accédez à votre espace FinPro.</p>
+    <div class="msocial">
+      <button class="msoc-btn" onclick="socialLogin('google')">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Google
+      </button>
+      <button class="msoc-btn" onclick="socialLogin('apple')">
+        <svg width="14" height="16" viewBox="0 0 14 16"><path d="M13.3 11.8c-.3.7-.6 1.3-1 1.9-.6.8-1.1 1.4-1.7 1.4-.4 0-.9-.3-1.5-.3-.6 0-1.1.3-1.6.3-.6 0-1.1-.5-1.7-1.4C4.7 12 3.9 9.8 3.9 7.7c0-2 1-3 2-3 .5 0 1 .3 1.4.3.4 0 1-.3 1.6-.3.5 0 1.4.3 1.9 1.2C9.7 6.4 9.1 7.7 9.1 9c0 .9.3 1.7.8 2.3.2.3.7.5 1.1.5.3-.6.6-1.3.6-2.1 0-.5-.1-1-.3-1.5.7.5 1.2 1.5 1.2 2.8 0 .6-.1 1.2-.3 1.8zm-4.1-9.4c-.4.5-.9.9-1.5 1C7.7 2.3 7.8 1 8 .5c.1-.1.2-.2.3-.3.4-.5.9-.8 1.5-1 0 .1 0 .2.1.3 0 1.2-.6 2.3-1.7 2.9z" fill="currentColor"/></svg>
+        Apple
+      </button>
+    </div>
+    <div class="mdiv">ou</div>
+    <div id="li-err" class="merr">Email ou mot de passe incorrect.</div>
+    <div class="mfg"><label>Email ou identifiant</label><input id="li-e" type="text" placeholder="jean@cabinet.fr" onkeydown="if(event.key==='Enter')document.getElementById('li-p').focus()"></div>
+    <div class="mfg"><label>Mot de passe</label><input id="li-p" type="password" placeholder="Votre mot de passe" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="msub" onclick="doLogin()">Se connecter →</button>
+    <div class="mswitch">Pas encore de compte ? <a onclick="openSignup('pro')">Essai gratuit 21 jours</a></div>
+  </div>
+</div>
+
+<!-- GOOGLE QUICK MODAL -->
+<div class="mbg" id="m-google">
+  <div class="mbox" style="max-width:380px">
+    <button class="mx" onclick="closeModals()">✕</button>
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:32px;margin-bottom:10px">🔐</div>
+      <h2 style="font-size:18px">Connexion rapide</h2>
+      <p class="ms">Entrez votre email pour accéder instantanément.</p>
+    </div>
+    <div id="g-err" class="merr"></div>
+    <div id="g-ok" class="mok"></div>
+    <div class="mfg"><label>Prénom & Nom</label><input id="g-n" type="text" placeholder="Jean Dupont"></div>
+    <div class="mfg"><label>Email</label><input id="g-e" type="email" placeholder="jean@gmail.com" onkeydown="if(event.key==='Enter')doQuickAccess()"></div>
+    <div class="mfg" id="g-plan-wrap"><label>Plan souhaité</label>
+      <select id="g-plan">
+        <option value="starter">Starter — 49€/mois</option>
+        <option value="pro" selected>Pro — 99€/mois (⭐ Recommandé)</option>
+        <option value="cabinet">Cabinet — 299€/mois</option>
+      </select>
+    </div>
+    <button class="msub" onclick="doQuickAccess()">Accéder à FinPro →</button>
+    <p style="font-size:11px;color:var(--tm);text-align:center;margin-top:12px">Accès immédiat · 21 jours gratuits · Aucun engagement</p>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="mbg" id="m-contact">
+  <div class="mbox contact-mbox">
+    <button class="mx" onclick="closeModals()">✕</button>
+    <h2>Nous contacter</h2>
+    <p class="ms">Réponse sous 24h. Pour les plans Cabinet et Enterprise, nous organisons une démo personnalisée.</p>
+    <div id="c-ok" class="mok">✓ Message envoyé ! Nous vous répondrons sous 24h.</div>
+    <div id="c-err" class="merr"></div>
+    <div class="mfg"><label>Nom & Prénom</label><input id="c-n" type="text" placeholder="Jean Dupont"></div>
+    <div class="mfg"><label>Email professionnel</label><input id="c-e" type="email" placeholder="jean@cabinet.fr"></div>
+    <div class="mfg"><label>Vous êtes</label>
+      <select id="c-type">
+        <option>Courtier en financement</option>
+        <option>TPE / PME</option>
+        <option>Réseau / Franchise</option>
+        <option>Expert-comptable</option>
+        <option>Banquier</option>
+        <option>Autre</option>
+      </select>
+    </div>
+    <div class="mfg"><label>Votre message</label><textarea id="c-msg" placeholder="Décrivez votre besoin, votre équipe, le plan qui vous intéresse..." rows="4"></textarea></div>
+    <button class="msub" onclick="doContact()">Envoyer le message →</button>
+  </div>
+</div>
+
+<!-- LEGAL MODAL -->
+<div class="mbg" id="m-legal">
+  <div class="mbox legal-mbox">
+    <button class="mx" onclick="closeModals()">✕</button>
+    <div id="legal-content"></div>
+  </div>
+</div>
+
+<!-- DOC MODAL -->
+<div class="mbg" id="m-doc">
+  <div class="mbox" style="max-width:560px">
+    <button class="mx" onclick="closeModals()">✕</button>
+    <div id="doc-content"></div>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+var _annual=false;
+var _selPlan='pro';
+var _socialProvider='';
+
+// ===== PLANS =====
+var PLANS=[
+  {id:'starter',name:'Starter',m:49,a:39,desc:'Pour démarrer',best:false,cta:'Démarrer l'essai',
+   feats:[{t:'5 dossiers actifs',ok:true},{t:'6 types de financement',ok:true},{t:'Score bancabilité /20',ok:true},{t:'Export PDF professionnel',ok:true},{t:'Checklist 150+ documents',ok:true},{t:'Mémo bancaire IA',ok:false},{t:'Email banque IA',ok:false},{t:'Portail client',ok:false},{t:'Marque blanche',ok:false}]},
+  {id:'pro',name:'Pro',m:99,a:79,desc:'Le choix des courtiers',best:true,cta:'Démarrer l'essai',
+   feats:[{t:'Dossiers illimités',ok:true},{t:'6 wizards complets',ok:true},{t:'IA complète (mémo, comité, email)',ok:true},{t:'Pipeline Kanban + Export Excel',ok:true},{t:'Portail client + codes accès',ok:true},{t:'Marque blanche (logo + couleurs)',ok:true},{t:'Plan de garanties PDF',ok:true},{t:'Multi-comptes jusqu'à 2',ok:false}]},
+  {id:'cabinet',name:'Cabinet',m:299,a:239,desc:'Pour les équipes',best:false,cta:'Contacter',
+   feats:[{t:'Tout le plan Pro',ok:true},{t:'Multi-courtiers jusqu'à 5',ok:true},{t:'Dashboard consolidé',ok:true},{t:'Rapports mensuels auto',ok:true},{t:'Onboarding personnalisé',ok:true},{t:'Support prioritaire 4h',ok:true},{t:'API RESTful (bêta)',ok:true},{t:'White label complet',ok:true}]}
+];
+
+function renderPlans(){
+  var el=document.getElementById('plans-wrap');if(!el)return;
+  el.innerHTML=PLANS.map(function(p){
+    var pr=_annual?p.a:p.m;
+    var isContact=p.id==='cabinet';
+    return'<div class="plan'+(p.best?' best':'')+'">'
+      +(p.best?'<div class="plan-pop">★ POPULAIRE</div>':'')
+      +'<div class="plan-name">'+p.name+'</div>'
+      +'<div class="plan-desc">'+p.desc+'</div>'
+      +'<div class="plan-price">'+pr+'€<sub>/mois</sub></div>'
+      +'<div class="plan-annual">'+(_annual?'Soit '+(pr*12).toLocaleString('fr-FR')+'€/an (économisez '+(( p.m-p.a)*12)+'€)':'')+'</div>'
+      +'<button class="plan-cta" onclick="'+(isContact?'openContact()':'openSignup(''+p.id+'')')+'">'+p.cta+' — 21j gratuits</button>'
+      +'<div style="height:1px;background:var(--bd);margin-bottom:18px"></div>'
+      +'<div class="plan-feats">'+p.feats.map(function(f){return'<div class="pf '+(f.ok?'ok':'no')+'">'+f.t+'</div>';}).join('')+'</div>'
+      +'</div>';
+  }).join('');
+}
+
+function toggleBill(){
+  _annual=!_annual;
+  var d=document.getElementById('tog-dot');if(d)d.style.left=_annual?'25px':'3px';
+  renderPlans();
+}
+
+// ===== FAQ =====
+var FAQS=[
+  {q:'Combien de temps dure l'essai gratuit ?',a:'21 jours d'accès complet au plan choisi. Aucune carte bancaire demandée. À l'issue, vous recevez un email pour activer votre abonnement ou annuler. Pas d'auto-débit silencieux.'},
+  {q:'Pourquoi 21 jours et pas 7 ou 14 jours ?',a:'Parce qu'un courtier n'a pas forcément 3 dossiers actifs chaque semaine. 21 jours vous donnent le temps de travailler sur 3 à 5 vrais dossiers, de mesurer le gain de temps (typiquement 70–80%) et de décider en connaissance de cause.'},
+  {q:'Mes dossiers sont-ils sauvegardés ?',a:'Oui. Vos dossiers sont sauvegardés automatiquement dans votre navigateur (localStorage). Vous pouvez aussi les exporter en JSON à tout moment. En plan Cabinet/Enterprise, la synchronisation cloud est disponible (accès multi-appareils).'},
+  {q:'Ai-je besoin d'une clé API Claude pour l'IA ?',a:'Oui, pour les fonctions IA (mémo, comité, email banque...). Créez votre clé gratuitement sur console.anthropic.com. Coût typique : 5–20€/mois pour 50–100 dossiers. Vos données ne transitent jamais par nos serveurs.'},
+  {q:'Puis-je utiliser mon logo et mes couleurs ?',a:'Oui, à partir du plan Pro. Votre logo et vos couleurs apparaissent sur tous les exports PDF. Votre outil, à votre image.'},
+  {q:'L'outil est-il conforme ORIAS / IOBSP ?',a:'FinPro intègre les obligations IOBSP : mention ORIAS sur les mandats, FISE dans la checklist mission courtier, conformité KYC/AML. Les mandats générés incluent toutes les mentions légales requises.'},
+  {q:'Puis-je annuler à tout moment ?',a:'Oui. Résiliation en 1 clic depuis votre espace, sans frais. Vos données sont exportables avant résiliation.'},
+  {q:'L'outil fonctionne-t-il sur mobile ?',a:'Oui. L'application est responsive et dispose d'une navigation mobile dédiée en bas d'écran. L'expérience optimale reste sur tablette ou ordinateur pour les dossiers complexes.'}
+];
+function renderFAQ(){
+  var el=document.getElementById('faq-wrap');if(!el)return;
+  el.innerHTML=FAQS.map(function(f,i){return'<div class="faq-item" id="fq-'+i+'"><div class="faq-q" onclick="tglFAQ('+i+')">'+f.q+'<span class="faq-ico">+</span></div><div class="faq-body">'+f.a+'</div></div>';}).join('');
+}
+function tglFAQ(i){var el=document.getElementById('fq-'+i);if(el)el.classList.toggle('open');}
+
+// ===== CALCULATOR =====
+function calcLive(){/* no live, only on button */}
+function doCalc(){
+  var m=+(document.getElementById('c-m').value||0);
+  var dur=+(document.getElementById('c-d').value||84);
+  var t=+(document.getElementById('c-t').value||4.5)/100;
+  var ca=+(document.getElementById('c-ca').value||0);
+  var eb=+(document.getElementById('c-eb').value||0);
+  var ap=+(document.getElementById('c-ap').value||20)/100;
+  if(!m){document.getElementById('c-m').focus();document.getElementById('c-m').style.borderColor='var(--re)';return;}
+  document.getElementById('c-m').style.borderColor='var(--bd)';
+  var pret=m*(1-ap);var tm=t/12;
+  var mens=pret>0&&dur>0?pret*tm/(1-Math.pow(1+tm,-dur)):0;
+  var caf=eb*.8;var couv=mens>0?caf/mens/12*100:0;
+  var sc=0;
+  if(eb>0&&ca>0){var mg=eb/ca;if(mg>=.12)sc+=3.5;else if(mg>=.06)sc+=2;}
+  if(couv>=150)sc+=4.5;else if(couv>=120)sc+=3.5;else if(couv>=100)sc+=2;
+  if(ap>=.3)sc+=3.5;else if(ap>=.2)sc+=2.5;else if(ap>=.1)sc+=1;
+  sc=Math.min(Math.round(sc*10)/10,13);
+  var fmt=function(n){return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);};
+  var cc=couv>=120?'var(--gr)':couv>=100?'var(--ye)':'var(--re)';
+  var sc2=sc>=10?'var(--gr)':sc>=7?'var(--ye)':'var(--re)';
+  document.getElementById('cr-m').textContent=fmt(Math.round(mens))+'/mois';
+  document.getElementById('cr-c').textContent=couv.toFixed(0)+'%';document.getElementById('cr-c').style.color=cc;
+  document.getElementById('cr-s').textContent=sc+'/20';document.getElementById('cr-s').style.color=sc2;
+  document.getElementById('calc-out').style.display='block';
+  document.getElementById('calc-go').textContent='↻ Recalculer';
+  document.getElementById('calc-go').className='calc-btn done';
+}
+
+// ===== MODALS =====
+function closeModals(){document.querySelectorAll('.mbg').forEach(function(m){m.classList.remove('show');});}
+document.querySelectorAll('.mbg').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)closeModals();});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModals();});
+
+function openSignup(plan){
+  _selPlan=plan||'pro';
+  var p=PLANS.find(function(x){return x.id===plan;})||PLANS[1];
+  var pr=_annual?p.a:p.m;
+  var info=document.getElementById('su-plan-info');
+  if(info){info.querySelector('.plan-sel-n').textContent='Plan '+p.name;info.querySelector('.plan-sel-p').textContent=(plan==='cabinet'?'Sur devis — contactez-nous':'Essai 21 jours — puis '+pr+'€/mois');}
+  if(plan==='cabinet'){closeModals();openContact();return;}
+  ['su-err','su-ok'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});
+  closeModals();document.getElementById('m-signup').classList.add('show');
+  setTimeout(function(){document.getElementById('su-n').focus();},100);
+}
+
+function openLogin(){
+  document.getElementById('li-err').style.display='none';
+  closeModals();document.getElementById('m-login').classList.add('show');
+  setTimeout(function(){document.getElementById('li-e').focus();},100);
+}
+
+function openContact(){closeModals();document.getElementById('c-ok').style.display='none';document.getElementById('c-err').style.display='none';document.getElementById('m-contact').classList.add('show');}
+
+function openLegal(type){
+  var texts={
+    mentions:'<h2>Mentions légales</h2><h3>Éditeur</h3><p>FinPro Courtage — Plateforme SaaS de financement professionnel.<br>Siège social : France · Email : contact@finpro-courtage.fr</p><h3>Hébergement</h3><p>Vercel Inc. · 340 Pine Street, Suite 500, San Francisco, CA 94104. Données hébergées en Europe (région EU).</p><h3>Propriété intellectuelle</h3><p>L'ensemble du contenu de cette plateforme (code, design, contenu) est protégé par le droit de la propriété intellectuelle. Toute reproduction sans autorisation est interdite.</p>',
+    cgu:'<h2>Conditions générales d'utilisation</h2><h3>Objet</h3><p>FinPro Courtage est une plateforme SaaS d'aide à la constitution de dossiers de financement professionnel. L'outil est fourni à titre d'aide à la décision et ne constitue pas un conseil financier ou juridique.</p><h3>Accès</h3><p>L'accès est soumis à la création d'un compte et au paiement d'un abonnement (après essai gratuit de 21 jours). Chaque utilisateur est responsable de la confidentialité de ses identifiants.</p><h3>Résiliation</h3><p>L'abonnement est résiliable à tout moment depuis l'espace utilisateur, sans frais ni pénalité. La résiliation prend effet à la fin de la période en cours.</p>',
+    rgpd:'<h2>Politique de confidentialité (RGPD)</h2><h3>Données collectées</h3><p>Email, nom, type d'utilisateur. Les données des dossiers financiers sont stockées localement dans votre navigateur (localStorage) et ne sont pas transmises à nos serveurs sauf si vous activez la synchronisation cloud.</p><h3>Finalité</h3><p>Gestion de votre compte, amélioration du service, emails transactionnels (confirmation, rappels d'essai). Aucune vente de données à des tiers.</p><h3>Droits</h3><p>Vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Contactez : privacy@finpro-courtage.fr</p>',
+    orias:'<h2>Conformité ORIAS / IOBSP</h2><h3>Avertissement</h3><p>FinPro Courtage est un outil d'aide à la préparation de dossiers. Il ne se substitue pas à l'immatriculation ORIAS obligatoire pour exercer l'activité de courtage.</p><h3>IOBSP</h3><p>Les mandats et fiches générés par FinPro incluent les mentions légales requises pour les IOBSP (Intermédiaires en Opérations de Banque et Services de Paiement) conformément aux articles L.519-1 et suivants du Code monétaire et financier.</p><h3>Responsabilité</h3><p>L'utilisateur demeure seul responsable de la conformité réglementaire de son exercice professionnel. FinPro ne peut être tenu responsable d'une utilisation non conforme.</p>'
+  };
+  var el=document.getElementById('legal-content');if(el)el.innerHTML=texts[type]||'';
+  closeModals();document.getElementById('m-legal').classList.add('show');
+}
+
+function openDoc(type){
+  var texts={
+    guide:'<h2>Guide du courtier FinPro</h2><h3>Comment monter votre premier dossier</h3><p>1. Créez un nouveau dossier et sélectionnez le type de financement.<br>2. Suivez le wizard 5 étapes : Identification → Données financières → Plan E/R → Score → Recommandations.<br>3. Générez le mémo bancaire en 1 clic avec l'IA Claude.<br>4. Exportez en PDF et envoyez l'email banque pré-rédigé.</p><h3>Score de bancabilité</h3><p>Le score /20 est calculé sur 5 critères : Marge EBE (4 pts), Taux de couverture (5 pts), Multiple EBE (3 pts), Gearing (4 pts), Apport (4 pts). Seuils spécifiques par secteur (restauration, commerce, services, BTP, tech...).</p><h3>Clé API requise pour l'IA</h3><p>Créez votre clé sur console.anthropic.com → Account → API Keys. Collez-la dans ⚙️ Config depuis l'application. Elle est stockée uniquement dans votre navigateur.</p>',
+    orias:'<h2>Conformité ORIAS</h2><p>FinPro intègre les exigences IOBSP dans ses documents générés. Vérifiez votre immatriculation sur orias.fr avant d'exercer.</p><p>Catégories compatibles : IOBSP (courtier en opérations de banque), IOBSP mandataire.</p>',
+    taux:'<h2>Taux du marché (juillet 2025)</h2><h3>Prêts professionnels 5–7 ans</h3><p>Reprise de fonds : 4,2 – 5,8%<br>Développement : 3,8 – 5,5%<br>Équipement : 3,5 – 5,0%<br>BPI garanti : 3,0 – 4,2%</p><h3>Immobilier professionnel</h3><p>Bureaux/local : 3,8 – 5,2%<br>Entrepôt : 4,2 – 5,8%</p><h3>Taux de référence</h3><p>Euribor 3M : ≈ 2,8%<br>OAT 10 ans : ≈ 3,2%<br>BCE refi : ≈ 3,15%</p>'
+  };
+  var el=document.getElementById('doc-content');if(el)el.innerHTML=texts[type]||'';
+  closeModals();document.getElementById('m-doc').classList.add('show');
+}
+
+// ===== AUTH FLOWS =====
+function registerUser(user){
+  try{
+    var users=JSON.parse(localStorage.getItem('fp_users')||'[]');
+    if(!users.find(function(u){return u.email===user.email;})){users.push(user);localStorage.setItem('fp_users',JSON.stringify(users));}
+  }catch(e){}
+  localStorage.setItem('fp_pending_signup',JSON.stringify(user));
+}
+
+function goToApp(user){
+  registerUser(user);
+  var ok=document.getElementById('su-ok')||document.getElementById('g-ok');
+  if(ok){ok.textContent='✓ Compte créé ! Redirection en cours...';ok.style.display='block';}
+  setTimeout(function(){window.location.href='finpro_courtage_final.html';},1200);
+}
+
+function doSignup(){
+  var n=document.getElementById('su-n').value.trim();
+  var e=document.getElementById('su-e').value.trim();
+  var p=document.getElementById('su-p').value;
+  var t=document.getElementById('su-t').value;
+  var err=document.getElementById('su-err');var ok=document.getElementById('su-ok');
+  err.style.display='none';
+  if(!n||!e||p.length<8){err.textContent='Prénom, email et mot de passe (8 car. min.) requis.';err.style.display='block';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){err.textContent='Adresse email invalide.';err.style.display='block';return;}
+  var btn=document.getElementById('su-btn');btn.disabled=true;btn.textContent='Création du compte...';
+  ok.style.display='block';
+  goToApp({name:n,email:e,pass:p,type:t,plan:_selPlan,social:false,created:new Date().toISOString()});
+}
+
+function socialSignup(provider){
+  _socialProvider=provider;
+  var ge=document.getElementById('g-err'),go=document.getElementById('g-ok');
+  if(ge)ge.style.display='none';if(go)go.style.display='none';
+  document.getElementById('g-n').value='';document.getElementById('g-e').value='';
+  closeModals();document.getElementById('m-google').classList.add('show');
+  setTimeout(function(){document.getElementById('g-n').focus();},100);
+}
+
+function doQuickAccess(){
+  var n=document.getElementById('g-n').value.trim();
+  var e=document.getElementById('g-e').value.trim();
+  var plan=document.getElementById('g-plan').value;
+  var err=document.getElementById('g-err');var ok=document.getElementById('g-ok');
+  err.style.display='none';
+  if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){err.textContent='Prénom et email valide requis.';err.style.display='block';return;}
+  ok.textContent='✓ Accès créé ! Redirection vers FinPro...';ok.style.display='block';
+  goToApp({name:n,email:e,pass:'',type:'courtier',plan:plan,social:_socialProvider,created:new Date().toISOString()});
+}
+
+function doLogin(){
+  var e=document.getElementById('li-e').value.trim();
+  var p=document.getElementById('li-p').value;
+  var err=document.getElementById('li-err');err.style.display='none';
+  if(!e){document.getElementById('li-e').focus();return;}
+  // Check admin
+  if((e==='admin'||e==='admin@finpro.fr')&&p==='finpro2024'){localStorage.setItem('fp_pending_signup',JSON.stringify({name:'Admin',email:'admin@finpro.fr',plan:'pro',type:'courtier',pass:'finpro2024'}));window.location.href='finpro_courtage_final.html';return;}
+  // Check registered users
+  try{
+    var users=JSON.parse(localStorage.getItem('fp_users')||'[]');
+    var found=users.find(function(u){return(u.email===e||u.email.split('@')[0]===e)&&(u.pass===p||(!p&&u.social));});
+    if(found){localStorage.setItem('fp_pending_signup',JSON.stringify(found));window.location.href='finpro_courtage_final.html';return;}
+  }catch(ex){}
+  err.style.display='block';
+}
+
+// Login social = same as signup social (redirect to quick access modal)
+function socialLogin(provider){socialSignup(provider);}
+
+function doContact(){
+  var n=document.getElementById('c-n').value.trim();
+  var e=document.getElementById('c-e').value.trim();
+  var msg=document.getElementById('c-msg').value.trim();
+  var ok=document.getElementById('c-ok');var err=document.getElementById('c-err');
+  err.style.display='none';
+  if(!n||!e||!msg){err.textContent='Tous les champs sont requis.';err.style.display='block';return;}
+  // Save contact request locally and show success
+  try{var contacts=JSON.parse(localStorage.getItem('fp_contacts')||'[]');contacts.push({name:n,email:e,type:document.getElementById('c-type').value,msg:msg,date:new Date().toISOString()});localStorage.setItem('fp_contacts',JSON.stringify(contacts));}catch(ex){}
+  ok.style.display='block';
+  // Also open mailto as fallback
+  setTimeout(function(){window.location.href='mailto:contact@finpro-courtage.fr?subject=Contact FinPro - '+encodeURIComponent(document.getElementById('c-type').value)+'&body='+encodeURIComponent('Nom: '+n+'
+Email: '+e+'
+
+'+msg);},500);
+}
+
+// ===== INIT =====
+window.addEventListener('load',function(){
+  renderPlans();
+  renderFAQ();
+  // If already logged in, show "Accéder à l'app" instead of signup
+  try{
+    var users=JSON.parse(localStorage.getItem('fp_users')||'[]');
+    if(users.length>0){
+      var nav=document.querySelector('.nav-r .btn-p');
+      if(nav){nav.textContent='Accéder à mon espace →';nav.onclick=function(){window.location.href='finpro_courtage_final.html';};}
+    }
+  }catch(e){}
+});
+</script>
+</body>
+</html>

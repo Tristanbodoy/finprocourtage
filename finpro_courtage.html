@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FinPro — Financement Professionnel</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090F;--sf:#0E1219;--s2:#141B27;--s3:#1C2538;
+  --bd:#1E2A3D;--bd2:#293A54;
+  --tx:#EDF1FC;--ts:#7B8BA8;--tm:#3A4A62;
+  --ac:#4361FF;--ach:#6279FF;--adim:rgba(67,97,255,.13);
+  --gr:#00D97E;--grdim:rgba(0,217,126,.12);
+  --ye:#F5A623;--yedim:rgba(245,166,35,.12);
+  --re:#FF4757;--redim:rgba(255,71,87,.12);
+  --r:10px;--rs:7px;
+  --fn:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--fn);font-size:13px;line-height:1.5}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
+a{color:var(--ac);text-decoration:none}
+input,select,textarea{background:var(--s2);border:1.5px solid var(--bd);border-radius:var(--rs);padding:10px 13px;color:var(--tx);font-size:13px;width:100%;font-family:var(--fn);transition:border-color .15s,background .15s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);background:var(--s3)}
+input::placeholder,textarea::placeholder{color:var(--tm)}
+select option{background:var(--s2)}
+textarea{resize:vertical;min-height:72px}
+label{display:block;font-size:11px;font-weight:600;color:var(--ts);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.fg{margin-bottom:14px}
+button{cursor:pointer;font-family:var(--fn);font-size:13px;font-weight:600;border:none;border-radius:var(--rs);padding:9px 18px;transition:all .15s;line-height:1.2}
+.bp{background:var(--ac);color:#fff}
+.bp:hover{background:var(--ach);transform:translateY(-1px);box-shadow:0 4px 18px rgba(67,97,255,.35)}
+.bs{background:var(--s2);color:var(--tx);border:1.5px solid var(--bd)}
+.bs:hover{background:var(--s3);border-color:var(--bd2)}
+.bg{background:transparent;color:var(--ts);border:none;padding:7px 12px}
+.bg:hover{color:var(--tx);background:var(--s2)}
+.bd_btn{background:var(--redim);color:var(--re);border:1.5px solid rgba(255,71,87,.22)}
+.bsm{padding:5px 12px;font-size:12px}
+.bxs{padding:3px 9px;font-size:11px}
+
+/* LAYOUT */
+#login-screen{position:fixed;inset:0;z-index:1000;display:flex;background:var(--bg)}
+#app{display:none;height:100vh;overflow:hidden;flex-direction:column}
+.app-body{display:flex;flex:1;overflow:hidden}
+.sidebar{width:228px;flex-shrink:0;background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;overflow-y:auto}
+.main-col{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:56px;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 22px;gap:12px;flex-shrink:0}
+.content{flex:1;overflow-y:auto;padding:22px}
+
+/* LOGIN */
+.ll{width:52%;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:52px 60px;position:relative;overflow:hidden}
+.ll::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 25%,rgba(67,97,255,.09) 0%,transparent 55%),radial-gradient(ellipse at 75% 75%,rgba(0,217,126,.05) 0%,transparent 50%);pointer-events:none}
+.ll-logo{display:flex;align-items:center;gap:11px;margin-bottom:48px;position:relative}
+.ll-logo-ic{width:36px;height:36px;background:var(--ac);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff}
+.ll-logo-name{font-size:16px;font-weight:700;letter-spacing:-.2px}
+.ll-h{font-size:48px;font-weight:900;line-height:1.06;letter-spacing:-2px;color:var(--tx);margin-bottom:18px;position:relative}
+.ll-h span{color:var(--ac)}
+.ll-sub{font-size:14px;color:var(--ts);line-height:1.65;margin-bottom:36px;max-width:360px}
+.ll-feats{display:flex;flex-direction:column;gap:12px}
+.ll-feat{display:flex;align-items:center;gap:11px;font-size:13px;color:var(--ts)}
+.ll-feat-dot{width:6px;height:6px;border-radius:50%;background:var(--ac);flex-shrink:0}
+.ll-stats{display:flex;gap:36px;padding-top:28px;border-top:1px solid var(--bd);position:relative}
+.ll-sn{font-size:26px;font-weight:800;letter-spacing:-1px}
+.ll-sl{font-size:10px;color:var(--ts);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+.lr{flex:1;background:var(--sf);display:flex;align-items:center;justify-content:center;padding:40px}
+.lform{width:100%;max-width:356px}
+.lform-logo{width:36px;height:36px;background:var(--ac);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;margin-bottom:30px}
+.lform h2{font-size:26px;font-weight:800;letter-spacing:-.4px;margin-bottom:5px}
+.lform p{color:var(--ts);font-size:13px;margin-bottom:28px}
+.lerr{display:none;align-items:center;gap:8px;background:var(--redim);border:1.5px solid rgba(255,71,87,.25);border-radius:var(--rs);padding:10px 13px;color:var(--re);font-size:13px;margin-bottom:14px}
+.ldiv{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--tm);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.ldiv::before,.ldiv::after{content:'';flex:1;height:1px;background:var(--bd)}
+.demo-btn{width:100%;padding:11px;background:var(--s2);border:1.5px solid var(--bd);border-radius:var(--rs);color:var(--tx);font-family:var(--fn);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s}
+.demo-btn:hover{background:var(--s3);border-color:var(--bd2)}
+
+/* SIDEBAR */
+.sb-brand{padding:18px 15px 14px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px}
+.sb-ic{width:30px;height:30px;background:var(--ac);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0}
+.sb-nm{font-size:14px;font-weight:700;letter-spacing:-.2px}
+.sb-vr{font-size:10px;color:var(--tm);margin-top:1px}
+.nav-sec{padding:14px 16px 5px;font-size:10px;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.8px}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 12px;margin:1px 7px;border-radius:var(--rs);cursor:pointer;color:var(--ts);font-size:13px;font-weight:500;transition:all .12s;position:relative}
+.ni:hover{background:var(--s2);color:var(--tx)}
+.ni.active{background:var(--adim);color:var(--ac);font-weight:600}
+.ni.active::before{content:'';position:absolute;left:-7px;top:50%;transform:translateY(-50%);width:3px;height:16px;background:var(--ac);border-radius:0 2px 2px 0}
+.ni-ic{font-size:14px;width:17px;text-align:center;flex-shrink:0}
+.sb-foot{margin-top:auto;padding:12px 7px;border-top:1px solid var(--bd)}
+.usr-row{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--rs);cursor:pointer;transition:background .12s}
+.usr-row:hover{background:var(--s2)}
+.av{width:27px;height:27px;background:linear-gradient(135deg,var(--ac),var(--ach));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.un{font-size:12px;font-weight:600}
+.ur{font-size:10px;color:var(--ts)}
+
+/* TOPBAR */
+.tb-dos{font-weight:700;letter-spacing:-.2px;font-size:14px}
+.tb-meta{font-size:11px;color:var(--ts);margin-top:1px}
+.tb-right{display:flex;gap:8px;margin-left:auto;align-items:center}
+
+/* PANEL */
+.panel{display:none}
+.panel.active{display:block}
+.pg-title{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-bottom:20px}
+
+/* CARDS */
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px}
+.card:hover{border-color:var(--bd2)}
+.ct{font-size:11px;font-weight:700;color:var(--ts);text-transform:uppercase;letter-spacing:.6px;margin-bottom:15px}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px;transition:border-color .15s}
+.kpi:hover{border-color:var(--bd2)}
+.kl{font-size:10px;font-weight:600;color:var(--ts);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px}
+.kv{font-size:26px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.ks{font-size:11px;color:var(--tm);margin-top:4px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.bbl{background:var(--adim);color:var(--ac)}
+.bgr{background:var(--grdim);color:var(--gr)}
+.bye{background:var(--yedim);color:var(--ye)}
+.bre{background:var(--redim);color:var(--re)}
+.bgy{background:var(--s3);color:var(--ts)}
+.tag{display:inline-block;background:var(--s3);color:var(--tm);border-radius:4px;padding:1px 6px;font-size:10px;font-weight:600}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+/* WIZARD */
+.wiz-prog{display:flex;gap:0;margin-bottom:22px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.ws{flex:1;padding:12px 6px;text-align:center;cursor:pointer;font-size:11px;font-weight:600;color:var(--ts);border-right:1px solid var(--bd);transition:all .15s}
+.ws:last-child{border-right:none}
+.ws:hover{background:var(--s2);color:var(--tx)}
+.ws.wa{background:var(--adim);color:var(--ac)}
+.ws.wd{background:var(--grdim);color:var(--gr)}
+.ws-n{width:19px;height:19px;border-radius:50%;background:currentColor;display:flex;align-items:center;justify-content:center;margin:0 auto 3px;opacity:.6;color:var(--bg);font-size:10px;font-weight:700}
+.ws.wa .ws-n,.ws.wd .ws-n{opacity:1}
+.wp{display:none}
+.wp.active{display:block}
+.wf{display:flex;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--bd)}
+
+/* SCORE */
+.sc-wrap{text-align:center;padding:18px 0}
+.sc-ring{position:relative;display:inline-block}
+.sc-ring svg{transform:rotate(-90deg)}
+.sc-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+.sc-bars{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.sbar{display:grid;grid-template-columns:120px 1fr 38px;align-items:center;gap:9px}
+.sbar-l{font-size:11px;color:var(--ts)}
+.sbar-t{height:5px;background:var(--s3);border-radius:3px;overflow:hidden}
+.sbar-f{height:100%;border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.sbar-p{font-size:11px;font-weight:700;text-align:right}
+
+/* KANBAN */
+.kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px;min-height:400px}
+.kc{min-width:186px;flex:1;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);display:flex;flex-direction:column}
+.kch{padding:11px 13px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center}
+.kct{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.kcnt{background:var(--s3);color:var(--ts);border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+.kcs{padding:9px;display:flex;flex-direction:column;gap:7px;flex:1}
+.kcard{background:var(--s2);border:1.5px solid var(--bd);border-radius:var(--rs);padding:10px 12px;cursor:pointer;transition:all .15s}
+.kcard:hover{border-color:var(--ac);transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.kcard-n{font-size:13px;font-weight:600;margin-bottom:6px}
+.kcard-m{display:flex;gap:6px;flex-wrap:wrap}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;font-weight:700;color:var(--ts);text-transform:uppercase;letter-spacing:.5px;padding:8px 13px;border-bottom:1.5px solid var(--bd);text-align:left}
+td{padding:8px 13px;border-bottom:1px solid var(--bd);font-size:13px}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--s2)}
+.erin{background:transparent;border:none;color:var(--tx);width:100%;text-align:right;padding:3px;font-size:13px;font-family:var(--fn);font-weight:500}
+.erin:focus{outline:none;color:var(--ac)}
+
+/* TOAST */
+#toasts{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:7px;z-index:9999;pointer-events:none}
+.toast{padding:11px 15px;border-radius:var(--rs);font-size:13px;font-weight:500;display:flex;align-items:center;gap:9px;min-width:250px;animation:tIn .2s ease;box-shadow:0 8px 28px rgba(0,0,0,.5);pointer-events:all}
+.tbl{background:var(--s3);border-left:3px solid var(--ac)}
+.tgr{background:rgba(0,217,126,.1);border-left:3px solid var(--gr)}
+.tre{background:rgba(255,71,87,.1);border-left:3px solid var(--re)}
+.tye{background:rgba(245,166,35,.1);border-left:3px solid var(--ye)}
+@keyframes tIn{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+
+/* MODAL */
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:500;backdrop-filter:blur(6px)}
+.modal{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:24px;width:480px;max-width:94vw;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.mt{font-size:17px;font-weight:700;letter-spacing:-.3px;margin-bottom:5px}
+.ms{font-size:13px;color:var(--ts);margin-bottom:20px}
+.mf{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--bd)}
+
+/* TYPE SEL */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:20px}
+.tbtn{background:var(--s2);border:2px solid var(--bd);border-radius:var(--r);padding:14px;cursor:pointer;text-align:left;transition:all .15s}
+.tbtn:hover{border-color:var(--bd2);background:var(--s3)}
+.tbtn.active{border-color:var(--ac);background:var(--adim)}
+.tbi{font-size:20px;margin-bottom:5px}
+.tbl2{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:1px}
+.tbsub{font-size:10px;color:var(--ts)}
+
+/* DOS HDR */
+.dhdr{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:11px 15px;margin-bottom:15px}
+.dhdr-ic{width:32px;height:32px;background:var(--adim);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+
+/* SUBTABS */
+.stabs{display:flex;gap:2px;margin-bottom:14px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);padding:3px}
+.stab{flex:1;padding:7px;text-align:center;border-radius:5px;cursor:pointer;font-size:12px;font-weight:600;color:var(--ts);transition:all .12s;font-family:var(--fn);border:none;background:transparent}
+.stab.active{background:var(--ac);color:#fff}
+.stab:hover:not(.active){background:var(--s2);color:var(--tx)}
+
+/* AI CONTENT */
+.aib{font-size:13px;line-height:1.75;color:var(--tx);background:var(--s2);border-radius:var(--r);padding:17px}
+.aib h2{font-size:14px;font-weight:700;color:var(--ac);margin:16px 0 7px;padding-bottom:4px;border-bottom:1px solid var(--bd)}
+.aib h3{font-size:13px;font-weight:700;margin:10px 0 5px}
+.aib strong{color:var(--tx)}
+.aib ul,.aib ol{padding-left:16px;margin:5px 0}
+.aib li{margin-bottom:3px}
+.ail{display:flex;align-items:center;gap:11px;padding:22px;color:var(--ts);font-size:13px}
+.spin{width:18px;height:18px;border:2px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* PBAR */
+.pbar{height:5px;background:var(--s3);border-radius:3px;overflow:hidden;margin:4px 0}
+.pbf{height:100%;border-radius:3px;background:var(--ac);transition:width .5s}
+
+/* SLIDER */
+.slg{margin-bottom:14px}
+input[type=range]{width:100%;height:4px;background:var(--s3);border-radius:2px;appearance:none;border:none;padding:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:var(--ac);cursor:pointer;box-shadow:0 0 0 3px var(--adim)}
+
+/* TODO */
+.tdit{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;background:var(--s2);border-radius:var(--rs);border:1px solid var(--bd);margin-bottom:7px;transition:border-color .12s}
+.tdit:hover{border-color:var(--bd2)}
+.tdit.done{opacity:.45}
+.chkbx{width:15px;height:15px;border:2px solid var(--bd2);border-radius:4px;cursor:pointer;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:9px;transition:all .12s}
+.chkbx.on{background:var(--gr);border-color:var(--gr);color:var(--bg)}
+
+/* CHAT */
+.chat-w{display:flex;flex-direction:column;height:calc(100vh - 162px);background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px}
+.cmsg{display:flex;gap:9px;max-width:86%}
+.cmsg.me{flex-direction:row-reverse;margin-left:auto}
+.cbub{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:10px 13px;font-size:13px;line-height:1.55}
+.cmsg.me .cbub{background:var(--adim);border-color:rgba(67,97,255,.25)}
+.cin-wrap{padding:12px;border-top:1px solid var(--bd);display:flex;gap:9px;background:var(--bg)}
+.cin-wrap textarea{border-radius:var(--rs);min-height:44px;max-height:110px;resize:none}
+.csugg{padding:9px 13px;display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--bd);background:var(--bg)}
+.csg{background:var(--s2);border:1px solid var(--bd);border-radius:20px;padding:5px 11px;font-size:12px;cursor:pointer;color:var(--ts);transition:all .12s;font-family:var(--fn)}
+.csg:hover{border-color:var(--ac);color:var(--ac)}
+
+/* CHECKLIST */
+.ckit{display:flex;align-items:center;gap:9px;padding:8px;border-bottom:1px solid var(--bd)}
+.ckit:last-child{border-bottom:none}
+.ckit input[type=checkbox]{width:14px;height:14px;cursor:pointer;accent-color:var(--ac)}
+
+/* ACCORDION */
+.acc-it{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);margin-bottom:5px;overflow:hidden}
+.acc-h{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;cursor:pointer;font-size:13px;font-weight:600;transition:background .12s}
+.acc-h:hover{background:var(--s2)}
+.acc-b{display:none;padding:13px;border-top:1px solid var(--bd)}
+.acc-b.open{display:block}
+
+/* UTILS */
+.hr{height:1px;background:var(--bd);margin:12px 0}
+.flex{display:flex}.f1{flex:1}.ic{align-items:center}.jb{justify-content:space-between}
+.ta{color:var(--ac)}.tg{color:var(--gr)}.tr{color:var(--re)}.ty{color:var(--ye)}.td{color:var(--ts)}.tm{color:var(--tm)}
+.fw8{font-weight:800}.fw7{font-weight:700}.fw6{font-weight:600}
+.mt2{margin-top:8px}.mt3{margin-top:12px}.mt4{margin-top:16px}.mt5{margin-top:22px}
+.mb2{margin-bottom:8px}.mb3{margin-bottom:12px}.mb4{margin-bottom:16px}
+.hidden{display:none!important}
+.mono{font-variant-numeric:tabular-nums}
+.big{font-size:24px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.scroll-x{overflow-x:auto}
+
+/* GUARANTEE CARDS */
+.gar-card{background:var(--sf);border:1.5px solid var(--bd);border-radius:var(--r);padding:0;overflow:hidden;transition:border-color .15s,transform .15s;display:flex;flex-direction:column}
+.gar-card:hover{border-color:var(--bd2);transform:translateY(-1px)}
+.gar-card.eligible{border-color:rgba(0,217,126,.3)}
+.gar-card.obligatoire{border-color:rgba(255,71,87,.3)}
+.gar-card-head{padding:14px 16px;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--bd)}
+.gar-ic{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.gar-card-body{padding:14px 16px;flex:1}
+.gar-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px;font-size:12px}
+.gar-row-lbl{color:var(--ts);min-width:90px;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding-top:1px;flex-shrink:0}
+.gar-row-val{color:var(--tx);line-height:1.5;flex:1}
+.gar-avantages{margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
+.gar-av-item{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--ts);margin-bottom:4px}
+.gar-card-foot{padding:10px 16px;background:var(--s2);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.gar-legal{font-size:10px;color:var(--tm);font-family:monospace}
+/* IMPROVEMENT PANEL */
+.improv-card{background:var(--sf);border:1.5px solid var(--bd);border-radius:var(--r);padding:16px 18px;transition:border-color .15s}
+.improv-card:hover{border-color:var(--ac)}
+/* MOBILE */
+.bnav{display:none}
+@media(max-width:768px){
+  .sidebar{display:none}.app-body{flex-direction:column}.ll{display:none}.lr{width:100%}
+  .kpi-grid{grid-template-columns:1fr 1fr}.tgrid{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}
+  .kanban{flex-direction:column}
+  .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--sf);border-top:1px solid var(--bd);z-index:100;padding:5px 0}
+  .bni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 3px;cursor:pointer;color:var(--ts);font-size:10px;font-family:var(--fn)}
+  .bni.active{color:var(--ac)}.bni .ic{font-size:18px}.content{padding-bottom:68px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="ll">
+    <div>
+      <div class="ll-logo">
+        <div class="ll-logo-ic">F</div>
+        <div class="ll-logo-name">FinPro Courtage</div>
+      </div>
+      <div class="ll-h">Dossier<br>bancaire<br><span>en 30 min.</span></div>
+      <div class="ll-sub">La plateforme IA tout-en-un pour monter, analyser et présenter vos dossiers de financement professionnel à vos banques.</div>
+      <div class="ll-feats">
+        <div class="ll-feat"><div class="ll-feat-dot"></div>Score de bancabilité /20 calculé en temps réel</div>
+        <div class="ll-feat"><div class="ll-feat-dot"></div>Mémo bancaire et comité de crédit générés par IA</div>
+        <div class="ll-feat"><div class="ll-feat-dot"></div>6 types de financement couverts — acquisition, LBO, immo…</div>
+        <div class="ll-feat"><div class="ll-feat-dot"></div>Export PDF designer, pipeline Kanban, portail client</div>
+      </div>
+    </div>
+    <div class="ll-stats">
+      <div><div class="ll-sn">30 min</div><div class="ll-sl">Par dossier complet</div></div>
+      <div><div class="ll-sn">/20</div><div class="ll-sl">Score bancabilité</div></div>
+      <div><div class="ll-sn">6 types</div><div class="ll-sl">De financement</div></div>
+    </div>
+  </div>
+  <div class="lr">
+    <div class="lform">
+      <div class="lform-logo">F</div>
+      <h2>Connexion</h2>
+      <p>Accédez à votre espace courtage</p>
+      <div class="lerr" id="lerr"><span>⚠</span><span>Identifiants incorrects. Réessayez.</span></div>
+      <div class="fg"><label>Identifiant</label><input type="text" id="liu" placeholder="Votre identifiant" autocomplete="username"></div>
+      <div class="fg"><label>Mot de passe</label><input type="password" id="lip" placeholder="Votre mot de passe" autocomplete="current-password"></div>
+      <button class="bp" style="width:100%;padding:12px;font-size:14px" onclick="doLogin()">Continuer →</button>
+      <div class="ldiv">ou</div>
+      <button class="demo-btn" onclick="demoLogin()">🚀 Accès démo immédiat — sans compte</button>
+      <div style="margin-top:18px;font-size:11px;color:var(--tm);text-align:center">Identifiants : <code style="color:var(--ts)">admin</code> / <code style="color:var(--ts)">finpro2024</code></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="app-body">
+    <div class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-ic" id="sb-ic">F</div>
+        <div><div class="sb-nm" id="sb-nm">FinPro</div><div class="sb-vr">Courtage Pro</div></div>
+      </div>
+      <div class="nav-sec">Principal</div>
+      <div class="ni active" onclick="T('dashboard')"><span class="ni-ic">📊</span>Tableau de bord</div>
+      <div class="ni" onclick="T('analyse')"><span class="ni-ic">🔍</span>Analyse & Financement</div>
+      <div class="ni" onclick="T('pipeline')"><span class="ni-ic">📋</span>Pipeline Kanban</div>
+      <div class="nav-sec">Analyse</div>
+      <div class="ni" onclick="T('stress')"><span class="ni-ic">⚡</span>Simulation risque</div>
+      <div class="ni" onclick="T('garanties')"><span class="ni-ic">🛡️</span>Garanties</div>
+      <div class="ni" onclick="T('questions')"><span class="ni-ic">❓</span>Questions & DD</div>
+      <div class="nav-sec">Documents</div>
+      <div class="ni" onclick="T('comite')"><span class="ni-ic">🏛️</span>Comité de crédit</div>
+      <div class="ni" onclick="T('memo')"><span class="ni-ic">📄</span>Mémo bancaire</div>
+      <div class="ni" onclick="T('todo')"><span class="ni-ic">✅</span>To-do & Suivi</div>
+      <div class="ni" onclick="T('checklist')"><span class="ni-ic">📎</span>Checklist docs</div>
+      <div class="nav-sec">Clients</div>
+      <div class="ni" onclick="T('client')"><span class="ni-ic">👤</span>Fiche client</div>
+      <div class="ni" onclick="T('clients')"><span class="ni-ic">👥</span>Mes clients</div>
+      <div class="nav-sec">Outils</div>
+      <div class="ni" onclick="T('bodacc')"><span class="ni-ic">🔎</span>Sourcing & Veille</div>
+      <div class="ni" onclick="T('chat')"><span class="ni-ic">🤖</span>Assistant IA</div>
+      <div class="sb-foot">
+        <div class="usr-row" onclick="showAdmin()">
+          <div class="av" id="uav">A</div>
+          <div style="flex:1"><div class="un" id="uname">Admin</div><div class="ur" id="urole">Administrateur</div></div>
+          <span style="font-size:12px;color:var(--tm)">⚙</span>
+        </div>
+        <button class="bg bsm" style="width:100%;margin-top:5px;color:var(--re)" onclick="doLogout()">↩ Déconnexion</button>
+      </div>
+    </div>
+
+    <div class="main-col">
+      <div class="topbar">
+        <div>
+          <div class="tb-dos" id="tb-dos">Aucun dossier actif</div>
+          <div class="tb-meta" id="tb-meta">Créez ou chargez un dossier</div>
+        </div>
+        <div class="tb-right">
+          <span id="tb-badge"></span>
+          <button class="bg bsm" onclick="showCalcModal()" title="Calculatrice financière">🧮</button>
+          <button class="bg bsm" onclick="showRates()" title="Taux du marché">📈</button>
+          <button class="bg bsm" onclick="genBankEmail()" title="Générer email banque">✉️</button>
+          <button class="bg bsm" onclick="dupDossier()" title="Dupliquer ce dossier">⧉</button>
+          <button class="bs bsm" onclick="newDos()">+ Nouveau</button>
+          <button class="bp bsm" onclick="save();toast('Sauvegardé ✓','gr')">💾 Sauvegarder</button>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- DASHBOARD -->
+        <div class="panel active" id="tab-dashboard">
+          <div class="pg-title">Vue d'ensemble</div>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kl">Dossiers actifs</div><div class="kv" id="d-a">0</div><div class="ks">En cours</div></div>
+            <div class="kpi"><div class="kl">Pipeline</div><div class="kv ta" id="d-p">0 €</div><div class="ks">Commissions estimées</div></div>
+            <div class="kpi"><div class="kl">Commissions gagnées</div><div class="kv tg" id="d-g">0 €</div><div class="ks">Dossiers accordés</div></div>
+            <div class="kpi"><div class="kl">Taux transformation</div><div class="kv" id="d-t">—</div><div class="ks">Accordés / Total</div></div>
+          </div>
+          <div class="card mb4" style="padding:12px 18px">
+            <div class="ct" style="margin-bottom:8px">Actions rapides</div>
+            <div id="d-quick" style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="bs bsm" onclick="showCalcModal()">🧮 Calculatrice</button>
+              <button class="bs bsm" onclick="showRates()">📈 Taux marché</button>
+              <button class="bs bsm" onclick="exportBackup()">💾 Sauvegarde</button>
+              <button class="bs bsm" onclick="importBackup()">📂 Restaurer</button>
+              <button class="bs bsm" onclick="T('garanties')">🛡️ Garanties</button>
+            </div>
+          </div>
+          <div class="g2">
+            <div class="card"><div class="ct">Pipeline par stade</div><div id="d-funnel"></div></div>
+            <div class="card"><div class="ct">Dossiers récents</div><div id="d-recent"><div class="td" style="text-align:center;padding:24px;font-size:13px">Aucun dossier — créez-en un</div></div></div>
+          </div>
+        </div>
+
+        <!-- ANALYSE -->
+        <div class="panel" id="tab-analyse">
+          <div class="pg-title">Analyse & Financement</div>
+          <div id="type-sel">
+            <div style="font-size:13px;color:var(--ts);margin-bottom:14px">Type de financement</div>
+            <div class="tgrid">
+              <div class="tbtn active" id="type-acq" onclick="selType('acq')"><div class="tbi">🏢</div><div class="tbl2">Acquisition</div><div class="tbsub">Reprise fonds / titres</div></div>
+              <div class="tbtn" id="type-cr" onclick="selType('cr')"><div class="tbi">🚀</div><div class="tbl2">Création</div><div class="tbsub">Nouveau projet</div></div>
+              <div class="tbtn" id="type-dv" onclick="selType('dv')"><div class="tbi">📈</div><div class="tbl2">Développement</div><div class="tbsub">Investissement</div></div>
+              <div class="tbtn" id="type-rf" onclick="selType('rf')"><div class="tbi">🔄</div><div class="tbl2">Refinancement</div><div class="tbsub">Restructuration</div></div>
+              <div class="tbtn" id="type-im" onclick="selType('im')"><div class="tbi">🏗️</div><div class="tbl2">Immobilier pro</div><div class="tbsub">Locaux pro</div></div>
+              <div class="tbtn" id="type-lb" onclick="selType('lb')"><div class="tbi">🎯</div><div class="tbl2">LBO / Transmission</div><div class="tbsub">Effet levier</div></div>
+            </div>
+          </div>
+
+          <!-- WIZARD ACQ -->
+          <div id="wiz-acq">
+            <div class="dhdr" id="dhdr" style="display:none">
+              <div class="dhdr-ic">📁</div>
+              <div style="flex:1"><div style="font-size:15px;font-weight:700;letter-spacing:-.2px" id="d-ttl">Nouveau dossier</div><div style="font-size:11px;color:var(--ts);margin-top:1px" id="d-meta">Acquisition · Générique</div></div>
+              <select id="d-stage" onchange="D._s=this.value;syncS();save()" style="width:auto;font-size:12px">
+                <option value="prospection">📞 Prospection</option><option value="instruction">📁 Instruction</option>
+                <option value="attente">⏳ En attente</option><option value="accorde">✅ Accordé</option><option value="refuse">❌ Refusé</option>
+              </select>
+            </div>
+            <div class="wiz-prog" id="wprog">
+              <div class="ws wa" id="wb1" onclick="goS(1)"><div class="ws-n">1</div>Identification</div>
+              <div class="ws" id="wb2" onclick="goS(2)"><div class="ws-n">2</div>Données fin.</div>
+              <div class="ws" id="wb3" onclick="goS(3)"><div class="ws-n">3</div>Plan E/R</div>
+              <div class="ws" id="wb4" onclick="goS(4)"><div class="ws-n">4</div>Score & KPIs</div>
+              <div class="ws" id="wb5" onclick="goS(5)"><div class="ws-n">5</div>Banques & Actions</div>
+            </div>
+            <!-- Step 1 -->
+            <div class="wp active" id="s1">
+              <div class="card mb4">
+                <div class="ct">Identification</div>
+                <div class="g2">
+                  <div class="fg"><label>Nom du dossier *</label><input type="text" id="f-nom" placeholder="Ex : Restaurant Le Soleil" oninput="D.nom=this.value;updH();schedSave()"></div>
+                  <div class="fg"><label>Secteur</label><select id="f-sect" onchange="D.sect=this.value;compute()"><option value="generique">Générique</option><option value="restauration">Restauration</option><option value="commerce">Commerce</option><option value="services">Services</option><option value="btp">BTP</option><option value="industrie">Industrie</option><option value="tech">Tech / SaaS</option></select></div>
+                </div>
+                <div class="fg"><label>Notes privées courtier</label><textarea id="f-notes" placeholder="Observations confidentielles..." rows="3" oninput="D.notes=this.value"></textarea></div>
+              </div>
+              <div class="card mb4">
+                <div class="ct">Import bilan PDF</div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <button class="bs bsm" onclick="document.getElementById('pf').click()">📁 Importer PDF</button>
+                  <input type="file" id="pf" accept=".pdf" style="display:none" onchange="onPDF(this)">
+                  <button class="bp bsm" onclick="aiPDF()">✨ Extraire avec l'IA</button>
+                  <span id="pst" style="font-size:12px;color:var(--ts)">Aucun fichier</span>
+                </div>
+                <div id="pres" style="display:none;margin-top:11px"></div>
+              </div>
+              <div class="wf"><div></div><button class="bp" onclick="goS(2)">Données financières →</button></div>
+            </div>
+            <!-- Step 2 -->
+            <div class="wp" id="s2">
+              <div class="card mb4">
+                <div class="ct">Données financières — Exercice N</div>
+                <div class="g3">
+                  <div class="fg"><label>CA N (€)</label><input type="number" id="f-ca" placeholder="0" oninput="D.ca=+this.value;compute()"></div>
+                  <div class="fg"><label>EBE / EBITDA (€)</label><input type="number" id="f-ebe" placeholder="0" oninput="D.ebe=+this.value;compute()"></div>
+                  <div class="fg"><label>Résultat net (€)</label><input type="number" id="f-rn" placeholder="0" oninput="D.rn=+this.value;compute()"></div>
+                  <div class="fg"><label>CAF (€)</label><input type="number" id="f-caf" placeholder="Auto: RN+EBE×0.25" oninput="D.caf=+this.value;compute()"></div>
+                  <div class="fg"><label>Dettes financières (€)</label><input type="number" id="f-dettes" placeholder="0" oninput="D.dettes=+this.value;compute()"></div>
+                  <div class="fg"><label>Capitaux propres (€)</label><input type="number" id="f-cp" placeholder="0" oninput="D.cp=+this.value;compute()"></div>
+                </div>
+              </div>
+              <div class="card mb4">
+                <div class="ct">Évolution 3 exercices</div>
+                <div class="scroll-x"><table>
+                  <thead><tr><th>Indicateur</th><th>N-2</th><th>N-1</th><th>N</th><th>TCAM</th></tr></thead>
+                  <tbody>
+                    <tr><td class="td">CA (€)</td><td><input class="erin" type="number" id="hca2" oninput="computeH()"></td><td><input class="erin" type="number" id="hca1" oninput="computeH()"></td><td class="ta fw6" id="hca0">—</td><td id="hcat" style="font-size:11px"></td></tr>
+                    <tr><td class="td">EBE (€)</td><td><input class="erin" type="number" id="hebe2" oninput="computeH()"></td><td><input class="erin" type="number" id="hebe1" oninput="computeH()"></td><td class="ta fw6" id="hebe0">—</td><td id="hebet" style="font-size:11px"></td></tr>
+                    <tr><td class="td">RN (€)</td><td><input class="erin" type="number" id="hrn2" oninput="computeH()"></td><td><input class="erin" type="number" id="hrn1" oninput="computeH()"></td><td class="ta fw6" id="hrn0">—</td><td id="hrnt" style="font-size:11px"></td></tr>
+                  </tbody>
+                </table></div>
+                <button class="bs bsm mt3" onclick="doTrends()">📈 Analyser les tendances</button>
+                <div id="trend-r" style="margin-top:7px;font-size:12px;color:var(--ts)"></div>
+              </div>
+              <div class="wf"><button class="bs" onclick="goS(1)">← Retour</button><button class="bp" onclick="goS(3)">Plan E/R →</button></div>
+            </div>
+            <!-- Step 3 -->
+            <div class="wp" id="s3">
+              <div class="g2">
+                <div class="card">
+                  <div class="ct">📤 Emplois</div>
+                  <table><tbody>
+                    <tr><td class="td" style="font-size:12px">Prix de cession</td><td><input class="erin" type="number" id="ep" oninput="D.prix=+this.value;computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Frais d'acquisition</td><td><input class="erin" type="number" id="efa" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Droits de mutation</td><td><input class="erin" type="number" id="edm" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Frais nantissement</td><td><input class="erin" type="number" id="ena" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Garantie BPI</td><td><input class="erin" type="number" id="ebpi" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Frais dossier banque</td><td><input class="erin" type="number" id="efd" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">BFR</td><td><input class="erin" type="number" id="ebfr" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Travaux</td><td><input class="erin" type="number" id="etr" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Autres</td><td><input class="erin" type="number" id="eae" oninput="computeER()"></td></tr>
+                    <tr style="border-top:2px solid var(--bd)"><td style="font-weight:700;font-size:12px">TOTAL EMPLOIS</td><td style="font-weight:700;text-align:right;color:var(--re)" id="ete">0 €</td></tr>
+                  </tbody></table>
+                </div>
+                <div class="card">
+                  <div class="ct">📥 Ressources</div>
+                  <table><tbody>
+                    <tr><td class="td" style="font-size:12px">Apport personnel</td><td><input class="erin" type="number" id="rap" oninput="D.ap=+this.value;computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Prêt bancaire</td><td><input class="erin" type="number" id="rpt" oninput="D.pt=+this.value;computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Durée prêt (mois)</td><td><input class="erin" type="number" id="rdur" placeholder="84" oninput="D.dur=+this.value;computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Crédit vendeur</td><td><input class="erin" type="number" id="rcv" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Prêt honneur 0%</td><td><input class="erin" type="number" id="rph" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">BPI financement</td><td><input class="erin" type="number" id="rbpi" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Subventions</td><td><input class="erin" type="number" id="rsv" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">CCA</td><td><input class="erin" type="number" id="rcca" oninput="computeER()"></td></tr>
+                    <tr><td class="td" style="font-size:12px">Autres</td><td><input class="erin" type="number" id="rar" oninput="computeER()"></td></tr>
+                    <tr style="border-top:2px solid var(--bd)"><td style="font-weight:700;font-size:12px">TOTAL RESSOURCES</td><td style="font-weight:700;text-align:right;color:var(--gr)" id="etr2">0 €</td></tr>
+                  </tbody></table>
+                </div>
+              </div>
+              <div class="card mt3">
+                <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+                  <div><div style="font-size:10px;color:var(--ts);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Solde E/R</div><div class="big" id="er-sol">0 €</div></div>
+                  <div><div style="font-size:10px;color:var(--ts);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Mensualité (4.5%)</div><div class="big ta" id="er-men">0 €/mois</div></div>
+                  <div style="flex:1;min-width:200px">
+                    <label>Apport : <span id="ap-pct" class="ta">0%</span></label>
+                    <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+                      <span style="font-size:11px;color:var(--tm)">0%</span>
+                      <input type="range" min="0" max="60" value="0" id="ap-sl" oninput="onApSl(this.value)" style="flex:1">
+                      <span style="font-size:11px;color:var(--tm)">60%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="wf"><button class="bs" onclick="goS(2)">← Retour</button><button class="bp" onclick="goS(4)">Score & Analyse →</button></div>
+            </div>
+            <!-- Step 4 -->
+            <div class="wp" id="s4">
+              <div class="g2">
+                <div class="card">
+                  <div class="sc-wrap">
+                    <div class="sc-ring">
+                      <svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="45" fill="none" stroke="var(--s3)" stroke-width="9"/><circle id="scring" cx="65" cy="65" r="45" fill="none" stroke="var(--gr)" stroke-width="9" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7" style="transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1),stroke .5s"/></svg>
+                      <div class="sc-num" id="scn">—</div>
+                    </div>
+                    <div style="font-size:11px;color:var(--ts);margin-top:8px">Score de bancabilité /20</div>
+                    <div id="sc-vd" style="margin-top:10px;padding:6px 16px;border-radius:20px;display:inline-block;font-size:12px;font-weight:700"></div>
+                  </div>
+                  <div class="hr"></div>
+                  <div class="sc-bars" id="scbars"></div>
+                </div>
+                <div>
+                  <div class="card mb3"><div class="ct">8 Indicateurs clés</div><div id="kpi8" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div></div>
+                  <div class="card"><div class="ct">Analyse automatique</div><div id="verdict-c" style="font-size:13px;line-height:1.65"><div class="td">Renseignez les données financières...</div></div></div>
+                </div>
+              </div>
+              <div class="g2 mt3">
+                <div class="card">
+                  <div class="ct">Stress test rapide</div>
+                  <div class="slg"><label>Variation CA : <span id="stcal" class="ta">0%</span></label><div style="display:flex;gap:8px;align-items:center;margin-top:5px"><span style="font-size:11px;color:var(--tm)">-40%</span><input type="range" min="-40" max="20" value="0" id="stca" oninput="document.getElementById('stcal').textContent=this.value+'%';stressQ()" style="flex:1"><span style="font-size:11px;color:var(--tm)">+20%</span></div></div>
+                  <div class="slg"><label>Variation marge EBE : <span id="stmgl" class="ta">0 pt</span></label><div style="display:flex;gap:8px;align-items:center;margin-top:5px"><span style="font-size:11px;color:var(--tm)">-10pt</span><input type="range" min="-10" max="5" value="0" id="stmg" oninput="document.getElementById('stmgl').textContent=this.value+' pt';stressQ()" style="flex:1"><span style="font-size:11px;color:var(--tm)">+5pt</span></div></div>
+                  <div id="stqr" style="font-size:13px;color:var(--ts);margin-top:8px"></div>
+                </div>
+                <div class="card">
+                  <div class="ct">Commission courtier</div>
+                  <div class="g2"><div class="fg"><label>Taux (%)</label><input type="number" id="ctx" value="1.5" step="0.1" oninput="computeComm()"></div><div class="fg"><label>Base</label><select id="cbase" onchange="computeComm()"><option value="pt">Prêt bancaire</option><option value="prix">Prix cession</option></select></div></div>
+                  <div class="fg"><label>Minimum (€)</label><input type="number" id="cmin" value="3000" oninput="computeComm()"></div>
+                  <div style="font-size:19px;font-weight:800;letter-spacing:-.5px;color:var(--ac)" id="comm-r">Commission : 0 €</div>
+                </div>
+              </div>
+              <div class="wf"><button class="bs" onclick="goS(3)">← Retour</button><button class="bp" onclick="goS(5)">Banques & Actions →</button></div>
+            </div>
+            <!-- Step 5 -->
+            <div class="wp" id="s5">
+              <div class="card mb4"><div class="ct">🏦 Banques recommandées</div><div id="bnkr" class="td" style="font-size:13px;padding:8px 0">Calculez le score pour les recommandations.</div></div>
+              <div class="card mb4"><div class="ct">Générer les documents</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="bs" onclick="T('memo');genMemo()">📄 Mémo bancaire IA</button><button class="bs" onclick="T('comite');genComite()">🏛️ Simulation comité IA</button><button class="bs" onclick="exportPDF('analyse')">📊 Export analyse crédit</button><button class="bs" onclick="T('client');genMandat()">📝 Mandat de courtage</button><button class="bs" onclick="genBankEmail()">✉️ Email pour la banque</button><button class="bs" onclick="T('garanties');garFilter('eligible')">🛡️ Plan de garanties</button></div></div>
+              <div class="card"><div class="ct">Valorisation multicritères</div><div id="valor" class="td" style="font-size:13px">En attente des données...</div></div>
+              <div class="wf"><button class="bs" onclick="goS(4)">← Retour</button><button class="bp" onclick="save();toast('Dossier finalisé ✓','gr')">💾 Finaliser</button></div>
+            </div>
+          </div><!-- /wiz-acq -->
+
+          <!-- OTHER WIZARDS (simplified) -->
+          <div id="wiz-cr" style="display:none"><div class="card"><div class="ct">🚀 Création</div><div class="g2"><div class="fg"><label>Nom projet</label><input type="text" id="crn"></div><div class="fg"><label>Secteur</label><select id="crs"><option>Commerce</option><option>Services</option><option>Restauration</option><option>Tech</option></select></div><div class="fg"><label>Investissement (€)</label><input type="number" id="cri" oninput="computeCr()"></div><div class="fg"><label>Apport (€)</label><input type="number" id="cra" oninput="computeCr()"></div><div class="fg"><label>CA An1 prévu (€)</label><input type="number" id="crca" oninput="computeCr()"></div><div class="fg"><label>Marge brute (%)</label><input type="number" id="crmg" placeholder="30" oninput="computeCr()"></div></div><div id="crr" style="margin-top:12px"></div><button class="bp mt3" onclick="aiCr()">✨ Analyser avec l'IA</button><div id="crai" class="aib" style="display:none;margin-top:13px"></div></div></div>
+          <div id="wiz-rf" style="display:none"><div class="card"><div class="ct">🔄 Refinancement</div><div class="g2"><div><div style="font-weight:600;margin-bottom:10px">Prêt actuel</div><div class="fg"><label>Capital restant (€)</label><input type="number" id="rfc" oninput="computeRf()"></div><div class="fg"><label>Taux actuel (%)</label><input type="number" id="rfta" placeholder="3.5" step="0.1" oninput="computeRf()"></div><div class="fg"><label>Durée restante (mois)</label><input type="number" id="rfda" placeholder="60" oninput="computeRf()"></div><div class="fg"><label>Mensualité actuelle (€)</label><input type="number" id="rfma" oninput="computeRf()"></div></div><div><div style="font-weight:600;margin-bottom:10px">Nouveau financement</div><div class="fg"><label>Nouveau taux (%)</label><input type="number" id="rftn" placeholder="2.5" step="0.1" oninput="computeRf()"></div><div class="fg"><label>Nouvelle durée (mois)</label><input type="number" id="rfdn" placeholder="84" oninput="computeRf()"></div><div class="fg"><label>Frais (€)</label><input type="number" id="rffr" oninput="computeRf()"></div></div></div><div id="rfr" style="margin-top:14px"></div></div></div>
+          <div id="wiz-im" style="display:none"><div class="card"><div class="ct">🏗️ Immobilier professionnel</div><div class="g2"><div class="fg"><label>Type</label><select id="imt"><option>Bureau</option><option>Entrepôt</option><option>Local commercial</option><option>Atelier</option></select></div><div class="fg"><label>Valeur (€)</label><input type="number" id="imv" oninput="computeIm()"></div><div class="fg"><label>Frais notaire (€)</label><input type="number" id="imfn" oninput="computeIm()"></div><div class="fg"><label>Travaux (€)</label><input type="number" id="imtr" oninput="computeIm()"></div><div class="fg"><label>Apport (€)</label><input type="number" id="ima" oninput="computeIm()"></div><div class="fg"><label>Loyer mensuel (€)</label><input type="number" id="iml" oninput="computeIm()"></div><div class="fg"><label>Charges (€/mois)</label><input type="number" id="imc" oninput="computeIm()"></div><div class="fg"><label>Taux (%)</label><input type="number" id="imtx" placeholder="4.5" step="0.1" oninput="computeIm()"></div><div class="fg"><label>Durée (ans)</label><input type="number" id="imd" placeholder="20" oninput="computeIm()"></div></div><div id="imr" style="margin-top:13px"></div></div></div>
+          <div id="wiz-lb" style="display:none"><div class="card"><div class="ct">🎯 LBO / Transmission</div><div class="g2"><div><div style="font-weight:600;margin-bottom:10px">Valorisation</div><div class="fg"><label>EBITDA cible (€)</label><input type="number" id="lbe" oninput="computeLb()"></div><div class="fg"><label>Multiple entrée (x)</label><input type="number" id="lbm" placeholder="5" step="0.5" oninput="computeLb()"></div><div class="fg"><label>% Dette senior</label><input type="number" id="lbd" placeholder="60" oninput="computeLb()"></div></div><div><div style="font-weight:600;margin-bottom:10px">Simulation sortie</div><div class="fg"><label>Horizon (ans)</label><input type="number" id="lbh" placeholder="5" oninput="computeLb()"></div><div class="fg"><label>Multiple sortie (x)</label><input type="number" id="lbmx" placeholder="6" step="0.5" oninput="computeLb()"></div><div class="fg"><label>Croissance EBITDA/an (%)</label><input type="number" id="lbg" placeholder="5" step="0.5" oninput="computeLb()"></div></div></div><div id="lbr" style="margin-top:13px"></div></div></div>
+          <div id="wiz-dv" style="display:none"><div class="card"><div class="ct">📈 Développement</div><div class="g2"><div class="fg"><label>CA actuel (€)</label><input type="number" id="dvca" oninput="computeDv()"></div><div class="fg"><label>Type invest.</label><select id="dvt"><option>Équipement</option><option>Immobilier</option><option>Recrutement</option><option>Digital</option></select></div><div class="fg"><label>Montant invest. (€)</label><input type="number" id="dvm" oninput="computeDv()"></div><div class="fg"><label>CA additionnel (€)</label><input type="number" id="dvadd" oninput="computeDv()"></div><div class="fg"><label>Apport (€)</label><input type="number" id="dvap" oninput="computeDv()"></div><div class="fg"><label>Durée (mois)</label><input type="number" id="dvd" placeholder="60" oninput="computeDv()"></div></div><div id="dvr" style="margin-top:13px"></div></div></div>
+        </div><!-- /tab-analyse -->
+
+        <!-- STRESS -->
+        <div class="panel" id="tab-stress">
+          <div class="pg-title">Simulation de risque</div>
+          <div class="g2 mb4">
+            <div class="card"><div class="ct">Paramètres de stress</div><div class="slg"><label>Variation CA : <span id="sscal" class="ta">0%</span></label><div style="display:flex;gap:8px;align-items:center;margin-top:5px"><span style="font-size:11px;color:var(--tm)">-40%</span><input type="range" min="-40" max="20" value="0" id="ssca" oninput="document.getElementById('sscal').textContent=this.value+'%';computeStress()" style="flex:1"><span style="font-size:11px;color:var(--tm)">+20%</span></div></div><div class="slg mt3"><label>Variation marge : <span id="ssmgl" class="ta">0 pt</span></label><div style="display:flex;gap:8px;align-items:center;margin-top:5px"><span style="font-size:11px;color:var(--tm)">-10pt</span><input type="range" min="-10" max="5" value="0" id="ssmg" oninput="document.getElementById('ssmgl').textContent=this.value+' pt';computeStress()" style="flex:1"><span style="font-size:11px;color:var(--tm)">+5pt</span></div></div></div>
+            <div class="card"><div class="ct">3 scénarios automatiques</div><div id="ss-scen"><div class="td text-sm">Ouvrez un dossier avec données financières.</div></div></div>
+          </div>
+          <div class="card"><div class="ct">Matrice de sensibilité</div><div id="ss-mx" class="scroll-x" style="margin-top:4px"></div></div>
+        </div>
+
+        <!-- GARANTIES -->
+        <div class="panel" id="tab-garanties">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+            <div>
+              <div class="pg-title" style="margin-bottom:4px">Garanties bancaires</div>
+              <div style="font-size:13px;color:var(--ts)">Catalogue complet des sûretés et garanties disponibles en financement professionnel</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="bs bsm" onclick="T('analyse');goS(4)">📊 Voir le score</button>
+              <button class="bp bsm" onclick="exportGarPDF()">📥 Plan de garanties PDF</button>
+            </div>
+          </div>
+          <!-- Summary KPIs -->
+          <div id="gar-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px"></div>
+          <!-- Filters -->
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px" id="gar-filters">
+            <button class="bp bsm" id="gf-all" onclick="garFilter('all')">Toutes</button>
+            <button class="bs bsm" id="gf-reelle" onclick="garFilter('reelle')">🏛️ Réelles</button>
+            <button class="bs bsm" id="gf-personnelle" onclick="garFilter('personnelle')">👤 Personnelles</button>
+            <button class="bs bsm" id="gf-organisme" onclick="garFilter('organisme')">🏦 Organismes</button>
+            <button class="bs bsm" id="gf-assurance" onclick="garFilter('assurance')">🛡️ Assurances</button>
+            <div style="margin-left:auto;display:flex;gap:6px">
+              <button class="bs bsm" id="gf-eligible" onclick="garFilter('eligible')">✅ Éligibles uniquement</button>
+            </div>
+          </div>
+          <div id="grt" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px"></div>
+          <!-- Sector benchmarks -->
+          <div class="card mt4" id="gar-bench">
+            <div class="ct">📐 Pratiques bancaires par secteur</div>
+            <div id="bench-content"></div>
+          </div>
+        </div>
+
+        <!-- QUESTIONS -->
+        <div class="panel" id="tab-questions">
+          <div class="pg-title">Questions & Due Diligence</div>
+          <div class="stabs"><button class="stab active" onclick="stab('q',0)">Cédant</button><button class="stab" onclick="stab('q',1)">Banque</button><button class="stab" onclick="stab('q',2)">Grille DD</button></div>
+          <div id="qp0"><div class="card"><div class="ct">Questions pour le cédant</div><button class="bp bsm mb3" onclick="genQ('cedant')">✨ Générer avec l'IA</button><div id="q-ced"><div class="td">Cliquez pour générer des questions ciblées.</div></div></div></div>
+          <div id="qp1" style="display:none"><div class="card"><div class="ct">Questions pour la banque</div><button class="bp bsm mb3" onclick="genQ('banque')">✨ Générer avec l'IA</button><div id="q-bnk"><div class="td">Cliquez pour générer des questions ciblées.</div></div></div></div>
+          <div id="qp2" style="display:none"><div class="card"><div class="ct">Grille de due diligence</div><div id="ddgrid"></div></div></div>
+        </div>
+
+        <!-- COMITE -->
+        <div class="panel" id="tab-comite">
+          <div class="pg-title">Comité de crédit</div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:13px"><div class="ct" style="margin:0">Simulation IA d'un comité de crédit</div><div class="flex" style="gap:8px"><button class="bp bsm" onclick="genComite()">✨ Simuler</button><button class="bs bsm" onclick="exportPDF('comite')">📥 PDF</button></div></div>
+            <div id="comite-c"><div class="td" style="padding:20px 0">Cliquez "Simuler" pour obtenir les objections et contre-arguments.</div></div>
+          </div>
+        </div>
+
+        <!-- MEMO -->
+        <div class="panel" id="tab-memo">
+          <div class="pg-title">Mémo bancaire</div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:13px"><div class="ct" style="margin:0">Mémo structuré en 5 parties</div><div class="flex" style="gap:8px"><button class="bp bsm" onclick="genMemo()">✨ Générer</button><button class="bs bsm" id="copy-btn" style="display:none" onclick="copyMemo()">📋 Copier</button><button class="bs bsm" onclick="exportPDF('memo')">📥 PDF</button></div></div>
+            <div id="memo-c"><div class="td" style="padding:20px 0">Cliquez "Générer" pour créer un mémo bancaire professionnel.</div></div>
+          </div>
+        </div>
+
+        <!-- TODO -->
+        <div class="panel" id="tab-todo">
+          <div class="pg-title">To-do & Suivi banque</div>
+          <div class="g2">
+            <div class="card">
+              <div class="ct">Nouvelle tâche</div>
+              <div class="fg"><label>Description *</label><input type="text" id="tdt" placeholder="Ex : Fournir les 3 derniers bilans" onkeydown="if(event.key==='Enter')addTodo()"></div>
+              <div class="g2"><div class="fg"><label>Catégorie</label><select id="tdcat"><option value="banque">🏦 Banque</option><option value="juridique">⚖️ Juridique</option><option value="comptabilite">📊 Comptabilité</option><option value="client">👤 Client</option></select></div><div class="fg"><label>Priorité</label><select id="tdprio"><option value="high">🔴 Urgent</option><option value="normal" selected>🟡 Normal</option><option value="low">🟢 Faible</option></select></div></div>
+              <div class="g2"><div class="fg"><label>Responsable</label><select id="tdresp"><option value="courtier">Courtier</option><option value="client">Client</option><option value="banque">Banque</option><option value="avocat">Avocat</option><option value="comptable">Comptable</option></select></div><div class="fg"><label>Date limite</label><input type="date" id="tddl"></div></div>
+              <button class="bp" onclick="addTodo()">+ Ajouter</button>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <div style="font-size:15px;font-weight:700;letter-spacing:-.2px">Tâches</div>
+                <div class="flex" style="gap:8px"><select id="tdf" onchange="renderTodos()" style="width:auto;font-size:12px;padding:5px 9px"><option value="all">Toutes</option><option value="banque">Banque</option><option value="juridique">Juridique</option><option value="comptabilite">Comptabilité</option><option value="client">Client</option><option value="done">Terminées</option></select><button class="bs bsm" onclick="exportTodoPDF()">📤 Export PDF</button></div>
+              </div>
+              <div id="todo-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLIENT -->
+        <div class="panel" id="tab-client">
+          <div class="pg-title">Fiche client & Mandat</div>
+          <div class="g2">
+            <div class="card"><div class="ct">Informations client</div><div class="fg"><label>Nom complet</label><input type="text" id="cln" placeholder="Jean Dupont" oninput="D.clN=this.value"></div><div class="fg"><label>Email</label><input type="email" id="cle" placeholder="jean@exemple.fr" oninput="D.clE=this.value"></div><div class="fg"><label>Téléphone</label><input type="tel" id="clt" placeholder="06 12 34 56 78" oninput="D.clT=this.value"></div><div class="fg"><label>Société / Projet</label><input type="text" id="cls" placeholder="SARL Le Soleil" oninput="D.clS=this.value"></div><div class="fg"><label>Stade</label><select id="cl-stage" onchange="D._s=this.value;syncS();save()"><option value="prospection">📞 Prospection</option><option value="instruction">📁 Instruction</option><option value="attente">⏳ En attente</option><option value="accorde">✅ Accordé</option><option value="refuse">❌ Refusé</option></select></div></div>
+            <div class="card"><div class="ct">Mandat de courtage</div><div class="fg"><label>Taux commission (%)</label><input type="number" id="mttx" value="1.5" step="0.1"></div><div class="fg"><label>Durée mandat</label><select id="mtdur"><option>3 mois</option><option selected>6 mois</option><option>12 mois</option></select></div><div class="fg"><label>Objet de la mission</label><textarea id="mtobj" placeholder="Recherche et mise en place d'un financement bancaire pour..." rows="3"></textarea></div><div class="flex mt3" style="gap:8px"><button class="bp bsm" onclick="genMandat()">✨ Générer le mandat</button><button class="bs bsm" onclick="exportPDF('mandat')">📥 PDF</button></div><div id="mandat-c" style="margin-top:12px"></div></div>
+          </div>
+          <div class="card mt3"><div class="ct">Timeline & Notes</div><textarea id="cl-tl" placeholder="Notes de suivi, dates clés..." rows="4" oninput="D.clTL=this.value"></textarea></div>
+        </div>
+
+        <!-- CHECKLIST -->
+        <div class="panel" id="tab-checklist">
+          <div class="pg-title">Checklist documents</div>
+          <div class="stabs"><button class="stab active" onclick="stab('chk',0)">Achat de fonds</button><button class="stab" onclick="stab('chk',1)">Cession de titres</button><button class="stab" onclick="stab('chk',2)">Création</button><button class="stab" onclick="stab('chk',3)">Mission courtier</button></div>
+          <div id="chkp0"><div class="card"><div class="ct">Documents — Achat de fonds</div><div id="chk-f"></div></div></div>
+          <div id="chkp1" style="display:none"><div class="card"><div class="ct">Documents — Cession de titres</div><div id="chk-t"></div></div></div>
+          <div id="chkp2" style="display:none"><div class="card"><div class="ct">Documents — Création</div><div id="chk-c"></div></div></div>
+          <div id="chkp3" style="display:none"><div class="card"><div class="ct">Checklist — Mission courtier</div><div id="chk-m"></div></div></div>
+        </div>
+
+        <!-- PIPELINE -->
+        <div class="panel" id="tab-pipeline">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div class="pg-title" style="margin:0">Pipeline Kanban</div><button class="bs bsm" onclick="newDos()">+ Nouveau dossier</button></div>
+          <div id="kf-wrap" style="display:flex;gap:6px;margin-bottom:13px;flex-wrap:wrap"><div class="badge bbl" style="cursor:pointer;padding:5px 13px" onclick="kFilter('all')">Tous</div><div class="badge bgy" style="cursor:pointer;padding:5px 13px" onclick="kFilter('prospection')">Prospection</div><div class="badge bgy" style="cursor:pointer;padding:5px 13px" onclick="kFilter('instruction')">Instruction</div><div class="badge bgy" style="cursor:pointer;padding:5px 13px" onclick="kFilter('attente')">En attente</div><div class="badge bgr" style="cursor:pointer;padding:5px 13px" onclick="kFilter('accorde')">Accordés</div><div class="badge bre" style="cursor:pointer;padding:5px 13px" onclick="kFilter('refuse')">Refusés</div></div>
+          <div class="kanban" id="kanban"></div>
+        </div>
+
+        <!-- CLIENTS -->
+        <div class="panel" id="tab-clients">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div class="pg-title" style="margin:0">Mes clients</div><button class="bp" onclick="openCM()">+ Inviter un client</button></div>
+          <div id="clients-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px"></div>
+        </div>
+
+        <!-- BODACC -->
+        <div class="panel" id="tab-bodacc">
+          <div class="pg-title">Sourcing & Veille BODACC</div>
+          <div class="card mb4"><div class="ct">Analyse IA du marché de la cession</div><div class="flex mb3" style="gap:8px"><input type="text" id="bodq" placeholder="Secteur, ville, type d'activité..." style="flex:1"><button class="bp" onclick="searchBodacc()">🔍 Analyser</button></div><div id="bodr" class="td" style="font-size:13px">Entrez vos critères pour une analyse IA du marché.</div></div>
+          <div class="g3"><a href="https://www.bodacc.fr" target="_blank" class="card" style="display:block" onmouseover="this.style.borderColor='var(--ac)'" onmouseout="this.style.borderColor='var(--bd)'"><div style="font-size:22px;margin-bottom:9px">📰</div><div style="font-weight:700;margin-bottom:3px">BODACC.fr</div><div style="font-size:11px;color:var(--ts)">Bulletins officiels d'annonces civiles</div></a><a href="https://www.transentreprise.com" target="_blank" class="card" style="display:block" onmouseover="this.style.borderColor='var(--ac)'" onmouseout="this.style.borderColor='var(--bd)'"><div style="font-size:22px;margin-bottom:9px">🤝</div><div style="font-weight:700;margin-bottom:3px">Transentreprise</div><div style="font-size:11px;color:var(--ts)">Bourse nationale de transmission</div></a><a href="https://www.bpifrance.fr" target="_blank" class="card" style="display:block" onmouseover="this.style.borderColor='var(--ac)'" onmouseout="this.style.borderColor='var(--bd)'"><div style="font-size:22px;margin-bottom:9px">🏦</div><div style="font-weight:700;margin-bottom:3px">BPI Transmission</div><div style="font-size:11px;color:var(--ts)">Dispositifs BPI reprise</div></a></div>
+        </div>
+
+        <!-- CHAT -->
+        <div class="panel" id="tab-chat">
+          <div class="pg-title">Assistant IA</div>
+          <div class="chat-w">
+            <div class="csugg"><button class="csg" onclick="sugg('Analyse les points forts et faiblesses de ce dossier')">📊 Analyse dossier</button><button class="csg" onclick="sugg('Quelles banques sont les plus adaptées ?')">🏦 Banques</button><button class="csg" onclick="sugg('Quels sont les risques principaux ?')">⚠️ Risques</button><button class="csg" onclick="sugg('Comment améliorer le score ?')">📈 Score</button><button class="csg" onclick="sugg('Rédige un email de relance banque')">✉️ Email relance</button></div>
+            <div class="chat-msgs" id="chat-msgs"><div class="cmsg"><div class="av" style="flex-shrink:0;align-self:flex-end">🤖</div><div class="cbub">Bonjour ! Je suis votre assistant FinPro, spécialisé en financement professionnel. Je connais le contexte de votre dossier actif. Comment puis-je vous aider ?</div></div></div>
+            <div class="cin-wrap"><textarea id="chat-in" placeholder="Posez votre question..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea><button class="bp" onclick="sendChat()" style="align-self:flex-end;padding:11px 15px;flex-shrink:0">↑</button></div>
+          </div>
+        </div>
+      </div><!-- /content -->
+    </div><!-- /main-col -->
+  </div><!-- /app-body -->
+
+  <div class="bnav">
+    <div class="bni active" onclick="T('dashboard')"><div class="ic">📊</div>Dash</div>
+    <div class="bni" onclick="T('analyse')"><div class="ic">🔍</div>Analyse</div>
+    <div class="bni" onclick="T('pipeline')"><div class="ic">📋</div>Pipeline</div>
+    <div class="bni" onclick="T('todo')"><div class="ic">✅</div>Tâches</div>
+    <div class="bni" onclick="T('chat')"><div class="ic">🤖</div>IA</div>
+  </div>
+</div><!-- /app -->
+
+<!-- ADMIN MODAL -->
+<div id="adm-modal" class="mbg" style="display:none">
+  <div class="modal">
+    <div class="mt">⚙️ Configuration</div><div class="ms">Paramètres de votre espace FinPro</div>
+    <div class="fg"><label>Clé API Anthropic</label><input type="password" id="adm-key" placeholder="sk-ant-api03-..."><div style="font-size:11px;color:var(--tm);margin-top:4px">Saisie une fois — stockée dans votre navigateur</div></div>
+    <div class="fg"><label>Nom du cabinet</label><input type="text" id="adm-bn" placeholder="FinPro Courtage"></div>
+    <div class="fg"><label>Couleur d'accent</label><input type="color" id="adm-bc" value="#4361FF" style="height:38px;padding:4px"></div>
+    <div class="mf"><button class="bg" onclick="closeAdmin()">Fermer</button><button class="bp" onclick="saveAdmin()">💾 Sauvegarder</button></div>
+  </div>
+</div>
+
+<!-- CLIENT MODAL -->
+<div id="cl-modal" class="mbg" style="display:none">
+  <div class="modal">
+    <div class="mt">👤 Inviter un client</div><div class="ms">Un code d'accès sera généré automatiquement</div>
+    <div class="fg"><label>Nom complet *</label><input type="text" id="ncn" placeholder="Jean Dupont"></div>
+    <div class="fg"><label>Email</label><input type="email" id="nce" placeholder="jean@exemple.fr"></div>
+    <div class="fg"><label>Téléphone</label><input type="tel" id="nct" placeholder="06 12 34 56 78"></div>
+    <div class="fg"><label>Société / Projet</label><input type="text" id="ncs" placeholder="SARL Le Soleil"></div>
+    <div class="mf"><button class="bg" onclick="document.getElementById('cl-modal').style.display='none'">Annuler</button><button class="bp" onclick="createClient()">Créer l'accès</button></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<script>
+// ===== SESSION (pure memory — no sessionStorage needed) =====
+var SESSION=null;
+function doLogin(){
+  var u=document.getElementById('liu').value.trim();
+  var p=document.getElementById('lip').value;
+  var e=document.getElementById('lerr');
+  var extra=[];try{extra=JSON.parse(localStorage.getItem('fp_users')||'[]');}catch(x){}
+  var ok=(u==='admin'&&p==='finpro2024')||(u==='demo'&&p==='demo');
+  var eu=extra.find(function(x){return x.u===u&&x.p===p;});
+  if(!ok&&!eu){e.style.display='flex';return;}
+  e.style.display='none';
+  SESSION={un:u,name:eu?eu.name:(u==='admin'?'Administrateur':'Démo'),role:u==='admin'?'admin':'user',pro:true};
+  startApp();
+}
+function demoLogin(){SESSION={un:'demo',name:'Demo Courtier',role:'admin',pro:true};startApp();setTimeout(loadDemoData,150);}
+function doLogout(){SESSION=null;document.getElementById('app').style.display='none';document.getElementById('login-screen').style.display='flex';document.getElementById('liu').value='';document.getElementById('lip').value='';}
+function startApp(){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('uname').textContent=SESSION.name;
+  document.getElementById('urole').textContent=SESSION.role==='admin'?'Administrateur':'Courtier';
+  document.getElementById('uav').textContent=SESSION.name[0].toUpperCase();
+  var bn=ls('fp_bn')||'FinPro';var bc=ls('fp_bc')||'#4361FF';
+  setBrand(bn,bc);
+  initChecklists();initDD();renderDash();renderKanban();renderTodos();renderClients();
+  var k=ls('fp_api_key');if(k)document.getElementById('adm-key').value=k;
+  document.getElementById('adm-bn').value=bn;document.getElementById('adm-bc').value=bc;
+  T('dashboard');
+}
+function setBrand(n,c){
+  document.getElementById('sb-ic').textContent=n[0];document.getElementById('sb-nm').textContent=n;
+  document.documentElement.style.setProperty('--ac',c);
+  var r=hRGB(c);document.documentElement.style.setProperty('--adim','rgba('+r+',0.13)');
+}
+function hRGB(h){var r=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h);return r?parseInt(r[1],16)+','+parseInt(r[2],16)+','+parseInt(r[3],16):'67,97,255';}
+function hArr(h){var r=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h);return r?[parseInt(r[1],16),parseInt(r[2],16),parseInt(r[3],16)]:[67,97,255];}
+function ls(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+// ===== STATE =====
+var D={id:null,nom:'',ca:0,ebe:0,rn:0,caf:0,dettes:0,cp:0,prix:0,dur:84,ap:0,pt:0,score:0,comm:0,_s:'prospection',_saved:null,memo:'',comite:'',todos:[],notes:'',clN:'',clE:'',clT:'',clS:'',clTL:'',sect:'generique',type:'acq'};
+var _ak=null,saveT=null,chatH=[],_pdfT='',curS=1,kf='all';
+var SECTS={generique:{ebeMin:.06,ebeGood:.12,mMax:5.5},restauration:{ebeMin:.08,ebeGood:.15,mMax:4},commerce:{ebeMin:.05,ebeGood:.10,mMax:4.5},services:{ebeMin:.12,ebeGood:.20,mMax:6},btp:{ebeMin:.05,ebeGood:.10,mMax:4},industrie:{ebeMin:.07,ebeGood:.13,mMax:5},tech:{ebeMin:.15,ebeGood:.25,mMax:8}};
+
+// ===== NAV =====
+function T(id){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('active');});
+  document.querySelectorAll('.bni').forEach(function(n){n.classList.remove('active');});
+  var p=document.getElementById('tab-'+id);if(p)p.classList.add('active');
+  document.querySelectorAll('.ni').forEach(function(n){if(n.getAttribute('onclick')&&n.getAttribute('onclick').indexOf("'"+id+"'")>=0)n.classList.add('active');});
+  document.querySelectorAll('.bni').forEach(function(n){if(n.getAttribute('onclick')&&n.getAttribute('onclick').indexOf("'"+id+"'")>=0)n.classList.add('active');});
+  if(id==='dashboard')renderDash();if(id==='pipeline')renderKanban();if(id==='garanties')renderGar();if(id==='stress')computeStress();if(id==='clients')renderClients();
+}
+function stab(p,i){
+  var pn=p==='q'?'qp':'chkp';var cnt=p==='q'?3:4;
+  for(var j=0;j<cnt;j++){var el=document.getElementById(pn+j);if(el)el.style.display=j===i?'block':'none';}
+  document.querySelectorAll('.stab').forEach(function(t,j){t.classList.toggle('active',j===i);});
+}
+function selType(t){
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.remove('active');});
+  var el=document.getElementById('type-'+t);if(el)el.classList.add('active');
+  ['acq','cr','dv','rf','im','lb'].forEach(function(x){var w=document.getElementById('wiz-'+x);if(w)w.style.display='none';});
+  var w=document.getElementById('wiz-'+t);if(w)w.style.display='block';
+  D.type=t;
+}
+function goS(n){
+  if(n>1&&!D.nom){toast('Saisissez d\'abord le nom du dossier','ye');goS(1);return;}
+  curS=n;
+  for(var i=1;i<=5;i++){
+    var c=document.getElementById('s'+i);var b=document.getElementById('wb'+i);
+    if(!c||!b)continue;
+    if(i===n){c.classList.add('active');b.className='ws wa';}
+    else if(i<n){c.classList.remove('active');b.className='ws wd';b.querySelector('.ws-n').textContent='✓';}
+    else{c.classList.remove('active');b.className='ws';b.querySelector('.ws-n').textContent=i;}
+  }
+  if(D.nom){document.getElementById('dhdr').style.display='flex';document.getElementById('d-ttl').textContent=D.nom;document.getElementById('d-meta').textContent=tLbl(D.type)+' · '+sLbl(D.sect);}
+  if(n===4){rScore();rKPI8();rVerdict();}if(n===5){rBanques();rValor();}
+}
+function tLbl(t){return{acq:'Acquisition',cr:'Création',dv:'Développement',rf:'Refinancement',im:'Immobilier',lb:'LBO'}[t]||t;}
+function sLbl(s){return{generique:'Générique',restauration:'Restauration',commerce:'Commerce',services:'Services',btp:'BTP',industrie:'Industrie',tech:'Tech'}[s]||s;}
+
+// ===== COMPUTE =====
+function compute(){
+  var s=SECTS[D.sect]||SECTS.generique;
+  var caf=D.caf||(D.rn+D.ebe*.25);
+  var tm=.045/12;var n=D.dur||84;
+  var annM=D.pt>0&&n>0?D.pt*tm/(1-Math.pow(1+tm,-n)):0;var annA=annM*12;
+  var mEBE=D.ca>0?D.ebe/D.ca:0;
+  var couv=annA>0?caf/annA*100:0;
+  var mult=D.ebe>0?D.prix/D.ebe:0;
+  var gear=D.cp>0?D.dettes/D.cp:0;
+  var te=getTe();var apPct=te>0?D.ap/te:0;
+  var sm=0,sc=0,sx=0,sg=0,sa=0;
+  if(mEBE>=s.ebeGood)sm=4;else if(mEBE>=s.ebeMin)sm=2;else if(mEBE>0)sm=.5;
+  if(couv>=150)sc=5;else if(couv>=120)sc=4;else if(couv>=100)sc=2;else if(couv>0)sc=.5;
+  if(mult>0){if(mult<=3)sx=3;else if(mult<=s.mMax)sx=2;else if(mult<=s.mMax*1.4)sx=1;}
+  if(D.cp>0){if(gear<=.5)sg=4;else if(gear<=1)sg=3;else if(gear<=2)sg=1.5;}
+  if(apPct>=.3)sa=4;else if(apPct>=.2)sa=3;else if(apPct>=.1)sa=1.5;
+  D.score=Math.round((sm+sc+sx+sg+sa)*10)/10;
+  D._c={caf:caf,annA:annA,annM:annM,mEBE:mEBE,couv:couv,mult:mult,gear:gear,apPct:apPct,te:te,sc:{sm:sm,sc:sc,sx:sx,sg:sg,sa:sa}};
+  updH();computeH();computeComm();stressQ();
+  if(curS===4){rScore();rKPI8();rVerdict();}
+  schedSave();
+}
+function getTe(){return['ep','efa','edm','ena','ebpi','efd','ebfr','etr','eae'].reduce(function(a,id){var e=document.getElementById(id);return a+(e?+(e.value||0):0);},0);}
+function getTr(){return[D.ap,D.pt,...['rcv','rph','rbpi','rsv','rcca','rar'].map(function(id){var e=document.getElementById(id);return e?+(e.value||0):0;})].reduce(function(a,b){return a+b;},0);}
+function computeER(){
+  D.prix=+(document.getElementById('ep')?.value||0);D.ap=+(document.getElementById('rap')?.value||0);D.pt=+(document.getElementById('rpt')?.value||0);D.dur=+(document.getElementById('rdur')?.value||84);
+  var te=getTe();var tr=getTr();var sol=tr-te;
+  var se=document.getElementById('ete');if(se)se.textContent=fE(te);
+  var tr2=document.getElementById('etr2');if(tr2)tr2.textContent=fE(tr);
+  var sl=document.getElementById('er-sol');if(sl){sl.textContent=fE(sol);sl.style.color=sol>=0?'var(--gr)':'var(--re)';}
+  var tm=.045/12;var nn=D.dur||84;var M=D.pt>0&&nn>0?D.pt*tm/(1-Math.pow(1+tm,-nn)):0;
+  var ml=document.getElementById('er-men');if(ml)ml.textContent=fE(Math.round(M))+'/mois';
+  var pct=te>0?Math.round(D.ap/te*100):0;
+  var pl=document.getElementById('ap-pct');if(pl)pl.textContent=pct+'%';
+  var asl=document.getElementById('ap-sl');if(asl)asl.value=pct;
+  compute();
+}
+function onApSl(v){document.getElementById('ap-pct').textContent=v+'%';var te=getTe();D.ap=Math.round(te*v/100);var e=document.getElementById('rap');if(e)e.value=D.ap;computeER();}
+function computeComm(){var tx=+(document.getElementById('ctx')?.value||1.5)/100;var base=document.getElementById('cbase')?.value||'pt';var min=+(document.getElementById('cmin')?.value||3000);D.comm=Math.max((base==='pt'?D.pt:D.prix)*tx,min);var el=document.getElementById('comm-r');if(el)el.textContent='Commission estimée : '+fE(Math.round(D.comm));}
+function computeH(){['ca','ebe','rn'].forEach(function(k){var n2=+(document.getElementById('h'+k+'2')?.value||0);var cur=D[k]||0;var t=n2&&cur?((Math.pow(cur/n2,.5)-1)*100):null;var el=document.getElementById('h'+k+'t');if(el)el.innerHTML=t!==null?'<span style="color:'+(t>=0?'var(--gr)':'var(--re)')+';">'+(t>=0?'+':'')+t.toFixed(1)+'%/an</span>':'—';});var hn=document.getElementById('hca0');if(hn)hn.textContent=fE(D.ca);var hen=document.getElementById('hebe0');if(hen)hen.textContent=fE(D.ebe);var hrn=document.getElementById('hrn0');if(hrn)hrn.textContent=fE(D.rn);}
+function doTrends(){var r=[];var n2=+(document.getElementById('hca2')?.value||0);if(n2&&D.ca){var g=(D.ca-n2)/n2*100;r.push('CA '+(g>0?'📈 +'+(g.toFixed(1)):'📉 '+g.toFixed(1))+'% sur 2 ans');}if(D.ca&&D.ebe)r.push('Marge EBE : '+(D.ebe/D.ca*100).toFixed(1)+'%');if(D.rn<0)r.push('⚠️ Résultat net négatif');var el=document.getElementById('trend-r');if(el)el.textContent=r.join(' · ')||'Saisissez les données historiques.';}
+
+// SCORE DISPLAY
+function rScore(){
+  if(!D._c)return;var s=D.score;var{sc}=D._c;
+  var ring=document.getElementById('scring');if(!ring)return;
+  ring.style.strokeDashoffset=282.7*(1-s/20);
+  var col=s>=15?'var(--gr)':s>=11?'var(--ye)':'var(--re)';ring.style.stroke=col;
+  var nEl=document.getElementById('scn');if(nEl){nEl.textContent=s||'0';nEl.style.color=col;}
+  var v='',vc='';
+  if(s>=15){v='✅ BANCABLE';vc='background:var(--grdim);color:var(--gr)';}
+  else if(s>=11){v='⚠️ PASSABLE';vc='background:var(--yedim);color:var(--ye)';}
+  else if(s>=7){v='🔶 FRAGILE';vc='background:var(--yedim);color:var(--ye)';}
+  else{v='❌ DIFFICILE';vc='background:var(--redim);color:var(--re)';}
+  var vEl=document.getElementById('sc-vd');if(vEl){vEl.textContent=v;vEl.setAttribute('style',vc+';padding:5px 16px;border-radius:20px;display:inline-block;font-size:12px;font-weight:700');}
+  var bars=[{l:'Marge EBE',p:sc.sm,m:4},{l:'Taux couverture',p:sc.sc,m:5},{l:'Multiple EBE',p:sc.sx,m:3},{l:'Gearing D/CP',p:sc.sg,m:4},{l:'Apport',p:sc.sa,m:4}];
+  var bEl=document.getElementById('scbars');if(bEl)bEl.innerHTML=bars.map(function(b){var pct=b.m>0?b.p/b.m*100:0;var c=pct>=66?'var(--gr)':pct>=33?'var(--ye)':'var(--re)';return'<div class="sbar"><div class="sbar-l">'+b.l+'</div><div class="sbar-t"><div class="sbar-f" style="width:'+pct+'%;background:'+c+'"></div></div><div class="sbar-p" style="color:'+c+'">'+b.p+'/'+b.m+'</div></div>';}).join('');
+}
+function rKPI8(){
+  if(!D._c)return;var{caf,annA,annM,mEBE,couv,mult,gear}=D._c;
+  var kpis=[{l:'Marge EBE',v:fP(mEBE),c:mEBE>.12?'var(--gr)':mEBE>.06?'var(--ye)':'var(--re)'},{l:'CAF annuelle',v:fE(caf),c:'var(--tx)'},{l:'Gearing',v:D.cp>0?gear.toFixed(2)+'x':'—',c:gear<=1?'var(--gr)':gear<=2?'var(--ye)':'var(--re)'},{l:'Multiple EBE',v:D.ebe>0?mult.toFixed(1)+'x':'—',c:mult<=4?'var(--gr)':mult<=6?'var(--ye)':'var(--re)'},{l:'Prêt bancaire',v:fE(D.pt),c:'var(--ac)'},{l:'Mensualité',v:fE(Math.round(annM)),c:'var(--tx)'},{l:'Couverture',v:couv.toFixed(0)+'%',c:couv>=120?'var(--gr)':couv>=100?'var(--ye)':'var(--re)'},{l:'Commission',v:fE(Math.round(D.comm)),c:'var(--ac)'}];
+  var el=document.getElementById('kpi8');if(el)el.innerHTML=kpis.map(function(k){return'<div class="kpi" style="padding:11px"><div class="kl">'+k.l+'</div><div style="font-size:16px;font-weight:800;letter-spacing:-.5px;color:'+k.c+';margin-top:5px">'+k.v+'</div></div>';}).join('');
+}
+function rVerdict(){
+  if(!D._c)return;var{mEBE,couv,mult,gear,apPct}=D._c;var s=SECTS[D.sect]||SECTS.generique;
+  var pts=[],att=[];
+  if(mEBE>=s.ebeGood)pts.push('Excellente marge EBE : '+fP(mEBE));else if(mEBE>=s.ebeMin)att.push('Marge EBE correcte : '+fP(mEBE)+' (min '+fP(s.ebeMin)+')');else att.push('Marge EBE insuffisante : '+fP(mEBE));
+  if(couv>=150)pts.push('Excellente couverture : '+couv.toFixed(0)+'%');else if(couv>=100)att.push('Couverture juste : '+couv.toFixed(0)+'%');else if(couv>0)att.push('Couverture insuffisante : '+couv.toFixed(0)+'% — risque de refus');
+  if(mult>0&&mult<=s.mMax)pts.push('Multiple EBE acceptable : '+mult.toFixed(1)+'x');else if(mult>s.mMax)att.push('Multiple élevé : '+mult.toFixed(1)+'x (max '+s.mMax+'x)');
+  if(gear<=1)pts.push('Bon gearing : '+gear.toFixed(2)+'x');else if(gear>2)att.push('Gearing élevé : '+gear.toFixed(2)+'x');
+  if(apPct>=.3)pts.push('Apport solide : '+fP(apPct));else if(apPct<.1)att.push('Apport faible : '+fP(apPct)+' (recommandé ≥20%)');
+  var el=document.getElementById('verdict-c');if(el)el.innerHTML=pts.map(function(p){return'<div style="display:flex;gap:7px;margin-bottom:5px;align-items:flex-start"><span style="color:var(--gr);flex-shrink:0">✓</span><span>'+p+'</span></div>';}).join('')+att.map(function(a){return'<div style="display:flex;gap:7px;margin-bottom:5px;align-items:flex-start"><span style="color:var(--ye);flex-shrink:0">!</span><span>'+a+'</span></div>';}).join('')||'<div class="td">Renseignez les données financières.</div>';
+}
+function rBanques(){
+  var s=D.score;var h='';
+  if(s>=15)h='<div style="color:var(--gr);font-weight:700;margin-bottom:12px">✅ Éligible aux meilleures conditions</div><div class="g2"><div class="kpi"><div class="kl">Recommandé</div><div style="font-weight:700;margin-top:4px">🏦 Crédit Agricole Pro</div><div class="ks">Spécialiste reprise</div></div><div class="kpi"><div class="kl">Recommandé</div><div style="font-weight:700;margin-top:4px">🏦 BNP Paribas Pro</div><div class="ks">Financement structuré</div></div><div class="kpi"><div class="kl">Recommandé</div><div style="font-weight:700;margin-top:4px">🏦 Société Générale</div><div class="ks">Offre transmission</div></div><div class="kpi"><div class="kl">Cofinancement</div><div style="font-weight:700;margin-top:4px">🏦 BPI France</div><div class="ks">Garantie disponible</div></div></div>';
+  else if(s>=12)h='<div style="color:var(--ye);font-weight:700;margin-bottom:12px">⚠️ Réseau large — ajustements recommandés</div><div class="g2"><div class="kpi"><div class="kl">Envisageable</div><div style="font-weight:700;margin-top:4px">🏦 Caisse d\'Épargne</div></div><div class="kpi"><div class="kl">Envisageable</div><div style="font-weight:700;margin-top:4px">🏦 Banque Populaire</div></div><div class="kpi"><div class="kl">Envisageable</div><div style="font-weight:700;margin-top:4px">🏦 CIC / Crédit Mutuel</div></div><div class="kpi" style="border-color:var(--ye)"><div class="kl">Conseil</div><div style="font-weight:600;font-size:12px;margin-top:4px;color:var(--ye)">Renforcez l\'apport ou ajoutez une garantie BPI</div></div></div>';
+  else if(s>=7)h='<div style="color:var(--ye);font-weight:700;margin-bottom:12px">🔶 Dossier fragile — montage spécifique</div><div class="g2"><div class="kpi"><div class="kl">Indispensable</div><div style="font-weight:700;margin-top:4px">🏦 BPI France</div><div class="ks">Garantie requise</div></div><div class="kpi" style="border-color:var(--ye)"><div class="kl">Conseil</div><div style="font-weight:600;font-size:12px;margin-top:4px;color:var(--ye)">Crédit-vendeur ou apport complémentaire</div></div></div>';
+  else h='<div style="color:var(--re)">❌ Score insuffisant — retravaillez la structure avant toute présentation en banque.</div>';
+  var el=document.getElementById('bnkr');if(el)el.innerHTML=h;
+}
+function rValor(){
+  if(!D.ebe||!D.prix){var el=document.getElementById('valor');if(el)el.innerHTML='<div class="td">En attente des données financières...</div>';return;}
+  var mults=[3,4,5,6,7];var h='<div style="margin-bottom:12px;color:var(--ts)">Prix négocié : <strong style="color:var(--tx)">'+fE(D.prix)+'</strong> · Multiple implicite : <strong style="color:var(--ac)">'+(D.ebe>0?(D.prix/D.ebe).toFixed(1)+'x EBE':'—')+'</strong></div><div style="display:flex;gap:8px;flex-wrap:wrap">';
+  mults.forEach(function(m){var v=D.ebe*m;var d=v-D.prix;var c=d>0?'var(--gr)':d<0?'var(--re)':'var(--ts)';h+='<div class="kpi" style="min-width:110px;padding:13px"><div class="kl">'+m+'x EBE</div><div style="font-size:15px;font-weight:800;margin-top:4px">'+fE(v)+'</div><div style="font-size:11px;color:'+c+';margin-top:2px">'+(d>=0?'+':'')+fE(d)+'</div></div>';});h+='</div>';
+  var el=document.getElementById('valor');if(el)el.innerHTML=h;
+}
+
+// STRESS
+function computeStress(){
+  var caV=+(document.getElementById('ssca')?.value||0);var mgV=+(document.getElementById('ssmg')?.value||0);
+  if(!D.ca||!D.ebe){var el=document.getElementById('ss-scen');if(el)el.innerHTML='<div class="td">Ouvrez un dossier avec données financières.</div>';return;}
+  var annA=D._c?.annA||0;
+  var scens=[{n:'📊 Base',ca:0,mg:0,c:'var(--gr)'},{n:'⚠️ Personnalisé',ca:caV,mg:mgV,c:'var(--ye)'},{n:'🔴 Choc -20%',ca:-20,mg:-3,c:'var(--re)'}];
+  var el=document.getElementById('ss-scen');
+  if(el)el.innerHTML=scens.map(function(sc){var caS=D.ca*(1+sc.ca/100);var mgS=(D.ca>0?D.ebe/D.ca:0)+sc.mg/100;var ebeS=caS*mgS;var cafS=D.rn+ebeS*.25;var couv=annA>0?cafS/annA*100:0;var cc=couv>=100?'var(--gr)':'var(--re)';return'<div style="padding:11px;background:var(--s2);border-radius:6px;border-left:3px solid '+sc.c+';margin-bottom:8px"><div style="font-weight:700;font-size:12px;margin-bottom:5px">'+sc.n+'</div><div style="display:flex;justify-content:space-between;font-size:12px"><span>CA : '+fE(caS)+'</span><span>EBE : '+fE(ebeS)+'</span></div><div style="font-size:12px;margin-top:3px">Couverture : <strong style="color:'+cc+'">'+couv.toFixed(0)+'%</strong></div></div>';}).join('');
+  // Matrix
+  var cas=[-20,-10,0,10,20];var mgs=[-5,-3,0,3,5];
+  var mx='<table style="border-collapse:collapse;font-size:11px;text-align:center"><tr><th style="background:var(--s2);padding:4px 9px">CA \\ Marge</th>'+mgs.map(function(m){return'<th style="background:var(--s2);padding:4px 9px">'+(m>0?'+':'')+m+'pt</th>';}).join('')+'</tr>';
+  cas.forEach(function(ca){mx+='<tr><td style="background:var(--s2);padding:4px 9px;font-weight:600">'+(ca>0?'+':'')+ca+'%</td>';mgs.forEach(function(mg){var caS=D.ca*(1+ca/100);var mgS=(D.ca>0?D.ebe/D.ca:0)+mg/100;var ebeS=caS*mgS;var cafS=D.rn+ebeS*.25;var couv=annA>0?cafS/annA*100:0;var bg=couv>=120?'rgba(0,217,126,.15)':couv>=100?'rgba(245,166,35,.15)':'rgba(255,71,87,.15)';var tc=couv>=120?'var(--gr)':couv>=100?'var(--ye)':'var(--re)';mx+='<td style="background:'+bg+';color:'+tc+';padding:4px 9px;font-weight:600">'+couv.toFixed(0)+'%</td>';});mx+='</tr>';});mx+='</table>';
+  var mxEl=document.getElementById('ss-mx');if(mxEl)mxEl.innerHTML=mx;
+}
+function stressQ(){
+  if(!D._c||!D.ca)return;var caV=+(document.getElementById('stca')?.value||0);var mgV=+(document.getElementById('stmg')?.value||0);var annA=D._c.annA;
+  var caS=D.ca*(1+caV/100);var mgS=(D.ca>0?D.ebe/D.ca:0)+mgV/100;var ebeS=caS*mgS;var cafS=D.rn+ebeS*.25;var couv=annA>0?cafS/annA*100:0;var c=couv>=100?'var(--gr)':'var(--re)';
+  var el=document.getElementById('stqr');if(el)el.innerHTML='→ CA : '+fE(caS)+' · EBE : '+fE(ebeS)+' · Couverture : <strong style="color:'+c+'">'+couv.toFixed(0)+'%</strong>';
+}
+
+// ===== GARANTIES SYSTÈME COMPLET =====
+var GAR_FILTER='all';
+var GARANTIES=[
+  // ─── GARANTIES RÉELLES ───
+  {id:'ncf',cat:'reelle',icon:'🏢',nom:'Nantissement du fonds de commerce',
+   priorite:'obligatoire',
+   desc:'Sûreté réelle portant sur les éléments incorporels du fonds : clientèle, droit au bail, nom commercial, enseigne, licences. La banque devient créancier privilégié sur le fonds.',
+   couverture:'Jusqu\'à 100% du prix de cession',cout:'1–2% du montant garanti (frais inscription greffe ~300–800 €)',delai:'5–10 jours ouvrés',
+   legal:'Art. L. 142-1 et s. Code de commerce',
+   conditions:'Réservé à l\'acquisition d\'un fonds de commerce. Inscription au greffe du Tribunal de Commerce.',
+   avantages:['Pas d\'engagement personnel du dirigeant','Actif clairement identifié','Accélère la décision bancaire','Priorité sur les créanciers chirographaires'],
+   inconvenients:['Valeur dépend de l\'exploitation future','Peut être difficile à réaliser','Couvre rarement 100% du prêt seul'],
+   eli:function(){return !!D.prix && D.type==='acq';}
+  },
+  {id:'nms',cat:'reelle',icon:'🏦',nom:'Nantissement de parts sociales ou d\'actions',
+   priorite:'obligatoire',
+   desc:'Mise en gage des titres de la société cible dans le cadre d\'une reprise par les titres. La banque peut saisir les parts en cas de défaillance.',
+   couverture:'Valeur des titres nantis (100% du capital)',cout:'Frais d\'enregistrement ~375 € (droits fixes) + honoraires avocat 500–1 500 €',delai:'3–7 jours',
+   legal:'Art. 2355 et s. Code civil — Art. L. 521-1 Code de commerce',
+   conditions:'Applicable uniquement en cession de titres (SAS, SARL, SA). Acte sous seing privé ou notarié selon la forme sociale.',
+   avantages:['Contrôle de la société cible','Simple à mettre en place','Coût faible','Complémentaire au nantissement de fonds'],
+   inconvenients:['Valeur des titres peut varier','Pas de contrôle sur l\'exploitation courante','Réalisation complexe en cas de litige'],
+   eli:function(){return !!D.prix && D.type==='acq';}
+  },
+  {id:'nme',cat:'reelle',icon:'⚙️',nom:'Gage sur matériel et équipements',
+   priorite:'conditionnelle',
+   desc:'Mise en gage des équipements, machines et matériels professionnels de l\'entreprise. Garantie complémentaire utile quand la valeur du matériel est significative.',
+   couverture:'Valeur vénale du matériel (généralement 40–70% de la valeur comptable)',cout:'Frais d\'inscription ~200–500 €',delai:'7–14 jours',
+   legal:'Art. L. 525-1 et s. Code de commerce (gage commercial)',
+   conditions:'Matériel identifiable et de valeur suffisante. Inventaire précis requis. S\'applique surtout en secteur industrie/BTP.',
+   avantages:['Couvre des actifs tangibles','Valeur stable dans le temps','Accessible sans engagement personnel'],
+   inconvenients:['Dépréciation rapide des machines','Valeur de réalisation souvent faible','Complexe à gérer','Secteur limité'],
+   eli:function(){return ['btp','industrie','commerce'].includes(D.sect);}
+  },
+  {id:'hpy',cat:'reelle',icon:'🏠',nom:'Hypothèque de premier rang',
+   priorite:'possible',
+   desc:'Inscription hypothécaire sur un bien immobilier appartenant au dirigeant ou à la société. La banque devient créancier hypothécaire prioritaire. Garantie très sécurisante pour la banque.',
+   couverture:'Jusqu\'à 80% de la valeur vénale du bien',cout:'Frais de notaire 1,5–2% (émoluments proportionnels) + taxe de publicité foncière 0,1%',delai:'15–30 jours (acte notarié)',
+   legal:'Art. 2385 et s. Code civil — Publicité foncière obligatoire',
+   conditions:'Bien immobilier libre de toute hypothèque ou avec valeur résiduelle suffisante. Expertise immobilière souvent requise par la banque.',
+   avantages:['Garantie très solide pour la banque','Peut couvrir une grande partie du prêt','Valeur stable ou croissante en zone urbaine'],
+   inconvenients:['Coût élevé','Risque patrimonial personnel fort','Durée de réalisation longue','Possible refus en zone rurale'],
+   eli:function(){return D.score<15 && D.pt>200000;}
+  },
+  {id:'cda',cat:'reelle',icon:'📋',nom:'Cession Dailly (nantissement de créances)',
+   priorite:'conditionnelle',
+   desc:'Transfert de propriété des créances professionnelles à la banque en garantie. Permet de mettre en gage le chiffre d\'affaires futur sur clients identifiés (marchés publics, grands comptes).',
+   couverture:'Montant des créances cédées (80–100%)',cout:'Frais de dossier ~500–1 500 € + gestion mensuelle',delai:'2–5 jours',
+   legal:'Loi du 2 janvier 1981 (dite loi Dailly) — Art. L. 313-23 à L. 313-35 CMF',
+   conditions:'Entreprise ayant des créances sur des débiteurs solvables et identifiables. Idéal pour BTP, services aux entreprises, santé.',
+   avantages:['N\'engage pas de bien propre','Flexibilité selon le carnet de commandes','Adapté aux marchés publics'],
+   inconvenients:['Complexité administrative','Nécessite un suivi régulier','Limité aux créances professionnelles'],
+   eli:function(){return ['services','btp','industrie'].includes(D.sect) && D.ca>300000;}
+  },
+  {id:'wmt',cat:'reelle',icon:'🏭',nom:'Warrant commercial (gage sur stocks)',
+   priorite:'conditionnelle',
+   desc:'Gage sur les stocks d\'une entreprise, matérialisé par un billet à ordre (warrant). Utilisé dans le commerce, l\'artisanat et l\'industrie pour financer le cycle d\'exploitation.',
+   couverture:'50–80% de la valeur du stock gagé',cout:'Frais d\'enregistrement 200–400 € + assurance stock',delai:'7–21 jours',
+   legal:'Art. L. 527-1 et s. Code de commerce',
+   conditions:'Stock clairement identifiable, entreposable et assurable. Secteurs : négoce, artisanat alimentaire, industrie.',
+   avantages:['Permet de financer le cycle exploitation','Pas d\'hypothèque','Libère la trésorerie'],
+   inconvenients:['Valeur dépend du marché des matières premières','Gestion complexe du stock gagé','Applicable à peu de secteurs'],
+   eli:function(){return ['commerce','industrie'].includes(D.sect) && D.ca>500000;}
+  },
+  // ─── GARANTIES PERSONNELLES ───
+  {id:'cpd',cat:'personnelle',icon:'👤',nom:'Caution personnelle et solidaire du dirigeant',
+   priorite:'probable',
+   desc:'Engagement personnel du dirigeant de payer à la place de la société en cas de défaillance. La banque peut se retourner directement contre lui sans passer par la société. Garantie universellement demandée.',
+   couverture:'Généralement 50–100% du montant emprunté',cout:'Aucun coût direct (mais risque patrimonial total)',delai:'Immédiat (lors de la signature du prêt)',
+   legal:'Art. 2288 et s. Code civil — Mention manuscrite obligatoire (Art. L. 331-1 Code de la conso)',
+   conditions:'Dirigeant personne physique. Mention manuscrite obligatoire au contrat. Plafonnement possible en montant et durée.',
+   avantages:['Très rassurant pour la banque','Accélère l\'accord de prêt','Pas de coût immédiat'],
+   inconvenients:['Risque patrimonial personnel total','Pas d\'indivisibilité si multi-associés','Difficile à négocier'],
+   eli:function(){return D.score<17;}
+  },
+  {id:'cco',cat:'personnelle',icon:'👫',nom:'Caution solidaire du conjoint / co-emprunteur',
+   priorite:'possible',
+   desc:'Extension de la caution au conjoint ou à un co-emprunteur. La banque dispose alors d\'un deuxième patrimoine en garantie. Demandée quand le patrimoine du dirigeant seul est insuffisant.',
+   couverture:'Idem caution principale — engagement sur le patrimoine commun',cout:'Aucun coût direct',delai:'Immédiat',
+   legal:'Art. 1388 Code civil — Régime matrimonial important (communauté / séparation)',
+   conditions:'Accord du conjoint requis. Impact sur le patrimoine commun si communauté. Mention manuscrite obligatoire.',
+   avantages:['Renforce la solidité de la garantie','Peut permettre d\'obtenir un montant plus élevé'],
+   inconvenients:['Engage le patrimoine familial','Tensions conjugales possibles','Refus fréquent des conjoints'],
+   eli:function(){return D.score<12;}
+  },
+  {id:'lci',cat:'personnelle',icon:'📝',nom:'Lettre d\'intention / Lettre de confort',
+   priorite:'conditionnelle',
+   desc:'Engagement moral (parfois juridique) d\'une société mère ou d\'un actionnaire de référence à soutenir financièrement la filiale emprunteuse. Peut valoir garantie si formulée de façon irrévocable.',
+   couverture:'Variable selon la rédaction — peut couvrir 100% si solidaire',cout:'Frais juridiques 500–2 000 € (rédaction avocat recommandée)',delai:'5–10 jours',
+   legal:'Jurisprudence Civ. — Valeur juridique dépend de la rédaction ("fera en sorte que" vs "paiera")',
+   conditions:'Existence d\'un actionnaire significatif ou société mère. Rédaction précise indispensable. Certaines banques n\'acceptent que les lettres contraignantes.',
+   avantages:['N\'engage pas directement les actifs du garant','Peut se substituer à une caution bancaire','Flexible selon la rédaction'],
+   inconvenients:['Valeur juridique incertaine si mal rédigée','N\'engage pas toujours de façon contraignante','Peu acceptée seule'],
+   eli:function(){return D.cp>200000;}
+  },
+  {id:'gapd',cat:'personnelle',icon:'🔒',nom:'Garantie à première demande (GAPD)',
+   priorite:'conditionnelle',
+   desc:'Garantie autonome et inconditionnelle : le garant (banque ou société) doit payer immédiatement sur simple appel du bénéficiaire, sans pouvoir opposer d\'exceptions liées au contrat principal. Plus forte que la caution.',
+   couverture:'100% du montant désigné, sans recours possible',cout:'Prime annuelle 1–3% du montant (si délivrée par une banque)',delai:'5–15 jours',
+   legal:'Art. 2321 Code civil — Régime autonome non accessoire',
+   conditions:'Généralement délivrée par une banque tierce ou une société de financement. Utilisée dans les marchés publics et transactions internationales.',
+   avantages:['Garantie absolue pour le bénéficiaire','Libère rapidement des fonds','Utile pour les marchés complexes'],
+   inconvenients:['Coût élevé','Appel possible même sans faute réelle','Recours ultérieur nécessaire'],
+   eli:function(){return D.pt>500000 || ['services','tech'].includes(D.sect);}
+  },
+  // ─── GARANTIES ORGANISMES ───
+  {id:'bpit',cat:'organisme',icon:'🏦',nom:'Garantie BPI France Transmission',
+   priorite:'recommandee',
+   desc:'Garantie accordée par Bpifrance sur les prêts bancaires destinés à la reprise d\'entreprise. La banque est couverte à hauteur de 50–70% du risque, ce qui facilite l\'accord et améliore les conditions.',
+   couverture:'50 à 70% du prêt bancaire (plafond 1,5 M€ par opération)',cout:'Commission de garantie 0,6–1,4%/an du montant garanti (supportée par l\'entreprise ou partagée)',delai:'5–15 jours ouvrés (instruction conjointe banque/BPI)',
+   legal:'Convention BPI — Dispositif "Garantie Transmission" — Règlement UE sur les aides de minimis',
+   conditions:'Entreprise de moins de 250 salariés. Dossier instruit conjointement avec la banque. Pas de garantie préalable sur le fonds.',
+   avantages:['Réduit le risque de la banque','Améliore les chances d\'accord','Peut réduire l\'apport exigé','Traitement rapide','Pas de garantie personnelle supplémentaire si BPI obtenu'],
+   inconvenients:['Ne couvre pas 100%','Plafond à 1,5 M€','Délai d\'instruction','Commission annuelle'],
+   eli:function(){return D.score>=7 && D.pt>0;}
+  },
+  {id:'bpic',cat:'organisme',icon:'🚀',nom:'Garantie BPI France Création',
+   priorite:'conditionnelle',
+   desc:'Garantie BPI spécifique aux créateurs d\'entreprise. Couvre jusqu\'à 70% du prêt bancaire pour le démarrage. Inclut le dispositif "Création" pour les prêts de 10 000 à 1 500 000 €.',
+   couverture:'50 à 70% du prêt — plafond 1 500 000 €',cout:'Commission 1–1,5%/an — peut être financée par la région',delai:'10–20 jours',
+   legal:'Dispositif BPI France Création — Règlement UE de minimis',
+   conditions:'Entreprise de moins de 5 ans. Pas de dettes fiscales/sociales. Projet viable. Complémentaire au prêt d\'honneur.',
+   avantages:['Accessible sans historique financier','Combine avec prêt d\'honneur','Zones prioritaires = taux réduit'],
+   inconvenients:['Limité aux moins de 5 ans','Commission annuelle','Instruction longue'],
+   eli:function(){return D.type==='cr';}
+  },
+  {id:'siagi',cat:'organisme',icon:'🔨',nom:'Garantie SIAGI (artisanat)',
+   priorite:'conditionnelle',
+   desc:'Société de caution mutuelle spécialisée dans l\'artisanat et les petites entreprises. Garantit les prêts bancaires jusqu\'à 75% du montant. Alternative ou complément à BPI pour les artisans.',
+   couverture:'Jusqu\'à 75% du prêt — plafond 750 000 €',cout:'Commission de 0,5–1%/an + participation au fonds mutuel (remboursable)',delai:'7–14 jours',
+   legal:'Société de caution mutuelle agréée par l\'ACPR',
+   conditions:'Artisans, commerçants, professions libérales. Entreprise immatriculée au RM ou RC. Projet viable avec analyse du dossier.',
+   avantages:['Spécialisé petites structures','Coût modéré','Libère des garanties personnelles'],
+   inconvenients:['Plafond plus bas que BPI','Limité à l\'artisanat/commerce','Analyse approfondie requise'],
+   eli:function(){return ['btp','restauration','commerce'].includes(D.sect) && D.pt<750000;}
+  },
+  {id:'socama',cat:'organisme',icon:'🤝',nom:'Garantie SOCAMA (Banques Populaires)',
+   priorite:'conditionnelle',
+   desc:'Sociétés de Caution Mutuelle Artisanale adossées aux Banques Populaires. Garantissent les prêts professionnels jusqu\'à 80% pour les artisans, commerçants et PME. Mécanisme de solidarité entre emprunteurs.',
+   couverture:'Jusqu\'à 80% du prêt — plafond variable selon la région',cout:'Commission 0,5–1,2%/an + parts sociales mutualistes',delai:'5–10 jours (circuit Banque Populaire)',
+   legal:'Agréées ACPR — Fonctionnement mutualiste',
+   conditions:'Clients des Banques Populaires principalement. Entreprises de moins de 250 salariés. Projet avec historique ou prévisionnel solide.',
+   avantages:['Réseau national dense','Traitement rapide via Banque Populaire','Taux de refus faible pour bon profil'],
+   inconvenients:['Accessible principalement via BP','Moins adapté aux très gros montants'],
+   eli:function(){return D.pt<1000000;}
+  },
+  {id:'fran',cat:'organisme',icon:'🌱',nom:'France Active (ESS et entrepreneurs)',
+   priorite:'conditionnelle',
+   desc:'Réseau spécialisé dans la garantie pour les entrepreneurs en difficulté d\'accès au crédit : structures de l\'économie sociale (associations, coopératives) et créateurs issus du chômage ou de zones sensibles.',
+   couverture:'Jusqu\'à 65% du prêt — plafond 500 000 €',cout:'Commission 1–2%/an',delai:'15–30 jours (instruction locale)',
+   legal:'Fonds de garantie France Active — Agréé par l\'État',
+   conditions:'Structures ESS, associations employeurs, créateurs vulnérables (ex-chômeurs, quartiers prioritaires). Bilan social requis.',
+   avantages:['Accès au crédit pour profils atypiques','Accompagnement post-garantie','Réseau territorial fort'],
+   inconvenients:['Limité à certains profils','Processus long','Plafond modéré'],
+   eli:function(){return D.ca<500000;}
+  },
+  {id:'frg',cat:'organisme',icon:'🗺️',nom:'Fonds Régionaux de Garantie (FRNG)',
+   priorite:'possible',
+   desc:'Fonds co-abondés par les Régions et BPI France pour garantir les prêts bancaires dans des zones ou secteurs prioritaires. Conditions variables selon la région. Complémentaires aux garanties BPI nationales.',
+   couverture:'20 à 50% complémentaires à la garantie BPI — montant variable par région',cout:'Variable selon région — souvent gratuit ou faible',delai:'15–30 jours (instruction Région + BPI)',
+   legal:'Conventions Région / BPI France — Règlement EU de minimis',
+   conditions:'Dossier situé dans la région concernée. Secteurs prioritaires (industrie, innovation, agriculture). Se cumule avec BPI nationale.',
+   avantages:['Gratuit ou très faible coût','Complémentaire à BPI pour les gros montants','Conditions locales favorables'],
+   inconvenients:['Géographiquement limité','Délai d\'instruction long','Plafonds variables'],
+   eli:function(){return D.pt>500000;}
+  },
+  {id:'prh',cat:'organisme',icon:'⭐',nom:'Prêt d\'honneur (réseau Initiative / ADIE)',
+   priorite:'recommandee',
+   desc:'Prêt personnel sans intérêt ni garantie accordé au dirigeant à titre personnel par les réseaux Initiative France, Réseau Entreprendre ou ADIE. Renforce l\'apport et améliore le ratio de couverture.',
+   couverture:'Effet de levier 5 à 10x : 1 € de prêt d\'honneur = 5 à 10 € de prêt bancaire',cout:'0% — aucun intérêt. Remboursement sur 3–5 ans',delai:'4–8 semaines (comité d\'agrément)',
+   legal:'Non réglementé — dons associatifs et fonds publics',
+   conditions:'Dirigeant personne physique. Projet viable. Passage devant un comité de bénévoles. Zones géographiques variables.',
+   avantages:['0% — améliore le plan de financement','Renforce l\'apport sans garantie','Accompagnement et réseau','Accélérateur bancaire'],
+   inconvenients:['Montant limité (5 000 – 50 000 €)','Délai de décision long','Passage devant comité'],
+   eli:function(){return D.type==='cr' || D.ap < D.prix*0.2;}
+  },
+  // ─── ASSURANCES ───
+  {id:'adi',cat:'assurance',icon:'🛡️',nom:'Assurance décès-invalidité du dirigeant (ADI)',
+   priorite:'obligatoire',
+   desc:'Assurance souscrite par le dirigeant et délégués à la banque. En cas de décès ou d\'invalidité permanente, l\'assureur rembourse le capital restant dû. Exigée systématiquement par les banques.',
+   couverture:'Capital restant dû (souvent 100% sur décès, 100% sur ITT/IP selon garantie)',cout:'0,1 à 0,8%/an du capital emprunté selon âge, état de santé et garanties',delai:'Immédiat si questionnaire médical favorable (examen médical si >500 000 €)',
+   legal:'Art. L. 311-1 et s. Code des assurances — Loi Lagarde (délégation d\'assurance)',
+   conditions:'Questionnaire de santé obligatoire. Possible refus ou surprime selon état de santé. Délégation d\'assurance possible hors banque (même coût ou moins).',
+   avantages:['Protège le patrimoine personnel','Souvent combinée avec l\'assurance perte d\'exploitation','Délégation d\'assurance possible (économie 30–50%)'],
+   inconvenients:['Coût selon âge et santé','Risque de refus','Exclusions possibles (sport extrême, antécédents)'],
+   eli:function(){return D.pt>0;}
+  },
+  {id:'hk',cat:'assurance',icon:'👔',nom:'Assurance homme-clé',
+   priorite:'recommandee',
+   desc:'Assurance souscrite par l\'entreprise sur la tête du(des) dirigeant(s) ou collaborateur(s) indispensables. En cas de décès ou invalidité, l\'entreprise perçoit un capital pour compenser la perte de chiffre d\'affaires.',
+   couverture:'Variable : généralement 1 à 3 ans de CA ou d\'EBE',cout:'0,3 à 1,5%/an du montant assuré',delai:'Immédiat si questionnaire OK — examen médical si montant élevé',
+   legal:'Art. L. 132-8 Code des assurances — à distinguer de l\'ADI',
+   conditions:'Personne identifiée comme "clé" dans l\'entreprise. Impact démontrable sur le CA en cas d\'absence. Indemnité versée à l\'entreprise.',
+   avantages:['Rassure la banque sur la pérennité','Protège la trésorerie en cas de sinistre','Déductible fiscalement si bénéficiaire = entreprise'],
+   inconvenients:['Coût additionnel','Appréciation de la "valeur" de la personne clé','Peut être refusé selon santé'],
+   eli:function(){return D.ca>500000 && D.ebe/D.ca>0.1;}
+  },
+  {id:'pe',cat:'assurance',icon:'⚡',nom:'Assurance perte d\'exploitation',
+   priorite:'possible',
+   desc:'Couvre la perte de marge brute consécutive à un sinistre (incendie, dégât des eaux, catastrophe naturelle...) pendant la période de reconstruction/remise en état. Complémentaire à l\'assurance multirisque.',
+   couverture:'Marge brute perdue pendant la période d\'indemnisation (6–36 mois)',cout:'0,1 à 0,5%/an du CA assuré',delai:'Souscription immédiate — délai de carence possible',
+   legal:'Art. L. 122-1 Code des assurances',
+   conditions:'Doit accompagner une assurance multirisque professionnelle. Définition précise de la marge brute à assurer. Certaines banques l\'exigent pour l\'immobilier commercial.',
+   avantages:['Maintient la capacité de remboursement en cas de sinistre','Rassure la banque','Déductible'],
+   inconvenients:['Coût additionnel','Expertise parfois contestée','Délais d\'indemnisation'],
+   eli:function(){return ['restauration','commerce','btp'].includes(D.sect);}
+  },
+  {id:'del',cat:'assurance',icon:'🔄',nom:'Délégation d\'assurance professionnelle',
+   priorite:'recommandee',
+   desc:'Transfert d\'une police d\'assurance existante à la banque en garantie. La banque devient bénéficiaire d\'une assurance déjà souscrite (multirisque, véhicule, RC pro...). Alternative ou complément aux garanties réelles.',
+   couverture:'Montant de la police déléguée',cout:'Gratuit (la police existait déjà)',delai:'1–3 jours (avenant assureur)',
+   legal:'Loi Lagarde 2010 sur la délégation d\'assurance emprunteur',
+   conditions:'Police d\'assurance existante couvrant un bien. Accord de l\'assureur pour la délégation. Valeur suffisante.',
+   avantages:['Sans coût supplémentaire','Simple à mettre en place','Libère des garanties réelles','Flexibilité'],
+   inconvenients:['Dépend d\'une assurance existante','Valeur parfois insuffisante seule'],
+   eli:function(){return true;}
+  }
+];
+
+var _garFilter='all';
+function garFilter(f){
+  _garFilter=f;
+  document.querySelectorAll('#gar-filters button').forEach(function(b){b.className='bs bsm';if(b.id==='gf-'+f)b.className='bp bsm';});
+  renderGar();
+}
+function renderGar(){
+  var el=document.getElementById('grt');if(!el)return;
+  // Filter
+  var list=GARANTIES.filter(function(g){
+    if(_garFilter==='all')return true;
+    if(_garFilter==='eligible')return g.eli();
+    return g.cat===_garFilter;
+  });
+  // KPIs
+  var kEl=document.getElementById('gar-kpis');
+  if(kEl){
+    var obl=GARANTIES.filter(function(g){return g.priorite==='obligatoire'&&g.eli();}).length;
+    var rec=GARANTIES.filter(function(g){return g.priorite==='recommandee'&&g.eli();}).length;
+    var elig=GARANTIES.filter(function(g){return g.eli();}).length;
+    var tot=GARANTIES.length;
+    kEl.innerHTML=[
+      {l:'Total garanties répertoriées',v:tot,c:'var(--tx)',s:'Catalogue complet'},
+      {l:'Éligibles pour ce dossier',v:elig,c:'var(--gr)',s:'Selon votre profil'},
+      {l:'Obligatoires',v:obl,c:'var(--re)',s:'Exigées par la banque'},
+      {l:'Recommandées',v:rec,c:'var(--ye)',s:'Fortement conseillées'}
+    ].map(function(k){return'<div class="kpi"><div class="kl">'+k.l+'</div><div class="kv" style="color:'+k.c+'">'+k.v+'</div><div class="ks">'+k.s+'</div></div>';}).join('');
+  }
+  // Group by category for label
+  var catLabels={reelle:'Garanties Réelles (sûretés sur actifs)',personnelle:'Garanties Personnelles (engagements)',organisme:'Garanties Organismes (cautionnement mutuel)',assurance:'Assurances (protection des risques)'};
+  var catOrder=['reelle','personnelle','organisme','assurance'];
+  if(_garFilter!=='all'&&_garFilter!=='eligible'){
+    el.innerHTML=list.map(function(g){return garCard(g);}).join('');
+    renderBench();return;
+  }
+  // Group by cat
+  var html='';
+  catOrder.forEach(function(cat){
+    var items=list.filter(function(g){return g.cat===cat;});
+    if(!items.length)return;
+    html+='<div style="grid-column:1/-1;margin-bottom:4px;margin-top:8px"><div style="font-size:11px;font-weight:700;color:var(--ts);text-transform:uppercase;letter-spacing:.6px">'+catLabels[cat]+'</div></div>';
+    html+=items.map(function(g){return garCard(g);}).join('');
+  });
+  el.innerHTML=html;
+  renderBench();
+}
+function garCard(g){
+  var eli=g.eli();var pr=g.priorite;
+  var prColors={obligatoire:'var(--re)',recommandee:'var(--gr)',probable:'var(--ye)',possible:'var(--ts)',conditionnelle:'var(--ac)'};
+  var prLabels={obligatoire:'Obligatoire',recommandee:'Recommandée',probable:'Probable',possible:'Possible',conditionnelle:'Conditionnelle'};
+  var catBg={reelle:'var(--s3)',personnelle:'rgba(245,166,35,.1)',organisme:'rgba(67,97,255,.1)',assurance:'rgba(0,217,126,.1)'};
+  var html='<div class="gar-card'+(eli?' eligible':'')+(pr==='obligatoire'?' obligatoire':'')+'">';
+  html+='<div class="gar-card-head">';
+  html+='<div class="gar-ic" style="background:'+catBg[g.cat]+'">'+g.icon+'</div>';
+  html+='<div style="flex:1"><div style="font-size:13px;font-weight:700;margin-bottom:4px">'+g.nom+'</div>';
+  html+='<div style="display:flex;gap:6px;flex-wrap:wrap">';
+  html+='<span class="badge" style="background:rgba(255,255,255,.05);color:'+prColors[pr]+'">'+prLabels[pr]+'</span>';
+  html+='<span class="badge" style="background:'+(eli?'var(--grdim)':'var(--s3)')+';color:'+(eli?'var(--gr)':'var(--ts)')+'">'+(eli?'✓ Éligible':'Non applicable')+'</span>';
+  html+='</div></div></div>';
+  html+='<div class="gar-card-body">';
+  html+='<div style="font-size:12px;color:var(--ts);line-height:1.6;margin-bottom:12px">'+g.desc+'</div>';
+  html+='<div class="gar-row"><span class="gar-row-lbl">Couverture</span><span class="gar-row-val fw6">'+g.couverture+'</span></div>';
+  html+='<div class="gar-row"><span class="gar-row-lbl">Coût estimé</span><span class="gar-row-val">'+g.cout+'</span></div>';
+  html+='<div class="gar-row"><span class="gar-row-lbl">Délai mise en place</span><span class="gar-row-val">'+g.delai+'</span></div>';
+  html+='<div class="gar-row"><span class="gar-row-lbl">Conditions</span><span class="gar-row-val">'+g.conditions+'</span></div>';
+  html+='<div class="gar-avantages">';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">';
+  html+='<div><div style="font-size:10px;font-weight:700;color:var(--gr);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Avantages</div>'+g.avantages.map(function(a){return'<div class="gar-av-item"><span style="color:var(--gr);flex-shrink:0">+</span>'+a+'</div>';}).join('')+'</div>';
+  html+='<div><div style="font-size:10px;font-weight:700;color:var(--re);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Limites</div>'+g.inconvenients.map(function(a){return'<div class="gar-av-item"><span style="color:var(--re);flex-shrink:0">−</span>'+a+'</div>';}).join('')+'</div>';
+  html+='</div></div></div>';
+  html+='<div class="gar-card-foot"><div class="gar-legal">'+g.legal+'</div>';
+  if(eli)html+='<button class="bs bxs" onclick="addGarTodo(\''+g.id+'\')">+ To-do</button>';
+  html+='</div></div>';
+  return html;
+}
+function addGarTodo(garId){
+  var g=GARANTIES.find(function(x){return x.id===garId;});
+  if(!g)return;
+  if(!D.todos)D.todos=[];
+  D.todos.push({id:'td_'+Date.now(),text:'Mettre en place : '+g.nom,cat:'banque',prio:g.priorite==='obligatoire'?'high':'normal',dl:'',resp:'courtier',done:false});
+  save();toast('Ajouté en To-do ✓','gr');
+}
+function renderBench(){
+  var el=document.getElementById('bench-content');if(!el)return;
+  var s=SECTS[D.sect]||SECTS.generique;
+  var benchmarks=[
+    {sect:'restauration',ebeMin:'8%',ebeGood:'15%',mMax:'4x',couv:'≥130%',typ:'Nantissement fonds + ADI + BPI'},
+    {sect:'commerce',ebeMin:'5%',ebeGood:'10%',mMax:'4.5x',couv:'≥120%',typ:'Nantissement fonds + caution personnelle + ADI'},
+    {sect:'services',ebeMin:'12%',ebeGood:'20%',mMax:'6x',couv:'≥150%',typ:'Cession Dailly + ADI + homme-clé'},
+    {sect:'btp',ebeMin:'5%',ebeGood:'10%',mMax:'4x',couv:'≥130%',typ:'Gage matériel + caution personnelle + BPI'},
+    {sect:'industrie',ebeMin:'7%',ebeGood:'13%',mMax:'5x',couv:'≥140%',typ:'Hypothèque + nantissement matériel + BPI + ADI'},
+    {sect:'tech',ebeMin:'15%',ebeGood:'25%',mMax:'8x',couv:'≥130%',typ:'Nantissement titres + homme-clé + GAPD'},
+    {sect:'generique',ebeMin:'6%',ebeGood:'12%',mMax:'5.5x',couv:'≥120%',typ:'Nantissement fonds + caution personnelle + ADI + BPI'}
+  ];
+  var cur=benchmarks.find(function(b){return b.sect===D.sect;})||benchmarks[benchmarks.length-1];
+  el.innerHTML='<div class="g2"><div><div style="font-size:12px;color:var(--ts);margin-bottom:12px">Pratiques pour votre secteur : <strong style="color:var(--ac)">'+sLbl(D.sect)+'</strong></div><table><thead><tr><th>Indicateur</th><th>Minimum</th><th>Bon</th><th>Votre dossier</th></tr></thead><tbody><tr><td>Marge EBE</td><td class="ty">'+cur.ebeMin+'</td><td class="tg">'+cur.ebeGood+'</td><td style="color:'+(D.ca>0&&D.ebe/D.ca>=parseFloat(cur.ebeGood)/100?'var(--gr)':D.ca>0&&D.ebe/D.ca>=parseFloat(cur.ebeMin)/100?'var(--ye)':'var(--re)')+';font-weight:700">'+(D.ca>0?fP(D.ebe/D.ca):'—')+'</td></tr><tr><td>Multiple EBE</td><td colspan="2" class="td">≤ '+cur.mMax+'</td><td style="color:'+(D._c&&D._c.mult<=parseFloat(cur.mMax)?'var(--gr)':'var(--re)')+';font-weight:700">'+(D._c?D._c.mult.toFixed(1)+'x':'—')+'</td></tr><tr><td>Couverture</td><td colspan="2" class="td">'+cur.couv+'</td><td style="color:'+(D._c&&D._c.couv>=120?'var(--gr)':D._c&&D._c.couv>=100?'var(--ye)':'var(--re)')+';font-weight:700">'+(D._c?D._c.couv.toFixed(0)+'%':'—')+'</td></tr></tbody></table></div><div><div style="font-size:12px;color:var(--ts);margin-bottom:10px">Montage type de garanties pour ce secteur</div><div style="font-size:13px;font-weight:600;color:var(--tx);padding:12px;background:var(--s2);border-radius:var(--rs);line-height:1.7">'+cur.typ+'</div><button class="bp bsm mt3" onclick="aiGarRecommand()">✨ Recommandation IA personnalisée</button><div id="gar-ai-res" style="margin-top:10px"></div></div></div>';
+}
+async function aiGarRecommand(){var el=document.getElementById('gar-ai-res');el.innerHTML='<div class="ail"><div class="spin"></div>Analyse IA en cours...</div>';var r=await callAI('Tu es expert en structuration bancaire et garanties en financement d\'entreprise.','Analyse ce dossier et recommande le montage de garanties optimal:\n\n'+ctx()+'\n\nDonne:\n1. Les 3-4 garanties prioritaires avec justification\n2. Le montage optimum (ordre de mise en place)\n3. Les points de négociation avec la banque\n4. Les risques à anticiper\n\nFormat concis, pratique, pour un courtier.',2000);if(r)el.innerHTML='<div class="aib">'+md(r)+'</div>';else el.innerHTML='<div class="td">Erreur.</div>';}
+function exportGarPDF(){
+  if(typeof jspdf==='undefined'){toast('jsPDF non disponible','re');return;}
+  var{jsPDF}=jspdf;var doc=new jsPDF();
+  var bn=ls('fp_bn')||'FinPro';var bc=ls('fp_bc')||'#4361FF';var bca=hArr(bc);
+  var bg=[7,9,15];var tx=[237,241,252];var ts=[123,139,168];var bd=[30,42,61];
+  doc.setFillColor(bg[0],bg[1],bg[2]);doc.rect(0,0,210,297,'F');doc.setFillColor(bca[0],bca[1],bca[2]);doc.rect(0,0,6,297,'F');
+  doc.setFillColor(bca[0],bca[1],bca[2]);doc.roundedRect(14,12,22,22,4,4,'F');doc.setTextColor(255,255,255);doc.setFontSize(13);doc.setFont('helvetica','bold');doc.text(bn[0],25,27,{align:'center'});
+  doc.setFontSize(11);doc.setTextColor(tx[0],tx[1],tx[2]);doc.text(bn,40,20);doc.setFontSize(8);doc.setTextColor(ts[0],ts[1],ts[2]);doc.setFont('helvetica','normal');doc.text('Plan de garanties bancaires',40,27);
+  doc.setFontSize(16);doc.setTextColor(tx[0],tx[1],tx[2]);doc.setFont('helvetica','bold');doc.text('PLAN DE GARANTIES',105,70,{align:'center'});
+  doc.setFontSize(11);doc.text(D.nom||'Dossier sans titre',105,82,{align:'center'});
+  doc.setFontSize(8);doc.setTextColor(ts[0],ts[1],ts[2]);doc.setFont('helvetica','normal');doc.text('Score : '+D.score+'/20 · Secteur : '+sLbl(D.sect)+' · Généré le '+new Date().toLocaleDateString('fr-FR'),105,90,{align:'center'});
+  doc.addPage();doc.setFillColor(bg[0],bg[1],bg[2]);doc.rect(0,0,210,297,'F');doc.setFillColor(bca[0],bca[1],bca[2]);doc.rect(0,0,210,2,'F');doc.setFillColor(14,18,25);doc.rect(0,0,210,14,'F');doc.setTextColor(tx[0],tx[1],tx[2]);doc.setFontSize(8);doc.setFont('helvetica','normal');doc.text(bn,10,10);doc.text('Plan de garanties · '+(D.nom||''),200,10,{align:'right'});
+  var y=24;var elig=GARANTIES.filter(function(g){return g.eli();});
+  var prLabels={obligatoire:'OBLIGATOIRE',recommandee:'RECOMMANDÉE',probable:'PROBABLE',possible:'POSSIBLE',conditionnelle:'CONDITIONNELLE'};
+  elig.forEach(function(g){
+    if(y>255){doc.addPage();doc.setFillColor(bg[0],bg[1],bg[2]);doc.rect(0,0,210,297,'F');y=20;}
+    doc.setFillColor(20,27,39);doc.rect(10,y-3,190,9,'F');
+    doc.setTextColor(bca[0],bca[1],bca[2]);doc.setFontSize(9);doc.setFont('helvetica','bold');doc.text(g.icon+' '+g.nom,14,y+3);
+    doc.setTextColor(ts[0],ts[1],ts[2]);doc.text(prLabels[g.priorite]||'',190,y+3,{align:'right'});y+=14;
+    doc.setTextColor(tx[0],tx[1],tx[2]);doc.setFontSize(8);doc.setFont('helvetica','normal');var lines=doc.splitTextToSize(g.desc,170);doc.text(lines,14,y);y+=lines.length*4+2;
+    doc.setTextColor(ts[0],ts[1],ts[2]);doc.text('Couverture: '+g.couverture+' · Coût: '+g.cout,14,y);y+=6;
+    doc.text('Référence: '+g.legal,14,y);y+=10;
+    doc.setDrawColor(bd[0],bd[1],bd[2]);doc.line(14,y,196,y);y+=6;
+  });
+  doc.setFillColor(bg[0],bg[1],bg[2]);doc.rect(0,283,210,14,'F');doc.setTextColor(bd[0],bd[1],bd[2]);doc.setFontSize(7);doc.text('Document confidentiel · FinPro Courtage · '+new Date().toLocaleDateString('fr-FR'),105,290,{align:'center'});
+  doc.save('plan-garanties-'+(D.nom||'dossier')+'.pdf');toast('Plan de garanties PDF téléchargé ✓','gr');
+}
+
+
+
+function kFilter(f){kf=f;document.querySelectorAll('#kf-wrap .badge').forEach(function(b){b.className='badge bgy';b.style.cssText='cursor:pointer;padding:5px 13px';});var a=document.querySelector('#kf-wrap .badge[onclick*="\''+f+'\'"]');if(a){a.className='badge bbl';a.style.cssText='cursor:pointer;padding:5px 13px';}renderKanban();}
+
+// TODO
+function addTodo(){var txt=document.getElementById('tdt').value.trim();if(!txt){toast('Saisissez une description','ye');return;}if(!D.todos)D.todos=[];D.todos.push({id:'td_'+Date.now(),text:txt,cat:document.getElementById('tdcat').value,prio:document.getElementById('tdprio').value,dl:document.getElementById('tddl').value,resp:document.getElementById('tdresp').value,done:false});document.getElementById('tdt').value='';document.getElementById('tddl').value='';save();renderTodos();}
+function toggleTd(id){var t=D.todos&&D.todos.find(function(x){return x.id===id;});if(t){t.done=!t.done;save();renderTodos();}}
+function delTd(id){D.todos=(D.todos||[]).filter(function(x){return x.id!==id;});save();renderTodos();}
+function renderTodos(){
+  var f=document.getElementById('tdf')?.value||'all';
+  var todos=(D.todos||[]).filter(function(t){return f==='all'?true:f==='done'?t.done:t.cat===f&&!t.done;});
+  var ci={banque:'🏦',juridique:'⚖️',comptabilite:'📊',client:'👤'};var pc={high:'var(--re)',normal:'var(--ye)',low:'var(--ts)'};var pl={high:'🔴 Urgent',normal:'🟡 Normal',low:'🟢 Faible'};
+  var el=document.getElementById('todo-list');if(!el)return;
+  if(!todos.length){el.innerHTML='<div class="td" style="text-align:center;padding:24px">Aucune tâche</div>';return;}
+  el.innerHTML=todos.map(function(t){return'<div class="tdit '+(t.done?'done':'')+'"><div class="chkbx '+(t.done?'on':'')+'" onclick="toggleTd(\''+t.id+'\')">'+(t.done?'✓':'')+'</div><div style="flex:1"><div style="font-size:13px;text-decoration:'+(t.done?'line-through':'none')+'">'+t.text+'</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:3px"><span class="td" style="font-size:11px">'+(ci[t.cat]||'')+' '+t.cat+'</span><span style="font-size:11px;color:'+pc[t.prio]+'">'+pl[t.prio]+'</span>'+(t.dl?'<span style="font-size:11px;color:var(--tm)">📅 '+t.dl+'</span>':'')+'<span class="tag">'+t.resp+'</span></div></div><button class="bg bxs" onclick="delTd(\''+t.id+'\')" style="color:var(--re)">✕</button></div>';}).join('');
+}
+function exportTodoPDF(){
+  if(typeof jspdf==='undefined'){toast('jsPDF non disponible — vérifiez la connexion CDN','re');return;}
+  var{jsPDF}=jspdf;var doc=new jsPDF();
+  doc.setFillColor(7,9,15);doc.rect(0,0,210,297,'F');doc.setFillColor(67,97,255);doc.rect(0,0,6,297,'F');
+  doc.setTextColor(237,241,252);doc.setFontSize(15);doc.setFont('helvetica','bold');doc.text('TO-DO LIST BANQUE',105,24,{align:'center'});
+  doc.setFontSize(9);doc.setTextColor(123,139,168);doc.text('Dossier : '+(D.nom||'Sans titre'),105,31,{align:'center'});
+  doc.setDrawColor(30,42,61);doc.line(14,36,196,36);var y=48;
+  var todos=(D.todos||[]).filter(function(t){return['banque','juridique'].includes(t.cat);});
+  todos.forEach(function(t){if(y>270){doc.addPage();doc.setFillColor(7,9,15);doc.rect(0,0,210,297,'F');y=20;}doc.setTextColor(237,241,252);doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('☐ '+t.text,18,y);doc.setTextColor(123,139,168);doc.setFontSize(8);doc.setFont('helvetica','normal');doc.text(t.cat+' · '+t.prio+(t.dl?' · '+t.dl:''),23,y+5);y+=13;});
+  doc.addPage();doc.setFillColor(7,9,15);doc.rect(0,0,210,297,'F');doc.setTextColor(123,139,168);doc.setFontSize(8);
+  ['MENTIONS LÉGALES OBLIGATOIRES','','Art. L312-4 C.Conso : Toute publicité relative à une opération de crédit doit mentionner l\'identité du prêteur.','Art. 313-1 C.Pén. : L\'escroquerie est punie de 5 ans d\'emprisonnement et 375 000 € d\'amende.','Art. L571-3 CMF : Les IOBSP doivent être immatriculés à l\'ORIAS.','Document CONFIDENTIEL · '+new Date().toLocaleDateString('fr-FR')].forEach(function(l,i){doc.text(l,15,28+i*13,{maxWidth:180});});
+  doc.save('todo-banque-'+(D.nom||'dossier')+'.pdf');toast('PDF exporté ✓','gr');
+}
+
+// CLIENTS
+function openCM(){document.getElementById('cl-modal').style.display='flex';}
+function createClient(){var nom=document.getElementById('ncn').value.trim();if(!nom){toast('Nom requis','ye');return;}var code=genCode();var k='fp_clients_'+(SESSION?.un||'demo');var cls=[];try{cls=JSON.parse(ls(k)||'[]');}catch(e){}cls.push({id:'cl_'+Date.now(),nom:nom,email:document.getElementById('nce').value,tel:document.getElementById('nct').value,soc:document.getElementById('ncs').value,code:code,d:new Date().toISOString()});lsSet(k,JSON.stringify(cls));try{navigator.clipboard.writeText(code);}catch(e){}document.getElementById('cl-modal').style.display='none';['ncn','nce','nct','ncs'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});renderClients();toast('Client créé — Code '+code+' copié !','gr');}
+function genCode(){var L='ABCDEFGHJKLMNPQRSTUVWXYZ';var N='0123456789';return[0,1,2].map(function(){return L[Math.floor(Math.random()*L.length)];}).join('')+[0,1,2,3].map(function(){return N[Math.floor(Math.random()*N.length)];}).join('');}
+function renderClients(){var k='fp_clients_'+(SESSION?.un||'demo');var cls=[];try{cls=JSON.parse(ls(k)||'[]');}catch(e){}var el=document.getElementById('clients-list');if(!el)return;if(!cls.length){el.innerHTML='<div class="card" style="text-align:center;padding:40px;color:var(--ts)">Aucun client invité.<br><br><button class="bp" onclick="openCM()">+ Inviter un client</button></div>';return;}el.innerHTML=cls.map(function(c){return'<div class="card"><div style="display:flex;align-items:center;gap:9px;margin-bottom:11px"><div class="av" style="width:34px;height:34px;font-size:13px">'+c.nom[0].toUpperCase()+'</div><div><div style="font-weight:700;font-size:14px">'+c.nom+'</div><div style="font-size:11px;color:var(--ts)">'+( c.soc||'')+'</div></div></div>'+(c.email?'<div style="font-size:12px;color:var(--ts);margin-bottom:3px">✉ '+c.email+'</div>':'')+(c.tel?'<div style="font-size:12px;color:var(--ts);margin-bottom:9px">📞 '+c.tel+'</div>':'')+'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px"><div style="font-family:monospace;font-size:19px;font-weight:800;color:var(--ac);letter-spacing:2px">'+c.code+'</div><div class="flex" style="gap:7px"><button class="bs bxs" onclick="try{navigator.clipboard.writeText(\''+c.code+'\');}catch(e){}toast(\'Code copié !\',\'bl\')">Copier</button><button class="bd_btn bxs" onclick="delClient(\''+c.id+'\')">✕</button></div></div></div>';}).join('');}
+function delClient(id){var k='fp_clients_'+(SESSION?.un||'demo');var cls=[];try{cls=JSON.parse(ls(k)||'[]');}catch(e){}lsSet(k,JSON.stringify(cls.filter(function(c){return c.id!==id;})));renderClients();}
+
+// ADMIN
+function showAdmin(){document.getElementById('adm-modal').style.display='flex';}
+function closeAdmin(){document.getElementById('adm-modal').style.display='none';}
+function saveAdmin(){var key=document.getElementById('adm-key').value.trim();var bn=document.getElementById('adm-bn').value.trim()||'FinPro';var bc=document.getElementById('adm-bc').value;if(key){lsSet('fp_api_key',key);_ak=key;}lsSet('fp_bn',bn);lsSet('fp_bc',bc);setBrand(bn,bc);closeAdmin();toast('Configuration sauvegardée ✓','gr');}
+function getAK(){if(_ak)return _ak;var k=ls('fp_api_key');if(k){_ak=k;return k;}return null;}
+
+// PERSISTENCE
+function save(){if(!D.nom)return;D._saved=new Date().toISOString();if(!D.id)D.id='dos_'+Date.now();var k='fp_dos_'+(SESSION?.un||'demo');var all=getAllDos();var i=all.findIndex(function(d){return d.id===D.id;});if(i>=0)all[i]=Object.assign({},D);else all.unshift(Object.assign({},D));lsSet(k,JSON.stringify(all));updH();renderDash();}
+function getAllDos(){var k='fp_dos_'+(SESSION?.un||'demo');try{return JSON.parse(ls(k)||'[]');}catch(e){return[];}}
+function loadDos(d){D=Object.assign({id:null,nom:'',ca:0,ebe:0,rn:0,caf:0,dettes:0,cp:0,prix:0,dur:84,ap:0,pt:0,score:0,comm:0,_s:'prospection',_saved:null,memo:'',comite:'',todos:[],notes:'',clN:'',clE:'',clT:'',clS:'',clTL:'',sect:'generique',type:'acq'},d,{todos:d.todos||[]});var flds={'f-nom':D.nom,'f-sect':D.sect,'f-notes':D.notes,'f-ca':D.ca,'f-ebe':D.ebe,'f-rn':D.rn,'f-caf':D.caf,'f-dettes':D.dettes,'f-cp':D.cp,'ep':D.prix,'rap':D.ap,'rpt':D.pt,'rdur':D.dur,'cln':D.clN,'cle':D.clE,'clt':D.clT,'cls':D.clS,'cl-stage':D._s,'d-stage':D._s,'cl-tl':D.clTL};Object.entries(flds).forEach(function(e){var el=document.getElementById(e[0]);if(el&&e[1]!==undefined&&e[1]!==null)el.value=e[1];});renderTodos();computeER();compute();T('analyse');selType(D.type||'acq');goS(1);document.getElementById('dhdr').style.display='flex';updH();toast('Dossier "'+D.nom+'" chargé','bl');}
+function newDos(){D={id:null,nom:'',ca:0,ebe:0,rn:0,caf:0,dettes:0,cp:0,prix:0,dur:84,ap:0,pt:0,score:0,comm:0,_s:'prospection',_saved:null,memo:'',comite:'',todos:[],notes:'',clN:'',clE:'',clT:'',clS:'',clTL:'',sect:'generique',type:'acq'};['f-nom','f-notes','f-ca','f-ebe','f-rn','f-caf','f-dettes','f-cp','ep','efa','edm','ena','ebpi','efd','ebfr','etr','eae','rap','rpt','rdur','rcv','rph','rbpi','rsv','rcca','rar','hca2','hca1','hebe2','hebe1','hrn2','hrn1','cln','cle','clt','cls','cl-tl'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});document.getElementById('f-sect').value='generique';document.getElementById('dhdr').style.display='none';document.getElementById('tb-badge').innerHTML='';document.getElementById('tb-dos').textContent='Aucun dossier actif';document.getElementById('tb-meta').textContent='Créez ou chargez un dossier';renderTodos();T('analyse');selType('acq');goS(1);}
+function schedSave(){if(D.nom){clearTimeout(saveT);saveT=setTimeout(save,1500);}}
+function syncS(){['d-stage','cl-stage'].forEach(function(id){var el=document.getElementById(id);if(el)el.value=D._s;});}
+function updH(){document.getElementById('tb-dos').textContent=D.nom||'Aucun dossier actif';document.getElementById('tb-meta').textContent=D.nom?(tLbl(D.type)+' · '+sLbl(D.sect)):'Créez ou chargez un dossier';if(D.score&&D.nom){var c=D.score>=15?'bgr':D.score>=11?'bye':'bre';document.getElementById('tb-badge').innerHTML='<span class="badge '+c+'" style="margin-right:8px">'+D.score+'/20</span>';}else document.getElementById('tb-badge').innerHTML='';}
+
+// AI
+async function callAI(sys,usr,max){
+  var key=getAK();if(!key){toast('Configurez la clé API dans ⚙️ Config','ye');return null;}
+  try{var r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:max||2000,system:sys,messages:[{role:'user',content:usr}]})});if(!r.ok){var e=await r.json();throw new Error(e.error?.message||'Erreur API '+r.status);}var data=await r.json();return data.content[0].text;}catch(e){toast('Erreur IA : '+e.message,'re');return null;}
+}
+function ctx(){var c=D._c||{};return'Dossier: '+(D.nom||'Sans titre')+'\nSecteur: '+sLbl(D.sect)+' | Type: '+tLbl(D.type)+'\nCA: '+fE(D.ca)+' | EBE: '+fE(D.ebe)+' ('+(D.ca>0?(D.ebe/D.ca*100).toFixed(1):0)+'%) | RN: '+fE(D.rn)+'\nCAF: '+fE(D.caf||(D.rn+D.ebe*.25))+' | Dettes: '+fE(D.dettes)+' | CP: '+fE(D.cp)+'\nPrix: '+fE(D.prix)+' | Prêt: '+fE(D.pt)+' | Apport: '+fE(D.ap)+'\nScore: '+D.score+'/20 | Stade: '+D._s+(c.mult?'\nMultiple: '+c.mult.toFixed(1)+'x | Couverture: '+(c.couv||0).toFixed(0)+'% | Gearing: '+(c.gear||0).toFixed(2)+'x':'')+(D.notes?'\nNotes: '+D.notes:'');}
+async function genMemo(){var el=document.getElementById('memo-c');el.innerHTML='<div class="ail"><div class="spin"></div>Génération du mémo bancaire...</div>';document.getElementById('copy-btn').style.display='none';var r=await callAI('Tu es expert en financement professionnel. Rédige des mémos bancaires professionnels en français.','Génère un mémo bancaire structuré pour:\n\n'+ctx()+'\n\n## 1. PRÉSENTATION DE L\'OPÉRATION\n## 2. ANALYSE FINANCIÈRE\n## 3. STRUCTURE DU FINANCEMENT\n## 4. GARANTIES PROPOSÉES\n## 5. CONCLUSION ET RECOMMANDATION\n\nSois précis, professionnel, maximum 800 mots.',3000);if(r){D.memo=r;el.innerHTML='<div class="aib">'+md(r)+'</div>';document.getElementById('copy-btn').style.display='inline-flex';save();toast('Mémo généré ✓','gr');}else el.innerHTML='<div class="td" style="padding:20px">Erreur. Vérifiez votre clé API dans ⚙️ Config.</div>';}
+async function genComite(){var el=document.getElementById('comite-c');el.innerHTML='<div class="ail"><div class="spin"></div>Simulation du comité de crédit...</div>';var r=await callAI('Tu es analyste de risques bancaire. Simule un comité de crédit de façon réaliste.','Simule un comité de crédit pour:\n\n'+ctx()+'\n\n## 🎯 DÉCISION RECOMMANDÉE\n## ❓ OBJECTIONS PROBABLES (3-5)\n## 💡 CONTRE-ARGUMENTS PRÉPARÉS\n## 📋 CONDITIONS SUSPENSIVES\n## ✅ POINTS FORTS\n\nScore actuel: '+D.score+'/20.',3000);if(r){D.comite=r;el.innerHTML='<div class="aib">'+md(r)+'</div>';save();toast('Comité simulé ✓','gr');}else el.innerHTML='<div class="td" style="padding:20px">Erreur de génération.</div>';}
+async function genQ(type){var el=document.getElementById('q-'+(type==='cedant'?'ced':'bnk'));el.innerHTML='<div class="ail"><div class="spin"></div>Génération en cours...</div>';var r=await callAI('Tu es courtier expert en financement professionnel.','Génère 12 questions pour '+(type==='cedant'?'le cédant (vendeur)':'la banque analyste')+' pour:\n\n'+ctx()+'\n\nFocalise sur les fragilités du dossier. Format: liste numérotée.',2000);if(r){el.innerHTML='<div class="aib">'+md(r)+'</div>';toast('Questions générées ✓','gr');}else el.innerHTML='<div class="td">Erreur.</div>';}
+async function genMandat(){var tx=document.getElementById('mttx')?.value||'1.5';var dur=document.getElementById('mtdur')?.value||'6 mois';var obj=document.getElementById('mtobj')?.value||'Recherche d\'un financement';var r=await callAI('Tu es expert en courtage de financement. Rédige des mandats conformes au droit français (ORIAS, IOBSP).','Rédige un mandat de courtage:\n- Courtier: [NOM CABINET]\n- Client: '+(D.clN||'[CLIENT]')+'\n- Objet: '+obj+'\n- Taux: '+tx+'%\n- Durée: '+dur+'\n\n'+ctx()+'\n\nInclure: objet, rémunération, durée, obligations, mention ORIAS, bloc signatures.',2000);if(r){D.clientMandat=r;var el=document.getElementById('mandat-c');if(el)el.innerHTML='<div class="aib" style="margin-top:11px">'+md(r)+'</div>';save();toast('Mandat généré ✓','gr');}}
+async function aiPDF(){if(!_pdfT){toast('Importez d\'abord un bilan PDF','ye');return;}var el=document.getElementById('pres');el.style.display='block';el.innerHTML='<div class="ail"><div class="spin"></div>Extraction des données...</div>';var r=await callAI('Tu es expert-comptable. Réponds UNIQUEMENT en JSON valide, sans texte avant ou après.','Extrais depuis ce bilan:\n'+_pdfT.slice(0,5000)+'\n\nJSON uniquement:\n{"ca":0,"ebe":0,"rn":0,"dettes":0,"cp":0}',400);if(r){try{var data=JSON.parse(r.replace(/```json|```/g,'').trim());['ca','ebe','rn','dettes','cp'].forEach(function(k){if(data[k]){D[k]=data[k];var e=document.getElementById('f-'+k);if(e)e.value=data[k];}});el.innerHTML='<div style="color:var(--gr);font-weight:600">✓ Données extraites</div><div style="font-size:11px;color:var(--ts);margin-top:3px">CA: '+fE(data.ca)+' · EBE: '+fE(data.ebe)+'</div>';compute();toast('PDF analysé ✓','gr');}catch(x){el.innerHTML='<div class="aib" style="font-size:12px">'+r+'</div>';}}else el.innerHTML='<div class="td">Erreur d\'extraction.</div>';}
+function onPDF(input){var f=input.files[0];if(!f)return;document.getElementById('pst').textContent=f.name;_pdfT='[PDF: '+f.name+' — cliquez Extraire avec l\'IA]';toast('PDF importé','bl');}
+async function searchBodacc(){var q=document.getElementById('bodq').value.trim();if(!q)return;var el=document.getElementById('bodr');el.innerHTML='<div class="ail"><div class="spin"></div>Analyse en cours...</div>';var r=await callAI('Tu es expert en veille commerciale et transmission d\'entreprise.','Analyse les opportunités pour: "'+q+'"\n1. Tendances marché\n2. Valorisations typiques\n3. Points d\'attention\n4. Conseils sourcing\n\nFormat concis pour courtier.',1200);if(r)el.innerHTML='<div class="aib">'+md(r)+'</div>';else el.innerHTML='<div class="td">Erreur. Consultez directement BODACC.fr</div>';}
+
+// CHAT
+async function sendChat(){var inp=document.getElementById('chat-in');var txt=inp.value.trim();if(!txt)return;inp.value='';addMsg('user',txt);chatH.push({role:'user',content:txt});var typ=addMsg('ai','<div class="spin"></div>','typ');var key=getAK();if(!key){typ.remove();addMsg('ai','Configurez votre clé API dans ⚙️ Config.');return;}try{var r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,system:'Tu es l\'assistant IA de FinPro Courtage. Contexte:\n\n'+ctx()+'\n\nRéponds en français, de façon concise et professionnelle.',messages:chatH})});var data=await r.json();typ.remove();if(data.content&&data.content[0]){var rep=data.content[0].text;chatH.push({role:'assistant',content:rep});addMsg('ai',rep);}else addMsg('ai','Erreur de réponse.');}catch(e){typ.remove();addMsg('ai','Erreur : '+e.message);}}
+function addMsg(role,html,cls){var c=document.getElementById('chat-msgs');var d=document.createElement('div');d.className='cmsg'+(role==='user'?' me':'')+(cls?' '+cls:'');d.innerHTML='<div class="av" style="flex-shrink:0;align-self:flex-end;background:'+(role==='user'?'var(--s3)':'var(--ac)')+'">'+( role==='user'?'👤':'🤖')+'</div><div class="cbub">'+html+'</div>';c.appendChild(d);c.scrollTop=c.scrollHeight;return d;}
+function sugg(t){document.getElementById('chat-in').value=t;sendChat();}
+function copyMemo(){if(D.memo)try{navigator.clipboard.writeText(D.memo).then(function(){toast('Mémo copié !','gr');});}catch(e){toast('Copie impossible','ye');}}
+
+// OTHER WIZARDS
+function computeCr(){var i=+(document.getElementById('cri')?.value||0);var a=+(document.getElementById('cra')?.value||0);var c=+(document.getElementById('crca')?.value||0);var m=+(document.getElementById('crmg')?.value||30)/100;var pt=i-a;var tm=.045/12;var mn=pt>0?pt*tm/(1-Math.pow(1+tm,-84)):0;var mb=c*m;var el=document.getElementById('crr');if(el)el.innerHTML='<div class="g3"><div class="kpi" style="padding:11px"><div class="kl">Prêt</div><div style="font-size:16px;font-weight:800;color:var(--ac);margin-top:4px">'+fE(pt)+'</div></div><div class="kpi" style="padding:11px"><div class="kl">Mensualité</div><div style="font-size:16px;font-weight:800;margin-top:4px">'+fE(Math.round(mn))+'</div></div><div class="kpi" style="padding:11px"><div class="kl">Marge brute An1</div><div style="font-size:16px;font-weight:800;color:'+(mb>mn*12?'var(--gr)':'var(--re)')+';margin-top:4px">'+fE(mb)+'</div></div></div>';}
+async function aiCr(){var el=document.getElementById('crai');el.style.display='block';el.innerHTML='<div class="ail"><div class="spin"></div>Analyse...</div>';var r=await callAI('Tu es expert en création d\'entreprise.','Analyse ce projet:\nSecteur: '+(document.getElementById('crs')?.value||'')+'\nInvest: '+fE(+(document.getElementById('cri')?.value||0))+'\nCA An1: '+fE(+(document.getElementById('crca')?.value||0))+'\nMarge: '+(document.getElementById('crmg')?.value||30)+'%\n\n1. Viabilité\n2. Risques\n3. Financement recommandé',1500);if(r)el.innerHTML=md(r);else el.innerHTML='<div class="td">Erreur.</div>';}
+function computeRf(){var cap=+(document.getElementById('rfc')?.value||0);var taA=+(document.getElementById('rfta')?.value||3.5)/100;var daA=+(document.getElementById('rfda')?.value||60);var taN=+(document.getElementById('rftn')?.value||2.5)/100;var daN=+(document.getElementById('rfdn')?.value||84);if(!cap)return;var mA=+(document.getElementById('rfma')?.value||0)||(cap*(taA/12)/(1-Math.pow(1+taA/12,-daA)));var mN=cap*(taN/12)/(1-Math.pow(1+taN/12,-daN));var eco=mA-mN;var el=document.getElementById('rfr');if(el)el.innerHTML='<div class="g3"><div class="kpi" style="padding:11px"><div class="kl">Mensualité actuelle</div><div style="font-size:15px;font-weight:800;margin-top:4px">'+fE(Math.round(mA))+'</div></div><div class="kpi" style="padding:11px"><div class="kl">Nouvelle mensualité</div><div style="font-size:15px;font-weight:800;color:var(--gr);margin-top:4px">'+fE(Math.round(mN))+'</div></div><div class="kpi" style="padding:11px"><div class="kl">Économie mensuelle</div><div style="font-size:15px;font-weight:800;color:var(--ac);margin-top:4px">'+fE(Math.round(eco))+'</div></div></div>';}
+function computeIm(){var v=+(document.getElementById('imv')?.value||0);var fn=+(document.getElementById('imfn')?.value||0);var tr=+(document.getElementById('imtr')?.value||0);var a=+(document.getElementById('ima')?.value||0);var l=+(document.getElementById('iml')?.value||0);var ch=+(document.getElementById('imc')?.value||0);var tx=+(document.getElementById('imtx')?.value||4.5)/100;var dur=+(document.getElementById('imd')?.value||20)*12;var tot=v+fn+tr;var pt=tot-a;var ltv=tot>0?pt/tot*100:0;var tm=tx/12;var mn=pt>0&&dur>0?pt*tm/(1-Math.pow(1+tm,-dur)):0;var fx=l-ch-mn;var rdt=tot>0?l*12/tot*100:0;var dcr=mn>0?(l-ch)/mn:0;var dc=dcr>=1.2?'var(--gr)':dcr>=1?'var(--ye)':'var(--re)';var el=document.getElementById('imr');if(el)el.innerHTML='<div class="g3"><div class="kpi" style="padding:11px"><div class="kl">LTV</div><div style="font-size:15px;font-weight:800;color:'+(ltv>80?'var(--re)':'var(--gr)')+';margin-top:4px">'+ltv.toFixed(0)+'%</div></div><div class="kpi" style="padding:11px"><div class="kl">Rendement brut</div><div style="font-size:15px;font-weight:800;margin-top:4px">'+rdt.toFixed(2)+'%</div></div><div class="kpi" style="padding:11px"><div class="kl">Flux net/mois</div><div style="font-size:15px;font-weight:800;color:'+(fx>=0?'var(--gr)':'var(--re)')+';margin-top:4px">'+fE(Math.round(fx))+'</div></div><div class="kpi" style="padding:11px"><div class="kl">DCR</div><div style="font-size:18px;font-weight:800;color:'+dc+';margin-top:4px">'+dcr.toFixed(2)+'x</div></div></div>';}
+function computeLb(){var e=+(document.getElementById('lbe')?.value||0);var m=+(document.getElementById('lbm')?.value||5);var dp=+(document.getElementById('lbd')?.value||60)/100;var h=+(document.getElementById('lbh')?.value||5);var mx=+(document.getElementById('lbmx')?.value||6);var g=+(document.getElementById('lbg')?.value||5)/100;var ve=e*m;var dt=ve*dp;var eq=ve*(1-dp);var eX=e*Math.pow(1+g,h);var vs=eX*mx;var ret=eq>0?vs/eq:0;var tri=h>0&&ret>0?Math.pow(ret,1/h)-1:0;var el=document.getElementById('lbr');if(el)el.innerHTML='<div class="g3"><div class="kpi" style="padding:11px"><div class="kl">Valeur entrée</div><div style="font-size:15px;font-weight:800;color:var(--ac);margin-top:4px">'+fE(ve)+'</div></div><div class="kpi" style="padding:11px"><div class="kl">Valeur sortie</div><div style="font-size:15px;font-weight:800;color:var(--gr);margin-top:4px">'+fE(vs)+'</div></div><div class="kpi" style="padding:11px"><div class="kl">MOIC</div><div style="font-size:18px;font-weight:800;color:'+(ret>=2?'var(--gr)':'var(--ye)')+';margin-top:4px">'+ret.toFixed(2)+'x</div></div><div class="kpi" style="padding:11px"><div class="kl">TRI estimé</div><div style="font-size:18px;font-weight:800;color:'+(tri>=.2?'var(--gr)':'var(--ye)')+';margin-top:4px">'+(tri*100).toFixed(1)+'%</div></div></div>';}
+function computeDv(){var mn=+(document.getElementById('dvm')?.value||0);var cA=+(document.getElementById('dvadd')?.value||0);var ap=+(document.getElementById('dvap')?.value||0);var d=+(document.getElementById('dvd')?.value||60);var pt=mn-ap;var tm=.045/12;var ms=pt>0&&d>0?pt*tm/(1-Math.pow(1+tm,-d)):0;var roi=mn>0?cA/mn*100:0;var el=document.getElementById('dvr');if(el)el.innerHTML='<div class="g3"><div class="kpi" style="padding:11px"><div class="kl">Prêt</div><div style="font-size:15px;font-weight:800;color:var(--ac);margin-top:4px">'+fE(pt)+'</div></div><div class="kpi" style="padding:11px"><div class="kl">Mensualité</div><div style="font-size:15px;font-weight:800;margin-top:4px">'+fE(Math.round(ms))+'</div></div><div class="kpi" style="padding:11px"><div class="kl">ROI</div><div style="font-size:15px;font-weight:800;color:'+(roi>=20?'var(--gr)':'var(--ye)')+';margin-top:4px">'+roi.toFixed(1)+'%</div></div></div>';}
+
+// PDF EXPORT
+async function exportPDF(type){
+  if(typeof jspdf==='undefined'){toast('jsPDF non disponible','re');return;}
+  var{jsPDF}=jspdf;var doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  var bn=ls('fp_bn')||'FinPro';var bc=ls('fp_bc')||'#4361FF';var bca=hArr(bc);
+  var bg=[7,9,15];var tx=[237,241,252];var ts=[123,139,168];var bd=[30,42,61];
+  var tls={memo:'MÉMO BANCAIRE',comite:'COMITÉ DE CRÉDIT',analyse:'ANALYSE CRÉDIT',mandat:'MANDAT DE COURTAGE'};var tl=tls[type]||'DOCUMENT';
+  // COVER
+  doc.setFillColor(bg[0],bg[1],bg[2]);doc.rect(0,0,210,297,'F');doc.setFillColor(bca[0],bca[1],bca[2]);doc.rect(0,0,6,297,'F');
+  doc.setFillColor(bca[0],bca[1],bca[2]);doc.roundedRect(14,12,22,22,4,4,'F');doc.setTextColor(255,255,255);doc.setFontSize(13);doc.setFont('helvetica','bold');doc.text(bn[0],25,27,{align:'center'});
+  doc.setFontSize(11);doc.setTextColor(tx[0],tx[1],tx[2]);doc.text(bn,40,20);doc.setFontSize(8);doc.setTextColor(ts[0],ts[1],ts[2]);doc.setFont('helvetica','normal');doc.text('Plateforme de financement professionnel',40,27);
+  doc.setDrawColor(bd[0],bd[1],bd[2]);doc.line(14,37,196,37);
+  doc.setFillColor(20,27,39);doc.roundedRect(55,98,100,14,4,4,'F');doc.setTextColor(bca[0],bca[1],bca[2]);doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text(tl,105,108,{align:'center'});
+  doc.setTextColor(tx[0],tx[1],tx[2]);doc.setFontSize(20);doc.text(D.nom||'Nouveau dossier',105,128,{align:'center',maxWidth:170});
+  var kd=[D.ca?'CA : '+fE(D.ca):'',D.ca&&D.ebe?'EBE : '+(D.ebe/D.ca*100).toFixed(1)+'%':'',D.score?'Score : '+D.score+'/20':''].filter(Boolean).join('  ·  ');
+  doc.setFontSize(9);doc.setTextColor(ts[0],ts[1],ts[2]);doc.text(kd,105,140,{align:'center'});
+  doc.setFontSize(7);doc.text('CONFIDENTIEL · Généré le '+new Date().toLocaleDateString('fr-FR'),105,285,{align:'center'});
+  // CONTENT PAGE
+  doc.addPage();doc.setFillColor(bg[0],bg[1],bg[2]);doc.rect(0,0,210,297,'F');doc.setFillColor(bca[0],bca[1],bca[2]);doc.rect(0,0,210,2,'F');doc.setFillColor(14,18,25);doc.rect(0,0,210,14,'F');
+  doc.setTextColor(tx[0],tx[1],tx[2]);doc.setFontSize(8);doc.setFont('helvetica','normal');doc.text(bn,10,10);doc.text((D.nom||'')+' · '+tl,200,10,{align:'right'});
+  var y=24;
+  var aS=function(title){doc.setFillColor(20,27,39);doc.rect(10,y-4,190,10,'F');doc.setTextColor(bca[0],bca[1],bca[2]);doc.setFontSize(9);doc.setFont('helvetica','bold');doc.text('▸ '+title.toUpperCase(),14,y+3);y+=13;};
+  var aKV=function(l,v){doc.setTextColor(ts[0],ts[1],ts[2]);doc.setFontSize(9);doc.setFont('helvetica','normal');doc.text(l,14,y);doc.setTextColor(tx[0],tx[1],tx[2]);doc.setFont('helvetica','bold');doc.text(String(v||'—'),150,y,{align:'right'});doc.setDrawColor(bd[0],bd[1],bd[2]);doc.line(14,y+2.5,196,y+2.5);y+=9;};
+  var pFt=function(){doc.setFillColor(bg[0],bg[1],bg[2]);doc.rect(0,283,210,14,'F');doc.setTextColor(bd[0],bd[1],bd[2]);doc.setFontSize(7);doc.text('CONFIDENTIEL · '+new Date().toLocaleDateString('fr-FR'),14,290);doc.text('Page '+doc.internal.getCurrentPageInfo().pageNumber,196,290,{align:'right'});};
+  aS('Données financières');aKV('Chiffre d\'affaires',fE(D.ca));aKV('EBE / EBITDA',fE(D.ebe)+(D.ca>0?' ('+(D.ebe/D.ca*100).toFixed(1)+'%)':''));aKV('Résultat net',fE(D.rn));aKV('Dettes financières',fE(D.dettes));aKV('Capitaux propres',fE(D.cp));
+  y+=4;aS('Structure du financement');aKV('Prix de cession',fE(D.prix));aKV('Apport personnel',fE(D.ap));aKV('Prêt bancaire',fE(D.pt));aKV('Durée',(D.dur||84)+' mois');
+  y+=4;aS('Score bancabilité /20');
+  var sw=D.score>0?Math.min(D.score/20*170,170):0;var sc=D.score>=15?[0,217,126]:D.score>=11?[245,166,35]:[255,71,87];
+  doc.setFillColor(28,37,54);doc.roundedRect(14,y,170,6,3,3,'F');if(sw>0){doc.setFillColor(sc[0],sc[1],sc[2]);doc.roundedRect(14,y,sw,6,3,3,'F');}doc.setTextColor(sc[0],sc[1],sc[2]);doc.setFontSize(11);doc.setFont('helvetica','bold');doc.text((D.score||0)+'/20',190,y+5,{align:'right'});y+=14;
+  var vd=D.score>=15?'BANCABLE':D.score>=11?'PASSABLE':D.score>=7?'FRAGILE':'DIFFICILE';doc.text('Verdict : '+vd,14,y);pFt();
+  // AI text
+  var aiT=type==='memo'?D.memo:type==='comite'?D.comite:null;
+  if(aiT){doc.addPage();doc.setFillColor(bg[0],bg[1],bg[2]);doc.rect(0,0,210,297,'F');doc.setFillColor(bca[0],bca[1],bca[2]);doc.rect(0,0,210,2,'F');doc.setFillColor(14,18,25);doc.rect(0,0,210,14,'F');doc.setTextColor(tx[0],tx[1],tx[2]);doc.setFontSize(8);doc.setFont('helvetica','normal');doc.text(bn,10,10);var y2=22;var lines=doc.splitTextToSize(aiT.replace(/#{1,3}\s/g,'').replace(/\*\*/g,''),180);doc.setTextColor(200,210,228);doc.setFontSize(9);lines.forEach(function(line){if(y2>278){doc.addPage();doc.setFillColor(bg[0],bg[1],bg[2]);doc.rect(0,0,210,297,'F');y2=20;}doc.text(line,14,y2);y2+=5;});pFt();}
+  if(type==='mandat'){doc.addPage();doc.setFillColor(bg[0],bg[1],bg[2]);doc.rect(0,0,210,297,'F');var y3=30;doc.setTextColor(tx[0],tx[1],tx[2]);doc.setFontSize(11);doc.setFont('helvetica','bold');doc.text('MANDAT DE COURTAGE',105,y3,{align:'center'});y3+=20;['Client: '+(D.clN||'[CLIENT]'),'Objet: Financement '+(D.nom||''),'Taux: '+(document.getElementById('mttx')?.value||1.5)+'%','Durée: '+(document.getElementById('mtdur')?.value||'6 mois')].forEach(function(l){doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(ts[0],ts[1],ts[2]);doc.text(l,14,y3);y3+=10;});y3+=20;doc.setTextColor(ts[0],ts[1],ts[2]);doc.text('Le Client',50,y3,{align:'center'});doc.text('Le Courtier',163,y3,{align:'center'});y3+=4;doc.setDrawColor(bd[0],bd[1],bd[2]);doc.line(14,y3,86,y3);doc.line(127,y3,196,y3);y3+=5;doc.setFontSize(8);doc.text('Signature & date',50,y3,{align:'center'});doc.text('Signature & date',163,y3,{align:'center'});pFt();}
+  doc.save('finpro-'+type+'-'+(D.nom||'dossier')+'.pdf');toast('PDF téléchargé ✓','gr');
+}
+
+// ===== NOUVELLES FONCTIONNALITÉS =====
+
+// 1. BACKUP / RESTORE
+function exportBackup(){
+  var dos=getAllDos();
+  var data={exported:new Date().toISOString(),version:'2.0',dossiers:dos,clients:JSON.parse(ls('fp_clients_'+(SESSION?.un||'demo'))||'[]')};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='finpro-backup-'+new Date().toLocaleDateString('fr-FR').replace(/\//g,'-')+'.json';a.click();
+  toast('Sauvegarde exportée ✓','gr');
+}
+function importBackup(){
+  var inp=document.createElement('input');inp.type='file';inp.accept='.json';
+  inp.onchange=function(e){
+    var f=e.target.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(ev){
+      try{
+        var data=JSON.parse(ev.target.result);
+        if(!data.dossiers)throw new Error('Format invalide');
+        var k='fp_dos_'+(SESSION?.un||'demo');lsSet(k,JSON.stringify(data.dossiers));
+        if(data.clients)lsSet('fp_clients_'+(SESSION?.un||'demo'),JSON.stringify(data.clients));
+        renderDash();renderKanban();
+        toast(data.dossiers.length+' dossiers restaurés ✓','gr');
+      }catch(x){toast('Fichier invalide : '+x.message,'re');}
+    };r.readAsText(f);
+  };inp.click();
+}
+
+// 2. DUPLICATE DOSSIER
+function dupDossier(){
+  if(!D.nom){toast('Aucun dossier actif à dupliquer','ye');return;}
+  var copy=JSON.parse(JSON.stringify(D));
+  copy.id='dos_'+Date.now();copy.nom=D.nom+' (copie)';copy._saved=null;copy.memo='';copy.comite='';copy.todos=[];
+  var k='fp_dos_'+(SESSION?.un||'demo');var all=getAllDos();all.unshift(copy);lsSet(k,JSON.stringify(all));
+  loadDos(copy);toast('Dossier dupliqué ✓','gr');
+}
+
+// 3. DELETE DOSSIER
+function delDossier(){
+  if(!D.id){toast('Aucun dossier actif','ye');return;}
+  if(!confirm('Supprimer définitivement "'+D.nom+'" ? Cette action est irréversible.'))return;
+  var k='fp_dos_'+(SESSION?.un||'demo');var all=getAllDos().filter(function(d){return d.id!==D.id;});lsSet(k,JSON.stringify(all));
+  newDos();renderDash();renderKanban();toast('Dossier supprimé','ye');
+}
+
+// 4. GÉNÉRER EMAIL POUR LA BANQUE
+async function genBankEmail(){
+  var bname=prompt('Nom de la banque destinataire (ex: Crédit Agricole Normandie) :','');
+  if(!bname)return;
+  var el=document.getElementById('memo-c');T('memo');el.innerHTML='<div class="ail"><div class="spin"></div>Rédaction de l\'email banque...</div>';
+  var r=await callAI('Tu es un courtier professionnel en financement d\'entreprise. Rédige des emails professionnels, persuasifs et bien structurés pour présenter des dossiers à des banques.','Rédige un email de prise de contact professionnel à l\'attention de '+bname+' pour présenter ce dossier de financement:\n\n'+ctx()+'\n\nL\'email doit :\n- Être adressé au Responsable Entreprises / Chargé de clientèle Pro\n- Présenter le dossier en 3-4 phrases percutantes\n- Souligner les points forts (score '+D.score+'/20)\n- Proposer un RDV de présentation\n- Mentionner la disponibilité d\'un mémo bancaire complet\n- Conclure avec une formule professionnelle\n- Être en français, format email (Objet + Corps)',1500);
+  if(r){D.memo=r;el.innerHTML='<div class="aib">'+md(r)+'</div>';document.getElementById('copy-btn').style.display='inline-flex';save();toast('Email rédigé ✓ — dans l\'onglet Mémo','gr');}
+  else el.innerHTML='<div class="td" style="padding:20px">Erreur.</div>';
+}
+
+// 5. CALCULATRICE FINANCIÈRE AUTONOME
+function showCalcModal(){
+  var html='<div class="mbg" id="calc-modal" onclick="if(event.target.id===\'calc-modal\')this.remove()"><div class="modal" style="width:540px">';
+  html+='<div class="mt">🧮 Calculatrice financière</div><div class="ms">Simulation rapide sans créer de dossier</div>';
+  html+='<div class="g2"><div class="fg"><label>Montant emprunté (€)</label><input type="number" id="calc-m" value="200000" oninput="calcUpdate()"></div><div class="fg"><label>Durée (mois)</label><input type="number" id="calc-d" value="84" oninput="calcUpdate()"></div></div>';
+  html+='<div class="g2"><div class="fg"><label>Taux annuel (%)</label><input type="number" id="calc-t" value="4.5" step="0.1" oninput="calcUpdate()"></div><div class="fg"><label>CA annuel (€)</label><input type="number" id="calc-ca" value="500000" oninput="calcUpdate()"></div></div>';
+  html+='<div class="fg"><label>EBE annuel (€)</label><input type="number" id="calc-ebe" value="75000" oninput="calcUpdate()"></div>';
+  html+='<div id="calc-res" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px"></div>';
+  html+='<div class="mf"><button class="bp" onclick="document.getElementById(\'calc-modal\').remove()">Fermer</button></div></div></div>';
+  document.body.insertAdjacentHTML('beforeend',html);
+  calcUpdate();
+}
+function calcUpdate(){
+  var m=+(document.getElementById('calc-m')?.value||0);var d=+(document.getElementById('calc-d')?.value||84);var t=+(document.getElementById('calc-t')?.value||4.5)/100;var ca=+(document.getElementById('calc-ca')?.value||0);var ebe=+(document.getElementById('calc-ebe')?.value||0);
+  var tm=t/12;var mens=m>0&&d>0?m*tm/(1-Math.pow(1+tm,-d)):0;var caf=ebe*0.75;var couv=mens>0?caf/mens/12*100:0;var marg=ca>0?ebe/ca*100:0;
+  var el=document.getElementById('calc-res');if(!el)return;
+  el.innerHTML=[{l:'Mensualité',v:fE(Math.round(mens)),c:couv>=120?'var(--gr)':couv>=100?'var(--ye)':'var(--re)'},{l:'Coût total intérêts',v:fE(Math.round(mens*d-m)),c:'var(--tx)'},{l:'Marge EBE',v:marg.toFixed(1)+'%',c:marg>=12?'var(--gr)':marg>=6?'var(--ye)':'var(--re)'},{l:'Couverture (CAF/Annuité)',v:couv.toFixed(0)+'%',c:couv>=120?'var(--gr)':couv>=100?'var(--ye)':'var(--re)'}].map(function(k){return'<div class="kpi" style="padding:12px"><div class="kl">'+k.l+'</div><div style="font-size:18px;font-weight:800;color:'+k.c+';margin-top:5px">'+k.v+'</div></div>';}).join('');
+}
+
+// 6. TAUX DU MARCHÉ (référence statique mise à jour manuellement)
+function showRates(){
+  var html='<div class="mbg" id="rates-modal" onclick="if(event.target.id===\'rates-modal\')this.remove()"><div class="modal" style="width:580px">';
+  html+='<div class="mt">📈 Taux du marché — Référence 2024/2025</div><div class="ms">Taux indicatifs — à valider avec chaque établissement</div>';
+  var rates=[
+    {cat:'Prêts professionnels court terme',items:[{l:'Découvert bancaire professionnel',v:'8 – 12%',n:'Variable selon établissement'},{l:'Affacturage / Factor',v:'2 – 5% + commission gestion',n:'Selon notation client'}]},
+    {cat:'Crédits moyen terme (3–7 ans)',items:[{l:'Reprise de fonds de commerce',v:'3.8 – 5.2%',n:'Selon score et garanties'},{l:'Financement matériel / équipement',v:'3.5 – 4.8%',n:'Taux fixe'},{l:'Développement / investissement PME',v:'4.0 – 5.5%',n:'Variable ou fixe'},{l:'Prêt BPI France (garanti)',v:'2.5 – 3.8%',n:'Bonification possible'}]},
+    {cat:'Immobilier professionnel (15–25 ans)',items:[{l:'Local professionnel (bureaux)',v:'3.5 – 4.5%',n:'Selon LTV et qualité bien'},{l:'Entrepôt / local industriel',v:'4.0 – 5.0%',n:'Selon localisation'},{l:'Crédit-bail immobilier',v:'Loyer 2.5 – 4% de la valeur',n:'Avec option d\'achat'}]},
+    {cat:'Taux de référence',items:[{l:'Euribor 3M (indicatif)',v:'~3.5%',n:'Taux variable court terme'},{l:'OAT 10 ans (référence)',v:'~3.1%',n:'Emprunt d\'État français'},{l:'Taux d\'usure PRO (T1 2025)',v:'À vérifier Banque de France',n:'Plafond légal'}]}
+  ];
+  rates.forEach(function(cat){html+='<div style="margin-bottom:16px"><div style="font-size:11px;font-weight:700;color:var(--ts);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">'+cat.cat+'</div><table>';cat.items.forEach(function(it){html+='<tr><td style="font-size:12px;color:var(--ts);padding:5px 0;border-bottom:1px solid var(--bd);width:55%">'+it.l+'</td><td style="font-weight:800;color:var(--ac);padding:5px 10px;border-bottom:1px solid var(--bd);font-size:13px">'+it.v+'</td><td style="font-size:11px;color:var(--tm);padding:5px 0;border-bottom:1px solid var(--bd)">'+it.n+'</td></tr>';});html+='</table></div>';});
+  html+='<div style="font-size:11px;color:var(--tm);margin-top:10px">⚠️ Ces taux sont indicatifs et peuvent varier selon votre profil, votre région et les conditions de marché. Consultez directement les établissements de crédit.</div>';
+  html+='<div class="mf"><button class="bp" onclick="document.getElementById(\'rates-modal\').remove()">Fermer</button></div></div></div>';
+  document.body.insertAdjacentHTML('beforeend',html);
+}
+
+// 7. SUPPRESSION DEPUIS KANBAN (améliorations kanban)
+function renderKanban(){
+  var dos=getAllDos();
+  var cols=[{k:'prospection',l:'Prospection',c:'var(--ts)'},{k:'instruction',l:'Instruction',c:'var(--ac)'},{k:'attente',l:'En attente banque',c:'var(--ye)'},{k:'accorde',l:'Accordé ✅',c:'var(--gr)'},{k:'refuse',l:'Refusé ❌',c:'var(--re)'}];
+  var fil=kf==='all'?dos:dos.filter(function(d){return d._s===kf;});
+  var el=document.getElementById('kanban');if(!el)return;
+  el.innerHTML=cols.map(function(col){var cards=fil.filter(function(d){return d._s===col.k;});
+    return'<div class="kc"><div class="kch"><div class="kct" style="color:'+col.c+'">'+col.l+'</div><div class="kcnt">'+cards.length+'</div></div><div class="kcs">'+(cards.length?cards.map(function(d){
+      var sc=d.score>=15?'bgr':d.score>=11?'bye':d.score>0?'bre':'bgy';
+      var dd=JSON.stringify(d).replace(/"/g,'&quot;');
+      return'<div class="kcard" onclick="loadDos(JSON.parse(this.dataset.d))" data-d="'+dd+'" style="cursor:pointer">'
+        +'<div class="kcard-n">'+d.nom+'</div>'
+        +'<div class="kcard-m">'+(d.pt?'<span class="badge bbl">'+fE(d.pt)+'</span>':'')+'<span class="badge '+sc+'">'+(d.score||0)+'/20</span><span class="tag">'+sLbl(d.sect)+'</span></div>'
+        +'<div style="display:flex;gap:5px;margin-top:8px;border-top:1px solid var(--bd);padding-top:7px">'
+          +'<button class="bs bxs" onclick="event.stopPropagation();var nd=JSON.parse(this.closest(\'.kcard\').dataset.d);loadDos(nd);save()" style="flex:1;font-size:11px">✏️ Ouvrir</button>'
+          +'<button class="bs bxs" onclick="event.stopPropagation();kDup(JSON.parse(this.closest(\'.kcard\').dataset.d))" title="Dupliquer">⧉</button>'
+          +'<button class="bd_btn bxs" onclick="event.stopPropagation();kDel(JSON.parse(this.closest(\'.kcard\').dataset.d).id)" title="Supprimer">✕</button>'
+        +'</div></div>';
+    }).join(''):'<div class="td" style="font-size:12px;text-align:center;padding:16px 0">Aucun dossier</div>')+'</div></div>';
+  }).join('');
+}
+function kDel(id){if(!confirm('Supprimer ce dossier ?'))return;var k='fp_dos_'+(SESSION?.un||'demo');var all=getAllDos().filter(function(d){return d.id!==id;});lsSet(k,JSON.stringify(all));if(D.id===id)newDos();renderKanban();renderDash();toast('Dossier supprimé','ye');}
+function kDup(d){var copy=JSON.parse(JSON.stringify(d));copy.id='dos_'+Date.now();copy.nom=d.nom+' (copie)';copy._saved=null;var k='fp_dos_'+(SESSION?.un||'demo');var all=getAllDos();all.unshift(copy);lsSet(k,JSON.stringify(all));renderKanban();renderDash();toast('Dossier dupliqué ✓','gr');}
+
+// 8. DASHBOARD ACTIONS RAPIDES
+function renderDash(){
+  var dos=getAllDos();
+  var actifs=dos.filter(function(d){return!['accorde','refuse'].includes(d._s);}).length;
+  var pipe=dos.reduce(function(a,d){return a+(d.comm||0);},0);
+  var won=dos.filter(function(d){return d._s==='accorde';}).reduce(function(a,d){return a+(d.comm||0);},0);
+  var rate=dos.length>0?Math.round(dos.filter(function(d){return d._s==='accorde';}).length/dos.length*100)+'%':'—';
+  function sv(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+  sv('d-a',actifs);sv('d-p',fE(Math.round(pipe)));sv('d-g',fE(Math.round(won)));sv('d-t',rate);
+  var stgs=[{k:'prospection',l:'📞 Prospection',c:'var(--ts)'},{k:'instruction',l:'📁 Instruction',c:'var(--ac)'},{k:'attente',l:'⏳ En attente',c:'var(--ye)'},{k:'accorde',l:'✅ Accordé',c:'var(--gr)'},{k:'refuse',l:'❌ Refusé',c:'var(--re)'}];
+  var fe=document.getElementById('d-funnel');if(fe)fe.innerHTML=stgs.map(function(st){var cnt=dos.filter(function(d){return d._s===st.k;}).length;var pct=dos.length>0?cnt/dos.length*100:0;return'<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:12px;color:'+st.c+'">'+st.l+'</span><span style="font-size:12px;font-weight:700">'+cnt+'</span></div><div class="pbar"><div class="pbf" style="width:'+pct+'%;background:'+st.c+'"></div></div></div>';}).join('');
+  var rec=dos.slice(0,5);var re=document.getElementById('d-recent');
+  if(!re)return;
+  if(!rec.length){re.innerHTML='<div class="td" style="text-align:center;padding:24px">Aucun dossier — cliquez "+ Nouveau" pour commencer</div>';return;}
+  var sic={prospection:'📞',instruction:'📁',attente:'⏳',accorde:'✅',refuse:'❌'};
+  re.innerHTML=rec.map(function(d){var col=d.score>=15?'var(--gr)':d.score>=11?'var(--ye)':d.score>0?'var(--re)':'var(--ts)';var dd=JSON.stringify(d).replace(/"/g,'&quot;');return'<div style="display:flex;align-items:center;gap:9px;padding:8px;border-radius:6px;cursor:pointer;transition:background .12s" onmouseover="this.style.background=\'var(--s2)\'" onmouseout="this.style.background=\'\'" onclick="loadDos(JSON.parse(this.dataset.d))" data-d="'+dd+'"><div style="flex:1"><div style="font-size:13px;font-weight:600">'+d.nom+'</div><div style="font-size:11px;color:var(--tm);margin-top:1px">'+new Date(d._saved||Date.now()).toLocaleDateString('fr-FR')+'</div></div><div style="font-size:14px;font-weight:800;color:'+col+'" class="mono">'+(d.score||'—')+'/20</div><div style="font-size:15px">'+(sic[d._s]||'📁')+'</div></div>';}).join('');
+  // Action rapides
+  var qa=document.getElementById('d-quick');if(qa)qa.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bs bsm" onclick="showCalcModal()">🧮 Calculatrice</button><button class="bs bsm" onclick="showRates()">📈 Taux marché</button><button class="bs bsm" onclick="exportBackup()">💾 Sauvegarde</button><button class="bs bsm" onclick="importBackup()">📂 Restaurer</button>'+(D.id?'<button class="bs bsm" onclick="dupDossier()">⧉ Dupliquer</button><button class="bd_btn bsm" onclick="delDossier()">🗑️ Supprimer</button>':'')+'</div>';
+}
+
+// ===== CHECKLISTS =====
+function initChecklists(){
+  var mk=function(items,id){var el=document.getElementById(id);if(!el)return;el.innerHTML=items.map(function(it,i){return'<div class="ckit"><input type="checkbox" id="c-'+id+'-'+i+'" style="accent-color:var(--ac)"><label for="c-'+id+'-'+i+'" style="font-size:13px;cursor:pointer;color:var(--tx);margin:0">'+it+'</label></div>';}).join('');};
+  mk(['Kbis < 3 mois','Statuts mis à jour','3 derniers bilans complets','Liasse fiscale N-1','Contrat de bail commercial','État des immobilisations','Liste des contrats en cours','Stock valorisé','Grand livre comptable','Attestations sociales et fiscales'],'chk-f');
+  mk(['Kbis < 3 mois','Statuts et PV d\'AG','Registre mouvements de titres','3 derniers bilans','Rapport du CAC','Pacte d\'actionnaires','Tableau de bord de gestion','Comptes courants associés','Dettes fiscales et sociales'],'chk-t');
+  mk(['Business plan détaillé','Prévisionnel 3 ans','CV du porteur de projet','Justificatifs d\'apport','Devis fournisseurs','Étude de marché','Bail commercial ou promesse','Extrait casier judiciaire'],'chk-c');
+  mk(['Mandat de courtage signé','Pièce d\'identité client','Justificatif domicile récent','Relevés compte 3 mois','2 derniers avis d\'imposition','Vérification ORIAS','Fiche KYC / AML complétée','Déclaration d\'intérêts'],'chk-m');
+}
+function initDD(){
+  var cats=[{n:'💰 Financier',i:['Bilans 3 ans vérifiés','CAF calculée','BFR analysé','Dettes hors bilan']},{n:'⚖️ Juridique',i:['Baux vérifiés','Contrats clés','Litiges identifiés','PI protégée']},{n:'💼 Commercial',i:['Top 5 clients < 30%','Contrats récurrents','Carnet commandes']},{n:'👥 RH',i:['Masse salariale','Managers clés','Convention collective','Passif social']}];
+  var el=document.getElementById('ddgrid');if(!el)return;
+  el.innerHTML=cats.map(function(c,ci){return'<div class="acc-it"><div class="acc-h" onclick="this.nextElementSibling.classList.toggle(\'open\')"><span>'+c.n+'</span><span style="color:var(--tm)">▸</span></div><div class="acc-b">'+c.i.map(function(it,i){return'<div class="ckit"><input type="checkbox" id="dd-'+ci+'-'+i+'" style="accent-color:var(--ac)"><label for="dd-'+ci+'-'+i+'" style="font-size:13px;cursor:pointer;color:var(--tx);margin:0">'+it+'</label></div>';}).join('')+'</div></div>';}).join('');
+}
+
+// DEMO DATA
+function loadDemoData(){
+  D={id:'demo1',nom:'Restaurant Le Soleil',ca:580000,ebe:87000,rn:42000,caf:63750,dettes:120000,cp:95000,prix:350000,dur:84,ap:105000,pt:245000,score:0,comm:0,_s:'instruction',_saved:new Date().toISOString(),memo:'',comite:'',todos:[{id:'td1',text:'Obtenir les 3 derniers bilans certifiés',cat:'banque',prio:'high',dl:'',resp:'client',done:false},{id:'td2',text:'Vérifier contrat de bail (durée, renouvellement)',cat:'juridique',prio:'normal',dl:'',resp:'avocat',done:true},{id:'td3',text:'Attestation de conformité URSSAF',cat:'comptabilite',prio:'normal',dl:'',resp:'comptable',done:false}],notes:'Projet solide, cédant motivé. Clientèle fidélisée. Bail à renouveler dans 2 ans.',clN:'Marc Durand',clE:'marc.durand@example.fr',clT:'06 12 34 56 78',clS:'SARL Le Soleil',clTL:'',sect:'restauration',type:'acq'};
+  function sv(id,v){var e=document.getElementById(id);if(e)e.value=v;}
+  sv('f-nom',D.nom);sv('f-sect',D.sect);sv('f-notes',D.notes);sv('f-ca',D.ca);sv('f-ebe',D.ebe);sv('f-rn',D.rn);sv('f-caf',D.caf);sv('f-dettes',D.dettes);sv('f-cp',D.cp);sv('ep',D.prix);sv('rap',D.ap);sv('rpt',D.pt);sv('rdur',D.dur);sv('cln',D.clN);sv('cle',D.clE);sv('clt',D.clT);sv('cls',D.clS);sv('cl-stage',D._s);sv('d-stage',D._s);
+  sv('efa',12000);sv('edm',8000);sv('ena',3000);sv('ebpi',4000);sv('efd',2000);sv('ebfr',15000);sv('rcv',15000);sv('rph',10000);sv('rbpi',20000);
+  sv('hca2',520000);sv('hca1',558000);sv('hebe2',72000);sv('hebe1',80000);
+  save();renderTodos();computeER();compute();
+  document.getElementById('dhdr').style.display='flex';updH();T('analyse');goS(4);
+  toast('Démo chargée — Restaurant Le Soleil','gr');
+}
+
+// UTILS
+function fE(n){if(!n&&n!==0)return'—';return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);}
+function fP(n){return(n*100).toFixed(1)+'%';}
+function md(t){if(!t)return'';return t.replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/^### (.+)$/gm,'<h3>$1</h3>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/^- (.+)$/gm,'<li>$1</li>').replace(/(<li>.*?<\/li>[\n]?)+/gs,'<ul>$&</ul>').replace(/\n\n+/g,'</p><p>').replace(/^([^<\n].+)$/gm,'<p>$1</p>').replace(/<p><\/p>/g,'');}
+function toast(msg,type,ms){type=type||'bl';ms=ms||3500;var c=document.getElementById('toasts');var el=document.createElement('div');var cls={bl:'tbl',gr:'tgr',re:'tre',ye:'tye'};el.className='toast '+(cls[type]||'tbl');var ic={bl:'ℹ️',gr:'✅',re:'❌',ye:'⚠️'};el.innerHTML='<span>'+(ic[type]||'ℹ️')+'</span><span>'+msg+'</span>';c.appendChild(el);setTimeout(function(){el.style.opacity='0';el.style.transform='translateX(110%)';el.style.transition='all .3s';setTimeout(function(){el.remove();},300);},ms);}
+
+// INIT
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('liu').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('lip').focus();});
+  document.getElementById('lip').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+  initDD();initChecklists();
+});
+</script>
+</body>
+</html>
